@@ -60,3 +60,6 @@ const UserMapSchema = new EntitySchema({
 });
 
 module.exports = UserMapSchema;
+
+
+
