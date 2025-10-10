@@ -55,3 +55,6 @@ const UserWordsMapSchema = new EntitySchema({
 });
 
 module.exports = UserWordsMapSchema;
+
+
+
