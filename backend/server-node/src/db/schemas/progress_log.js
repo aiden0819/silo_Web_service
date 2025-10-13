@@ -19,7 +19,7 @@ const ProgressLogSchema = new EntitySchema({
         },
         type: {
             type: 'enum',
-            enum: ['video_call', 'solo_learning'],
+            enum: ['video_call', 'solo_learning', 'roadmap'],
             nullable: false
         },
         data: {
