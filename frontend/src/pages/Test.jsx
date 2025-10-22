@@ -7,26 +7,7 @@ const QUESTIONS = [
     text: "일상생활 혹은 직장에서 상대방의 복잡한 지시나 설명을 잘 이해합니까?",
     choices: ["매우 그렇다", "약간 그렇다", "그렇지 않다"],
   },
-  {
-    id: 2,
-    text: "질문 예시",
-    choices: ["매우 그렇다", "약간 그렇다", "그렇지 않다"],
-  },
-  {
-    id: 3,
-    text: "질문 예시",
-    choices: ["매우 그렇다", "약간 그렇다", "그렇지 않다"],
-  },
-  {
-    id: 4,
-    text: "질문 예시",
-    choices: ["매우 그렇다", "약간 그렇다", "그렇지 않다"],
-  },
-  {
-    id: 5,
-    text: "질문 예시",
-    choices: ["매우 그렇다", "약간 그렇다", "그렇지 않다"],
-  },
+  // 필요 시 이어서 추가...
 ];
 
 export default function Test() {
@@ -88,12 +69,12 @@ export default function Test() {
 }
 
 const S = {
-  wrap: { maxWidth: 580, margin: "0 auto" },
+  wrap: { maxWidth: 880, margin: "0 auto" },
   progressRow: { marginBottom: 16 },
   progressText: { fontSize: 14, color: "#6b7280", marginBottom: 6 },
   progressBarTrack: { height: 4, background: "#e5e7eb", borderRadius: 999 },
   progressBarFill: { height: 4, background: "#2563eb", borderRadius: 999 },
-  title: { fontSize: 20, fontWeight: 800, margin: "20px 0 24px" },
+  title: { fontSize: 24, fontWeight: 800, margin: "20px 0 24px" },
   choiceCol: { display: "flex", flexDirection: "column", gap: 16, marginTop: 8 },
   choiceBtn: {
     width: "100%", textAlign: "left",
@@ -103,11 +84,11 @@ const S = {
   },
   actions: { display: "grid", gap: 16, gridTemplateColumns: "1fr", marginTop: 48 },
   nextBtn: {
-    height: 46, borderRadius: 12, border: "none",
+    height: 56, borderRadius: 12, border: "none",
     fontSize: 18, fontWeight: 800,
   },
   prevBtn: {
-    height: 46, borderRadius: 12, background: "#fff",
+    height: 56, borderRadius: 12, background: "#fff",
     border: "2px solid #2563eb", color: "#2563eb",
     fontSize: 18, fontWeight: 800,
   },

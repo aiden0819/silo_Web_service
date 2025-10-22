@@ -11,7 +11,7 @@ export default function Gnb() {
           <Item to="/together"  label="같이하기" />
           <Item to="/solo"      label="혼자하기" />
           <Item to="/dashboard" label="대시보드" />
-          <Item to="/test"      label="평가(Test)" /> {/* 임시로 gnb에 추가 (진단 페이지 테스트용) */}
+          <Item to="/test"      label="평가(Test)" /> {/* 새 페이지로 이동 */}
         </nav>
       </div>
 
