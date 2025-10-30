@@ -15,6 +15,7 @@ class UserMapService {
             relations: ['user1', 'user2']
         });
     }
+    
 }
 
 module.exports = UserMapService;

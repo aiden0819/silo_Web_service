@@ -1,8 +1,9 @@
 const { EntitySchema } = require('typeorm');
+const { TimestampMixin } = require('./base');
 
-const UserWordsMapSchema = new EntitySchema({
-    name: 'UserWordsMap',
-    tableName: 'user_words_map',
+const UserGyoanMapSchema = new EntitySchema({
+    name: 'UserGyoanMap',
+    tableName: 'user_gyoan_map',
     columns: {
         id: {
             primary: true,
@@ -13,7 +14,7 @@ const UserWordsMapSchema = new EntitySchema({
             type: 'int',
             nullable: false
         },
-        words_id: {
+        gyoan_id: {
             type: 'int',
             nullable: false
         },
@@ -21,16 +22,7 @@ const UserWordsMapSchema = new EntitySchema({
             type: 'jsonb',
             nullable: true
         },
-        created_at: {
-            type: 'timestamp',
-            createDate: true,
-            nullable: false
-        },
-        updated_at: {
-            type: 'timestamp',
-            updateDate: true,
-            nullable: false
-        }
+        ...TimestampMixin
     },
     relations: {
         user: {
@@ -42,11 +34,11 @@ const UserWordsMapSchema = new EntitySchema({
             },
             nullable: false
         },
-        words: {
-            target: 'Words',
+        gyoan: {
+            target: 'Gyoan',
             type: 'many-to-one',
             joinColumn: {
-                name: 'words_id',
+                name: 'gyoan_id',
                 referencedColumnName: 'id'
             },
             nullable: false
@@ -54,7 +46,4 @@ const UserWordsMapSchema = new EntitySchema({
     }
 });
 
-module.exports = UserWordsMapSchema;
-
-
-
+module.exports = UserGyoanMapSchema;
