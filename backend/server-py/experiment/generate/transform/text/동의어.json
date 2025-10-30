@@ -1,0 +1,348 @@
+{
+    "base_path": {
+        "img": "../imgs",
+        "sound": "../sounds/image_word.wav"
+    },
+    "words": [
+        {
+            "word": "뛰다",
+            "image": "path",
+            "sound": {
+                "start": "000000",
+                "end": "000136"
+            },
+            "data": {
+                "word": "뛰다",
+                "option": [
+                    "걷다",
+                    "달리다",
+                    "앉다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "늙다",
+            "image": "path",
+            "sound": {
+                "start": 0,
+                "end": 0
+            },
+            "data": {
+                "word": "늙다",
+                "option": [
+                    "젊다",
+                    "나이 들다",
+                    "예쁘다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "어렵다",
+            "image": "path",
+            "sound": {
+                "start": "000448",
+                "end": "000542"
+            },
+            "data": {
+                "word": "어렵다",
+                "option": [
+                    "쉽다",
+                    "까다롭다",
+                    "어이없다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "질문하다",
+            "image": "path",
+            "sound": {
+                "start": "000642",
+                "end": "000772"
+            },
+            "data": {
+                "word": "질문하다",
+                "option": [
+                    "질리다",
+                    "묻다",
+                    "문지르다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "어지럽다",
+            "image": "path",
+            "sound": {
+                "start": "000871",
+                "end": "000988"
+            },
+            "data": {
+                "word": "어지럽다",
+                "option": [
+                    "현기증 나다",
+                    "예쁘다",
+                    "심심하다"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "도서",
+            "image": "path",
+            "sound": {
+                "start": "001097",
+                "end": "001182"
+            },
+            "data": {
+                "word": "도서",
+                "option": [
+                    "책",
+                    "종이",
+                    "연필"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "습관",
+            "image": "path",
+            "sound": {
+                "start": "001300",
+                "end": "001375"
+            },
+            "data": {
+                "word": "습관",
+                "option": [
+                    "아이",
+                    "버릇",
+                    "책"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "정상",
+            "image": "path",
+            "sound": {
+                "start": "001490",
+                "end": "001594"
+            },
+            "data": {
+                "word": "정상",
+                "option": [
+                    "산",
+                    "꼭대기",
+                    "운동"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "결심하다",
+            "image": "path",
+            "sound": {
+                "start": "001720",
+                "end": "001825"
+            },
+            "data": {
+                "word": "결심하다",
+                "option": [
+                    "일하다",
+                    "마음먹다",
+                    "포기하다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "성명",
+            "image": "path",
+            "sound": {
+                "start": "001940",
+                "end": "002035"
+            },
+            "data": {
+                "word": "성명",
+                "option": [
+                    "나이",
+                    "이름",
+                    "서명"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "어른",
+            "image": "path",
+            "sound": {
+                "start": "002162",
+                "end": "002270"
+            },
+            "data": {
+                "word": "어른",
+                "option": [
+                    "아이",
+                    "남자",
+                    "성인"
+                ],
+                "a_idx": 2
+            }
+        },
+        {
+            "word": "함께",
+            "image": "path",
+            "sound": {
+                "start": "002400",
+                "end": "002489"
+            },
+            "data": {
+                "word": "함께",
+                "option": [
+                    "같이",
+                    "혼자",
+                    "합성"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "분명하다",
+            "image": "path",
+            "sound": {
+                "start": "002578",
+                "end": "002740"
+            },
+            "data": {
+                "word": "분명하다",
+                "option": [
+                    "틀리다",
+                    "헷갈리다",
+                    "확실하다"
+                ],
+                "a_idx": 2
+            }
+        },
+        {
+            "word": "끝내다",
+            "image": "path",
+            "sound": {
+                "start": "002841",
+                "end": "002945"
+            },
+            "data": {
+                "word": "끝내다",
+                "option": [
+                    "시작하다",
+                    "마치다",
+                    "잊다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "도박",
+            "image": "path",
+            "sound": {
+                "start": "003070",
+                "end": "003130"
+            },
+            "data": {
+                "word": "도박",
+                "option": [
+                    "도둑",
+                    "노르스름",
+                    "노름"
+                ],
+                "a_idx": 2
+            }
+        },
+        {
+            "word": "영화관",
+            "image": "path",
+            "sound": {
+                "start": "003300",
+                "end": "003388"
+            },
+            "data": {
+                "word": "영화관",
+                "option": [
+                    "극장",
+                    "화면",
+                    "수족관"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "가족",
+            "image": "path",
+            "sound": {
+                "start": "003540",
+                "end": "003620"
+            },
+            "data": {
+                "word": "가족",
+                "option": [
+                    "식구",
+                    "엄마",
+                    "자녀"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "착하다",
+            "image": "path",
+            "sound": {
+                "start": "003760",
+                "end": "003850"
+            },
+            "data": {
+                "word": "착하다",
+                "option": [
+                    "악하다",
+                    "선하다",
+                    "나쁘다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "빌리다",
+            "image": "path",
+            "sound": {
+                "start": "004000",
+                "end": "004095"
+            },
+            "data": {
+                "word": "빌리다",
+                "option": [
+                    "대여하다",
+                    "반납하다",
+                    "쓰다"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "고치다",
+            "image": "path",
+            "sound": {
+                "start": "004207",
+                "end": "004348"
+            },
+            "data": {
+                "word": "고치다",
+                "option": [
+                    "망치다",
+                    "수리하다",
+                    "지치다"
+                ],
+                "a_idx": 1
+            }
+        }
+    ]
+}

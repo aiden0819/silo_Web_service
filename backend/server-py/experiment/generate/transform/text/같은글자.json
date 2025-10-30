@@ -1,0 +1,518 @@
+{
+    "base_path": {
+        "img": "../imgs",
+        "sound": "../sounds/image_word.wav"
+    },
+    "words": [
+        {
+            "word": "우산",
+            "image": "path",
+            "sound": {
+                "start": "010940",
+                "end": "011088"
+            },
+            "data": {
+                "word": "우산",
+                "option": [
+                    "우산",
+                    "치약",
+                    "침대"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "기타",
+            "image": "path",
+            "sound": {
+                "start": "010768",
+                "end": "010940"
+            },
+            "data": {
+                "word": "기타",
+                "option": [
+                    "칫솔",
+                    "기타",
+                    "가위"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "나비",
+            "image": "path",
+            "sound": {
+                "start": "010556",
+                "end": "010768"
+            },
+            "data": {
+                "word": "나비",
+                "option": [
+                    "나비",
+                    "에스컬레이터",
+                    "젓가락"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "휴대폰",
+            "image": "path",
+            "sound": {
+                "start": "010292",
+                "end": "010556"
+            },
+            "data": {
+                "word": "휴대폰",
+                "option": [
+                    "휴대폰",
+                    "소파",
+                    "수건"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "옷걸이",
+            "image": "path",
+            "sound": {
+                "start": "010036",
+                "end": "010292"
+            },
+            "data": {
+                "word": "옷걸이",
+                "option": [
+                    "침대",
+                    "마스크",
+                    "옷걸이"
+                ],
+                "a_idx": 2
+            }
+        },
+        {
+            "word": "커피",
+            "image": "path",
+            "sound": {
+                "start": "005770",
+                "end": "010036"
+            },
+            "data": {
+                "word": "커피",
+                "option": [
+                    "커피",
+                    "무당벌레",
+                    "자전거"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "가위",
+            "image": "path",
+            "sound": {
+                "start": "005624",
+                "end": "005770"
+            },
+            "data": {
+                "word": "가위",
+                "option": [
+                    "토마토",
+                    "가위",
+                    "휴대폰"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "칫솔",
+            "image": "path",
+            "sound": {
+                "start": "005406",
+                "end": "005624"
+            },
+            "data": {
+                "word": "칫솔",
+                "option": [
+                    "칫솔",
+                    "기타",
+                    "신호등"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "고추",
+            "image": "path",
+            "sound": {
+                "start": "005212",
+                "end": "005406"
+            },
+            "data": {
+                "word": "고추",
+                "option": [
+                    "고추",
+                    "가위",
+                    "나비"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "카드",
+            "image": "path",
+            "sound": {
+                "start": 0,
+                "end": 0
+            },
+            "data": {
+                "word": "카드",
+                "option": [
+                    "카드",
+                    "밥",
+                    "칫솔"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "치약",
+            "image": "path",
+            "sound": {
+                "start": "004796",
+                "end": "004982"
+            },
+            "data": {
+                "word": "치약",
+                "option": [
+                    "치약",
+                    "옷걸이",
+                    "소파"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "신호등",
+            "image": "path",
+            "sound": {
+                "start": "004526",
+                "end": "004796"
+            },
+            "data": {
+                "word": "신호등",
+                "option": [
+                    "무당벌레",
+                    "신호등",
+                    "우산"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "에스컬레이터",
+            "image": "path",
+            "sound": {
+                "start": "004386",
+                "end": "004526"
+            },
+            "data": {
+                "word": "에스컬레이터",
+                "option": [
+                    "커피",
+                    "에스컬레이터",
+                    "카드"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "소파",
+            "image": "path",
+            "sound": {
+                "start": "003812",
+                "end": "004052"
+            },
+            "data": {
+                "word": "소파",
+                "option": [
+                    "소파",
+                    "신호등",
+                    "애호박"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "시계",
+            "image": "path",
+            "sound": {
+                "start": "003586",
+                "end": "003812"
+            },
+            "data": {
+                "word": "시계",
+                "option": [
+                    "시계",
+                    "가방",
+                    "칫솔"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "밥",
+            "image": "path",
+            "sound": {
+                "start": "003442",
+                "end": "003586"
+            },
+            "data": {
+                "word": "밥",
+                "option": [
+                    "밥",
+                    "마이크",
+                    "국"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "국",
+            "image": "path",
+            "sound": {
+                "start": "003346",
+                "end": "003442"
+            },
+            "data": {
+                "word": "국",
+                "option": [
+                    "국",
+                    "버섯",
+                    "노트북"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "젓가락",
+            "image": "path",
+            "sound": {
+                "start": "003072",
+                "end": "003346"
+            },
+            "data": {
+                "word": "젓가락",
+                "option": [
+                    "에스컬레이터",
+                    "가위",
+                    "젓가락"
+                ],
+                "a_idx": 2
+            }
+        },
+        {
+            "word": "가방",
+            "image": "path",
+            "sound": {
+                "start": "002842",
+                "end": "003072"
+            },
+            "data": {
+                "word": "가방",
+                "option": [
+                    "가방",
+                    "우산",
+                    "휴대폰"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "버섯",
+            "image": "path",
+            "sound": {
+                "start": "002654",
+                "end": "002842"
+            },
+            "data": {
+                "word": "버섯",
+                "option": [
+                    "기타",
+                    "버섯",
+                    "젓가락"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "침대",
+            "image": "path",
+            "sound": {
+                "start": "002448",
+                "end": "002654"
+            },
+            "data": {
+                "word": "침대",
+                "option": [
+                    "카드",
+                    "시계",
+                    "침대"
+                ],
+                "a_idx": 2
+            }
+        },
+        {
+            "word": "무당벌레",
+            "image": "path",
+            "sound": {
+                "start": "002308",
+                "end": "002448"
+            },
+            "data": {
+                "word": "무당벌레",
+                "option": [
+                    "무당벌레",
+                    "칫솔",
+                    "밥"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "마이크",
+            "image": "path",
+            "sound": {
+                "start": "001950",
+                "end": "002090"
+            },
+            "data": {
+                "word": "마이크",
+                "option": [
+                    "마이크",
+                    "옷걸이",
+                    "고추"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "애호박",
+            "image": "path",
+            "sound": {
+                "start": "001540",
+                "end": "001806"
+            },
+            "data": {
+                "word": "애호박",
+                "option": [
+                    "침대",
+                    "애호박",
+                    "나비"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "마스크",
+            "image": "path",
+            "sound": {
+                "start": "001400",
+                "end": "001540"
+            },
+            "data": {
+                "word": "마스크",
+                "option": [
+                    "마스크",
+                    "소파",
+                    "커피"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "자전거",
+            "image": "path",
+            "sound": {
+                "start": "000998",
+                "end": "001244"
+            },
+            "data": {
+                "word": "자전거",
+                "option": [
+                    "치약",
+                    "자전거",
+                    "노트북"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "수건",
+            "image": "path",
+            "sound": {
+                "start": "000772",
+                "end": "000998"
+            },
+            "data": {
+                "word": "수건",
+                "option": [
+                    "시계",
+                    "국",
+                    "수건"
+                ],
+                "a_idx": 2
+            }
+        },
+        {
+            "word": "노트북",
+            "image": "path",
+            "sound": {
+                "start": "000526",
+                "end": "000772"
+            },
+            "data": {
+                "word": "노트북",
+                "option": [
+                    "마스크",
+                    "노트북",
+                    "가방"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "털모자",
+            "image": "path",
+            "sound": {
+                "start": "000274",
+                "end": "000526"
+            },
+            "data": {
+                "word": "털모자",
+                "option": [
+                    "자전거",
+                    "털모자",
+                    "칫솔"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "토마토",
+            "image": "path",
+            "sound": {
+                "start": "000000",
+                "end": "000274"
+            },
+            "data": {
+                "word": "토마토",
+                "option": [
+                    "토마토",
+                    "버섯",
+                    "고추"
+                ],
+                "a_idx": 0
+            }
+        }
+    ]
+}

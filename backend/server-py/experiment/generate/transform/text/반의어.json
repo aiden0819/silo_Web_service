@@ -1,0 +1,688 @@
+{
+    "base_path": {
+        "img": "../imgs",
+        "sound": "../sounds/image_word.wav"
+    },
+    "words": [
+        {
+            "word": "살다",
+            "image": "path",
+            "sound": {
+                "start": "000077",
+                "end": "000137"
+            },
+            "data": {
+                "word": "살다",
+                "option": [
+                    "거주하다",
+                    "삶다",
+                    "죽다"
+                ],
+                "a_idx": 2
+            }
+        },
+        {
+            "word": "높다",
+            "image": "path",
+            "sound": {
+                "start": "000271",
+                "end": "000385"
+            },
+            "data": {
+                "word": "높다",
+                "option": [
+                    "크다",
+                    "낮다",
+                    "놓다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "위",
+            "image": "path",
+            "sound": {
+                "start": "000495",
+                "end": "000552"
+            },
+            "data": {
+                "word": "위",
+                "option": [
+                    "아래",
+                    "하늘",
+                    "상"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "남성",
+            "image": "path",
+            "sound": {
+                "start": "000680",
+                "end": "000810"
+            },
+            "data": {
+                "word": "남성",
+                "option": [
+                    "여주",
+                    "여성",
+                    "남자"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "밝다",
+            "image": "path",
+            "sound": {
+                "start": "004781",
+                "end": "004880"
+            },
+            "data": {
+                "word": "밝다",
+                "option": [
+                    "아쉽다",
+                    "알다",
+                    "어둡다"
+                ],
+                "a_idx": 2
+            }
+        },
+        {
+            "word": "춥다",
+            "image": "path",
+            "sound": {
+                "start": "001140",
+                "end": "001232"
+            },
+            "data": {
+                "word": "춥다",
+                "option": [
+                    "쌀쌀하다",
+                    "덥다",
+                    "차갑다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "움직이다",
+            "image": "path",
+            "sound": {
+                "start": "001368",
+                "end": "001497"
+            },
+            "data": {
+                "word": "움직이다",
+                "option": [
+                    "멈추다",
+                    "가다",
+                    "오다"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "삼키다",
+            "image": "path",
+            "sound": {
+                "start": "001600",
+                "end": "001720"
+            },
+            "data": {
+                "word": "삼키다",
+                "option": [
+                    "달리다",
+                    "뱉다",
+                    "던지다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "보내다",
+            "image": "path",
+            "sound": {
+                "start": "001862",
+                "end": "001980"
+            },
+            "data": {
+                "word": "보내다",
+                "option": [
+                    "받다",
+                    "넘어지다",
+                    "보태다"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "뚱뚱하다",
+            "image": "path",
+            "sound": {
+                "start": "002098",
+                "end": "002225"
+            },
+            "data": {
+                "word": "뚱뚱하다",
+                "option": [
+                    "길쭉하다",
+                    "마르다",
+                    "세다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "가다",
+            "image": "path",
+            "sound": {
+                "start": "002330",
+                "end": "002430"
+            },
+            "data": {
+                "word": "가다",
+                "option": [
+                    "오다",
+                    "주다",
+                    "서다"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "바쁘다",
+            "image": "path",
+            "sound": {
+                "start": "002540",
+                "end": "002670"
+            },
+            "data": {
+                "word": "바쁘다",
+                "option": [
+                    "한가하다",
+                    "흥미롭다",
+                    "슬프다"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "앉다",
+            "image": "path",
+            "sound": {
+                "start": "002750",
+                "end": "002850"
+            },
+            "data": {
+                "word": "앉다",
+                "option": [
+                    "인사하다",
+                    "부르다",
+                    "서다"
+                ],
+                "a_idx": 2
+            }
+        },
+        {
+            "word": "잠그다",
+            "image": "path",
+            "sound": {
+                "start": "002980",
+                "end": "003100"
+            },
+            "data": {
+                "word": "잠그다",
+                "option": [
+                    "열다",
+                    "믿다",
+                    "밀다"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "올라가다",
+            "image": "path",
+            "sound": {
+                "start": "003240",
+                "end": "003340"
+            },
+            "data": {
+                "word": "올라가다",
+                "option": [
+                    "오르다",
+                    "내려가다",
+                    "정리하다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "켜다",
+            "image": "path",
+            "sound": {
+                "start": "003440",
+                "end": "003550"
+            },
+            "data": {
+                "word": "켜다",
+                "option": [
+                    "쓰다",
+                    "읽다",
+                    "끄다"
+                ],
+                "a_idx": 2
+            }
+        },
+        {
+            "word": "넓다",
+            "image": "path",
+            "sound": {
+                "start": "003680",
+                "end": "003790"
+            },
+            "data": {
+                "word": "넓다",
+                "option": [
+                    "좁다",
+                    "크다",
+                    "가깝다"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "멀다",
+            "image": "path",
+            "sound": {
+                "start": "003890",
+                "end": "003990"
+            },
+            "data": {
+                "word": "멀다",
+                "option": [
+                    "가깝다",
+                    "넓다",
+                    "좁다"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "뾰족하다",
+            "image": "path",
+            "sound": {
+                "start": "004110",
+                "end": "004190"
+            },
+            "data": {
+                "word": "뾰족하다",
+                "option": [
+                    "날카롭다",
+                    "뭉툭하다",
+                    "예민하다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "날카롭다",
+            "image": "path",
+            "sound": {
+                "start": "004330",
+                "end": "004450"
+            },
+            "data": {
+                "word": "날카롭다",
+                "option": [
+                    "날쌔다",
+                    "무섭다",
+                    "무디다"
+                ],
+                "a_idx": 2
+            }
+        },
+        {
+            "word": "데우다",
+            "image": "path",
+            "sound": {
+                "start": 0,
+                "end": 0
+            },
+            "data": {
+                "word": "데우다",
+                "option": [
+                    "덥다",
+                    "식히다",
+                    "넓히다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "밝다",
+            "image": "path",
+            "sound": {
+                "start": "004781",
+                "end": "004880"
+            },
+            "data": {
+                "word": "밝다",
+                "option": [
+                    "빨갛다",
+                    "보이다",
+                    "어둡다"
+                ],
+                "a_idx": 2
+            }
+        },
+        {
+            "word": "크다",
+            "image": "path",
+            "sound": {
+                "start": "004990",
+                "end": "005070"
+            },
+            "data": {
+                "word": "크다",
+                "option": [
+                    "거대하다",
+                    "작다",
+                    "자다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "짧다",
+            "image": "path",
+            "sound": {
+                "start": "005190",
+                "end": "005310"
+            },
+            "data": {
+                "word": "짧다",
+                "option": [
+                    "작다",
+                    "길다",
+                    "굵다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "뜨겁다",
+            "image": "path",
+            "sound": {
+                "start": "005410",
+                "end": "005516"
+            },
+            "data": {
+                "word": "뜨겁다",
+                "option": [
+                    "차갑다",
+                    "차지하다",
+                    "멀다"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "쉽다",
+            "image": "path",
+            "sound": {
+                "start": "005620",
+                "end": "005730"
+            },
+            "data": {
+                "word": "쉽다",
+                "option": [
+                    "즐겁다",
+                    "시다",
+                    "어렵다"
+                ],
+                "a_idx": 2
+            }
+        },
+        {
+            "word": "무겁다",
+            "image": "path",
+            "sound": {
+                "start": "005827",
+                "end": "005960"
+            },
+            "data": {
+                "word": "무겁다",
+                "option": [
+                    "가볍다",
+                    "먹다",
+                    "가렵다"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "부드럽다",
+            "image": "path",
+            "sound": {
+                "start": "010060",
+                "end": "010179"
+            },
+            "data": {
+                "word": "부드럽다",
+                "option": [
+                    "거칠다",
+                    "따뜻하다",
+                    "졸리다"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "더럽다",
+            "image": "path",
+            "sound": {
+                "start": "010285",
+                "end": "010389"
+            },
+            "data": {
+                "word": "더럽다",
+                "option": [
+                    "깨끗하다",
+                    "덥다",
+                    "춥다"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "지루하다",
+            "image": "path",
+            "sound": {
+                "start": "010500",
+                "end": "010623"
+            },
+            "data": {
+                "word": "지루하다",
+                "option": [
+                    "뛰다",
+                    "재미있다",
+                    "아프다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "깨끗하다",
+            "image": "path",
+            "sound": {
+                "start": "010730",
+                "end": "010832"
+            },
+            "data": {
+                "word": "깨끗하다",
+                "option": [
+                    "더럽다",
+                    "뾰족하다",
+                    "맛있다"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "탁하다",
+            "image": "path",
+            "sound": {
+                "start": "010949",
+                "end": "011052"
+            },
+            "data": {
+                "word": "탁하다",
+                "option": [
+                    "맑고 곱다",
+                    "조용하다",
+                    "뜨겁다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "시끄럽다",
+            "image": "path",
+            "sound": {
+                "start": "011160",
+                "end": "011260"
+            },
+            "data": {
+                "word": "시끄럽다",
+                "option": [
+                    "시끄럽다",
+                    "조용하다",
+                    "여자"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "남자",
+            "image": "path",
+            "sound": {
+                "start": "011400",
+                "end": "011480"
+            },
+            "data": {
+                "word": "남자",
+                "option": [
+                    "아이",
+                    "사람",
+                    "여자"
+                ],
+                "a_idx": 2
+            }
+        },
+        {
+            "word": "위",
+            "image": "path",
+            "sound": {
+                "start": "000495",
+                "end": "000552"
+            },
+            "data": {
+                "word": "위",
+                "option": [
+                    "위장",
+                    "옆",
+                    "아래"
+                ],
+                "a_idx": 2
+            }
+        },
+        {
+            "word": "왼손",
+            "image": "path",
+            "sound": {
+                "start": "011812",
+                "end": "011910"
+            },
+            "data": {
+                "word": "왼손",
+                "option": [
+                    "오른손",
+                    "장갑",
+                    "머리"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "낮",
+            "image": "path",
+            "sound": {
+                "start": 0,
+                "end": 0
+            },
+            "data": {
+                "word": "낮",
+                "option": [
+                    "발",
+                    "담",
+                    "밤"
+                ],
+                "a_idx": 2
+            }
+        },
+        {
+            "word": "느리다",
+            "image": "path",
+            "sound": {
+                "start": "012216",
+                "end": "012295"
+            },
+            "data": {
+                "word": "느리다",
+                "option": [
+                    "늦다",
+                    "빠르다",
+                    "달리다"
+                ],
+                "a_idx": 1
+            }
+        },
+        {
+            "word": "자르다",
+            "image": "path",
+            "sound": {
+                "start": "012430",
+                "end": "012580"
+            },
+            "data": {
+                "word": "자르다",
+                "option": [
+                    "붙이다",
+                    "접다",
+                    "타다"
+                ],
+                "a_idx": 0
+            }
+        },
+        {
+            "word": "녹이다",
+            "image": "path",
+            "sound": {
+                "start": 0,
+                "end": 0
+            },
+            "data": {
+                "word": "녹이다",
+                "option": [
+                    "얼리다",
+                    "춥다",
+                    "흐르다"
+                ],
+                "a_idx": 0
+            }
+        }
+    ]
+}
