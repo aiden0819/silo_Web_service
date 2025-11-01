@@ -39,3 +39,4 @@ pnpm-lock.yaml
 *.ntvs*
 *.njsproj
 *.sln
+*.pyc

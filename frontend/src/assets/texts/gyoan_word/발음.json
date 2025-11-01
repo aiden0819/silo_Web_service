@@ -1,0 +1,89 @@
+{
+    "base_path": {
+        "img": "./src/assets/images/발음",
+        "sound": "./src/assets/sounds/발음.wav"
+    },
+    "words": [
+        
+        {
+            "word": "ㄷ",
+            "image": "path",
+            "sound": {
+                "start": 0,
+                "end": 0
+            },
+            "data": {
+                "word": "ㄷ",
+                "chunks": [
+                    { "word": "달", "sound": { "start": "000846", "end": "000881" } },
+                    { "word": "돌", "sound": { "start": "001027", "end": "001072" } },
+                    { "word": "닭", "sound": { "start": "001203", "end": "001230" } },
+                    { "word": "도로", "sound": { "start": "001387", "end": "001435" } },
+                    { "word": "다리", "sound": { "start": "001564", "end": "001610" } },
+                    { "word": "다리미", "sound": { "start": "001746", "end": "001816" } },
+                    { "word": "돋보기", "sound": { "start": "001960", "end": "002050" } }
+                ]
+            }
+        },
+        {
+            "word": "ㅂ",
+            "image": "path",
+            "sound": {
+                "start": 0,
+                "end": 0
+            },
+            "data": {
+                "word": "ㅂ",
+                "chunks": [
+                    { "word": "밥", "sound": { "start": "002410", "end": "002480" } },
+                    { "word": "밤", "sound": { "start": "002586", "end": "002650" } },
+                    { "word": "배", "sound": { "start": "002710", "end": "002816" } },
+                    { "word": "바지", "sound": { "start": "002940", "end": "003014" } },
+                    { "word": "부부", "sound": { "start": "003149", "end": "003231" } },
+                    { "word": "바나나", "sound": { "start": "003350", "end": "003450" } },
+                    { "word": "보라색", "sound": { "start": "003561", "end": "003639" } }
+                ]
+            }
+        },
+        {
+            "word": "ㅍ",
+            "image": "path",
+            "sound": {
+                "start": 0,
+                "end": 0
+            },
+            "data": {
+                "word": "ㅍ",
+                "chunks": [
+                    { "word": "풀", "sound": { "start": "004000", "end": "004058" } },
+                    { "word": "파", "sound": { "start": "004165", "end": "004236" } },
+                    { "word": "피", "sound": { "start": "004364", "end": "004440" } },
+                    { "word": "파랑", "sound": { "start": "004571", "end": "004673" } },
+                    { "word": "피리", "sound": { "start": "004787", "end": "004866" } },
+                    { "word": "피아노", "sound": { "start": "004976", "end": "005068" } },
+                    { "word": "파란색", "sound": { "start": "005224", "end": "005348" } }
+                ]
+            }
+        },
+        {
+            "word": "ㅅ",
+            "image": "path",
+            "sound": {
+                "start": 0,
+                "end": 0
+            },
+            "data": {
+                "word": "ㅅ",
+                "chunks": [
+                    { "word": "새", "sound": { "start": "005725", "end": "005815" } },
+                    { "word": "소", "sound": { "start": "005924", "end": "010011" } },
+                    { "word": "산", "sound": { "start": "010120", "end": "010207" } },
+                    { "word": "사과", "sound": { "start": "010337", "end": "010432" } },
+                    { "word": "사랑", "sound": { "start": "010565", "end": "010665" } },
+                    { "word": "손수건", "sound": { "start": "010841", "end": "010942" } },
+                    { "word": "사이다", "sound": { "start": "011119", "end": "011221" } }
+                ]
+            }
+        }
+    ]
+}
