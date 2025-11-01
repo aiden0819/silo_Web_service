@@ -67,7 +67,7 @@ class ProgressLogData {
     /** @type {number} */
     user_id;
     /** @type {boolean} */
-    is_evaluation; // true: 평가 결과, false: 로드맵 진행 상황
+    is_diagnosis; // true: 평가 결과, false: 로드맵 진행 상황
     /** @type {string} */
     time_stamp; // 시간 정보는 문자열로 가정
 
@@ -85,9 +85,9 @@ class ProgressLogData {
      */
     constructor(data) {
         this.user_id = data.user_id;
-        this.is_evaluation = data.is_evaluation;
+        this.is_diagnosis = data.is_diagnosis;
 
-        if (data.is_evaluation) {
+        if (data.is_diagnosis) {
             this.detail = data.evaluation;
             this.scores = {
                 overall: data.evaluation.overall,
