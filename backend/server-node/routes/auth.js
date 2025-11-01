@@ -1,8 +1,10 @@
 require('dotenv').config();
 const express = require('express');
-const { getJwtSecret, signToken } = require('../src/jwt');
-const User = require('../src/db/schemas/user');
+const { getJwtSecret, signToken } = require('../src/utils/jwt');
 const { setCookie } = require('../src/utils/cookie');
+const { getLoginDtoByUserId, getLogoutDto } = require('../src/db/dto/login');
+const { createSignupDto } = require('../src/db/dto/signup');
+
 const router = express.Router();
 
 // 쿠키 삭제 함수
@@ -28,8 +30,8 @@ function createAuthRouter(jwtSecret, requireAuth) {
 			return res.status(400).json({ ok: false, error: 'username and password required' });
 		}
 		try {
-			const user = await User.create(username, password);
-			return res.json({ ok: true, user: user.getPublicInfo() });
+			const user = await createSignupDto(username, password);
+			return res.json({ ok: true, user });
 		} catch (err) {
 			if (err && (err.code === 'USER_EXISTS' || /duplicate key/.test(String(err.message)))) {
 				return res.status(409).json({ ok: false, error: 'username already exists' });
@@ -45,23 +47,25 @@ function createAuthRouter(jwtSecret, requireAuth) {
 			return res.status(400).json({ ok: false, error: 'username and password required' });
 		}
 		try {
-			const user = await User.validateUserPassword(username, password);
-			if (!user) {
-				return res.status(401).json({ ok: false, error: 'invalid credentials' });
-			}
+			const result = await getLoginDtoByUserId({ userIdString: username, password });
 			const secret = getJwtSecret(jwtSecret);
-			const token = signToken({ userId: user.id, username: user.username }, secret, { expiresIn: '1d' });
+			const token = signToken(
+				{ user_id: result.user.user_id, type: result.user.type },
+				secret,
+				{ expiresIn: '1d' }
+			);
 			setCookie(res, 'token', token, { httpOnly: true, sameSite: 'Lax', path: '/' });
-			return res.json({ ok: true, username: user.username, token });
+			return res.json({ ok: true, ...result, token });
 		} catch (err) {
-			return res.status(500).json({ ok: false, error: err.message });
+			return res.status(err.status || 500).json({ ok: false, error: err.message });
 		}
 	});
 
 	// POST /logout
-	router.post('/logout', requireAuth, (req, res) => {
+	router.post('/logout', requireAuth, async (req, res) => {
 		clearCookie(res, 'token', { path: '/' });
-		return res.json({ ok: true });
+		const result = await getLogoutDto();
+		return res.json({ ok: true, ...result });
 	});
 
 	return router;
