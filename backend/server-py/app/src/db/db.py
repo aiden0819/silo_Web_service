@@ -23,11 +23,11 @@ class Database:
         """Initialize database connection using environment variables from .env file"""
         try:
             # Get database configuration from environment variables
-            db_host = os.getenv('DB_HOST', 'localhost')
-            db_port = int(os.getenv('DB_PORT', '5432'))
-            db_name = database or os.getenv('DB_NAME', 'silosiro_db')
-            db_user = os.getenv('DB_USER', 'postgres')
-            db_password = os.getenv('DB_PASSWORD', 'password')
+            db_host = os.getenv('PGHOST', 'localhost')
+            db_port = int(os.getenv('PGPORT', '5432'))
+            db_name = database or os.getenv('PGDATABASE', 'postgres')
+            db_user = os.getenv('PGUSER', 'postgres')
+            db_password =int( os.getenv('PGPASSWORD', '3115'))
             
             # Create database URL
             url = URL.create(
@@ -40,11 +40,13 @@ class Database:
             )
             
             # Create engine with connection pooling
+            # client_encoding='utf8' 설정으로 인코딩 문제 해결
             self.engine = create_engine(
                 url, 
                 echo=echo,
                 pool_pre_ping=True,
-                pool_recycle=300
+                pool_recycle=300,
+            
             )
             
             # Create session factory
