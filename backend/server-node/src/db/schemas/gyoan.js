@@ -51,51 +51,95 @@ const GyoanSchema = new EntitySchema({
  */
 
 /**
- * @typedef {Object} SoundInfo
- * @property {string} path
- * @property {number} start
- * @property {number} end
+ * SoundInfo: 사운드 경로 및 시작/종료 시간 정보
  */
+class SoundInfo {
+    /**
+     * @param {string} path
+     * @param {number} start
+     * @param {number} end
+     */
+    constructor(path, start, end) {
+        this.path = path;
+        this.start = start;
+        this.end = end;
+    }
+}
 
 /**
- * @typedef {Object} DescItem
- * @property {string} word - 설명 텍스트
- * @property {SoundInfo} sound - 사운드 정보
+ * DescItem: 교안 설명의 개별 항목
  */
+class DescItem {
+    /**
+     * @param {string} word
+     * @param {{path: string, start: number, end: number}} soundData
+     */
+    constructor(word, soundData) {
+        this.word = word;
+        this.sound = new SoundInfo(
+            soundData.path || '',
+            soundData.start || 0,
+            soundData.end || 0
+        );
+    }
+}
 
+/**
+ * GyoanData: 교안의 'data' 필드 내부 구조 (DescItem 목록)
+ */
 class GyoanData {
     /** @type {DescItem[]} */
     desc;
 
     /**
-     * @param {{desc: DescItem[]}} data
+     * @param {{desc: Array<{word: string, sound: {path: string, start: number, end: number}}>}} data
      */
     constructor(data) {
-        this.desc = data.desc;
+        this.desc = (data.desc || []).map(item => 
+            new DescItem(item.word, item.sound)
+        );
     }
 }
 
-//---
+/**
+ * WordData: 단어 항목 내의 문제 데이터 (선택지, 정답)
+ */
+class WordData {
+    /**
+     * @param {{word: string, option: string[], a_idx: number}} data
+     */
+    constructor(data) {
+        this.word = data.word || '';
+        this.option = data.option || [];
+        this.a_idx = data.a_idx || 0;
+    }
+}
 
 /**
- * 5. 단어(Word) 정보 모델
+ * WordItem: 교안 단어 목록의 개별 항목
  */
+class WordItem {
+    /**
+     * @param {{word: string, image: string, sound: {path: string, start: number, end: number}, data: {word: string, option: string[], a_idx: number}}} item
+     */
+    constructor(item) {
+        this.word = item.word || '';
+        this.image = item.image || '';
+        
+        const soundData = item.sound || {};
+        this.sound = new SoundInfo(
+            soundData.path || '',
+            soundData.start || 0,
+            soundData.end || 0
+        );
+        
+        this.data = new WordData(item.data || {});
+    }
+}
 
 /**
- * @typedef {Object} WordData
- * @property {string} word - 단어
- * @property {string[]} option - 선택지
- * @property {number} a_idx - 정답 인덱스
+ * GyoanWords: 교안의 'words' 필드 내부 구조 (기본 경로 및 WordItem 목록)
  */
-
-/**
- * @typedef {Object} WordItem
- * @property {string} word - 단어 이름
- * @property {string} image - 이미지 경로
- * @property {SoundInfo} sound - 사운드 정보 (단어)
- * @property {WordData} data - 문제 데이터
- */
-
 class GyoanWords {
     /** @type {{img: string, sound: string}} */
     base_path;
@@ -103,15 +147,19 @@ class GyoanWords {
     words;
 
     /**
-     * @param {{base_path: {img: string, sound: string}, words: WordItem[]}} data
+     * @param {{base_path: {img: string, sound: string}, words: Array<{word: string, image: string, sound: {path: string, start: number, end: number}, data: {word: string, option: string[], a_idx: number}}>}} data
      */
     constructor(data) {
-        this.base_path = data.base_path;
-        this.words = data.words;
+        this.base_path = data.base_path || {};
+        this.words = (data.words || []).map(item => new WordItem(item));
     }
 }
 
+module.exports.SoundInfo = SoundInfo;
+module.exports.DescItem = DescItem;
 module.exports.GyoanData = GyoanData;
+module.exports.WordData = WordData;
+module.exports.WordItem = WordItem;
 module.exports.GyoanWords = GyoanWords;
 
 module.exports = GyoanSchema;

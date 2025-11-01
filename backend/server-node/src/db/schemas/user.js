@@ -3,7 +3,7 @@ const { TimestampMixin } = require('./base');
 
 const UserSchema = new EntitySchema({
     name: 'User',
-    tableName: 'users',
+    tableName: 'user',
     columns: {
         id: {
             primary: true,

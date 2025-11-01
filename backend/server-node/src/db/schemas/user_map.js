@@ -58,60 +58,120 @@ const UserMapSchema = new EntitySchema({
 /**
  * 3. 피드백 및 로드맵/평가 기록 모델 (UserMapFeedback & ProgressLog)
  */
-/**
- * @typedef {Object} Store
- * @property {number} point - 포인트
- * @property {number} gems - 보석
- */
 
 /**
- * @typedef {Object} UploadTexts
- * @property {string} patient - 환자 이름
- * @property {string} caregiver - 보호자 이름
- * @property {string} relation - 관계
+ * Store: 포인트와 보석 정보
  */
+class Store {
+    /**
+     * @param {{point: number, gems: number}} data
+     */
+    constructor(data) {
+        this.point = data.point || 0;
+        this.gems = data.gems || 0;
+    }
+}
 
 /**
- * @typedef {Object} UploadPaths
- * @property {string} patient - 환자 파일 경로
- * @property {string} caregiver - 보호자 파일 경로
+ * Diagnosis: 진단 정보
  */
+class Diagnosis {
+    /**
+     * @param {{stroke: boolean, disease_name: string, occurrence: string, objective: number, score: number, gyoan_level: number, intensity: string}} data
+     */
+    constructor(data) {
+        this.stroke = data.stroke || false;
+        this.disease_name = data.disease_name || '';
+        this.occurrence = data.occurrence || '';
+        this.objective = data.objective || 0;
+        this.score = data.score || 0;
+        this.gyoan_level = data.gyoan_level || 0;
+        this.intensity = data.intensity || '';
+    }
+}
 
 /**
- * @typedef {Object} UploadConst
- * @property {{text: UploadTexts, images: UploadPaths, sound: UploadPaths}} const - 기본 정보 업로드
- * @property {{texts: {text_img: Record<string, string>}, images: {source: string[]}, sounds: {source: string[]}}} week_1 - 1주차 활동 업로드
+ * WeekActivity: 주차별 활동 기록 (예: week_1)
  */
+class WeekActivity {
+    /** @type {Record<string, Record<string, any>>} */
+    texts; // text_img, text_link 구조
+    /** @type {Record<string, string[]>} */
+    images; // source 리스트
+    /** @type {Record<string, string[]>} */
+    link; // source 리스트
 
+    /**
+     * @param {{texts: Record<string, Record<string, any>>, images: Record<string, string[]>, link: Record<string, string[]>}} data
+     */
+    constructor(data) {
+        // texts: {text_img: {...}, text_link: {...}}
+        this.texts = data.texts || {};
+        // images: {source: [...]}
+        this.images = data.images || {};
+        // link: {source: [...]}
+        this.link = data.link || {};
+    }
+}
+
+/**
+ * UserMapData: UserMap 테이블의 'data' 필드 내부 구조를 담는 메인 클래스
+ */
 class UserMapData {
-    /** @type {Record<string, {name: string, phone: number, birth: number, gender: 'man' | 'woman'}>} */
-    users;
+    /** @type {Record<string, Object>} */
+    users; // user1, user2 등의 사용자 정보 (동적 키 처리)
     /** @type {Store} */
     store;
     /** @type {string[]} */
     badge;
-    /** @type {UploadConst} */
-    upload;
+    /** @type {Diagnosis|null} */
+    diagnosis;
+    /** @type {Record<string, WeekActivity>} */
+    upload_weeks; // 'upload' 내의 'week_X' 구조
 
     /**
-     * @param {Object} data - 'usermap' 원본 데이터
+     * @param {Object} rawData - 'usermap' 원본 데이터
      */
-    constructor(data) {
-        // user1, user2 등 사용자 목록 추출 (동적 키 처리)
+    constructor(rawData) {
         this.users = {};
-        for (const key in data) {
-            if (key.startsWith('user')) {
-                this.users[key] = data[key];
+        this.upload_weeks = {};
+        
+        // Store, Badge 추출
+        this.store = new Store(rawData.store || {});
+        this.badge = rawData.badge || [];
+        
+        // Diagnosis 추출
+        const diagnosisData = rawData.diagnosis;
+        if (diagnosisData) {
+            this.diagnosis = new Diagnosis(diagnosisData);
+        } else {
+            this.diagnosis = null;
+        }
+        
+        // user1, user2 등 동적 사용자 정보 추출
+        for (const key in rawData) {
+            if (key.startsWith('user') && typeof rawData[key] === 'object') {
+                this.users[key] = rawData[key];
             }
         }
         
-        this.store = data.store;
-        this.badge = data.badge;
-        this.upload = data.upload;
+        // Upload Data 처리 (week_X 구조)
+        const uploadData = rawData.upload || {};
+        
+        // Dynamic week_X 키 처리
+        for (const key in uploadData) {
+            if (key.startsWith('week_') && typeof uploadData[key] === 'object') {
+                this.upload_weeks[key] = new WeekActivity(uploadData[key]);
+            }
+        }
     }
 }
 
+module.exports.Store = Store;
+module.exports.Diagnosis = Diagnosis;
+module.exports.WeekActivity = WeekActivity;
 module.exports.UserMapData = UserMapData;
+
 module.exports = UserMapSchema;
 
 

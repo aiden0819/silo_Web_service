@@ -5,12 +5,12 @@ const { verifyToken, getJwtSecret, signToken } = require('./src/jwt');
 const { createRequireAuth } = require('./src/middleware');
 const { createAuthRouter } = require('./routes/auth');
 const { createUserRouter } = require('./routes/user');
+const { initializeDatabase, checkDatabaseConnection } = require('./src/db/db');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-
-const JWT_SECRET = process.env.JWT_SECRET ;
+const JWT_SECRET = process.env.JWT_SECRET;
 
 // 쿠키 파싱 미들웨어 (직접 구현)
 function parseCookies(req, res, next) {
@@ -80,6 +80,31 @@ app.get(['/', '/home'], async (req, res, next) => {
     return res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-app.listen(PORT, () => {
-	console.log(`Server is running on http://localhost:${PORT}`);
-});
+// 데이터베이스 초기화 및 서버 시작
+async function startServer() {
+    try {
+        // 데이터베이스 초기화 및 스키마 체크/생성
+        console.log('[Server] Initializing database connection...');
+        await initializeDatabase();
+        
+        // 데이터베이스 연결 상태 확인
+        const dbStatus = await checkDatabaseConnection();
+        if (!dbStatus.connected) {
+            console.error('[Server] Database connection check failed:', dbStatus.error);
+            process.exit(1);
+        }
+        console.log('[Server] Database connection verified');
+        
+        // Express 서버 시작
+        app.listen(PORT, () => {
+            console.log(`[Server] Server is running on http://localhost:${PORT}`);
+            console.log(`[Server] Environment: ${process.env.NODE_ENV || 'development'}`);
+        });
+    } catch (error) {
+        console.error('[Server] Failed to start server:', error);
+        process.exit(1);
+    }
+}
+
+// 서버 시작
+startServer();

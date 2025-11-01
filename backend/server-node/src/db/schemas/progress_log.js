@@ -43,67 +43,105 @@ const ProgressLogSchema = new EntitySchema({
 });
 
 /**
- * 3. 피드백 및 로드맵/평가 기록 모델 ( ProgressLog)
- */
-/**
- * @typedef {Object} EvaluationScores
- * @property {number} overall - 전체 점수
- * @property {number} ddaram - 따라 말하기
- * @property {number} ssro - 스스로 말하기
- * @property {number} aladg - 알아듣기
- * @property {number} ermdg - 의미 말하기
- * @property {number} [active_score] - 활동 점수 (로드맵에만 있음)
+ * 3. 피드백 및 로드맵/평가 기록 모델 (ProgressLog)
  */
 
 /**
- * @typedef {Object} RoadmapEvaluation
- * @property {string} type - 교안 유형 ("같은 글자", "그림보고 이름" 등)
- * @property {number} level - 레벨
- * @property {string} evaluation_type - 평가 유형 ("따라말하기" 등)
- * @property {number} score - 점수
+ * EvaluationScores: JSON 필드 'data' 내부에 포함되는 평가 점수 구조
  */
+class EvaluationScores {
+    /**
+     * @param {{overall: number, ddaram: number, ssro: number, aladg: number, ermdg: number, active_score?: number}} scoresData
+     */
+    constructor(scoresData) {
+        this.overall = scoresData.overall || 0.0;
+        this.ddaram = scoresData.ddaram || 0.0;
+        this.ssro = scoresData.ssro || 0.0;
+        this.aladg = scoresData.aladg || 0.0;
+        this.ermdg = scoresData.ermdg || 0.0;
+        this.active_score = scoresData.active_score;
+    }
+}
 
+/**
+ * RoadmapEvaluation: JSON 필드 'data' 내부에 포함되는 교안 평가 항목
+ */
+class RoadmapEvaluation {
+    /**
+     * @param {{id: number, type: string, level: number, evaluation_type: string, score: number, active_score?: number, time_stamp?: string}} gyoanData
+     */
+    constructor(gyoanData) {
+        this.id = gyoanData.id || 0;
+        this.type = gyoanData.type || '';
+        this.level = gyoanData.level || 0;
+        this.evaluation_type = gyoanData.evaluation_type || '';
+        this.active_score = gyoanData.active_score;
+        this.score = gyoanData.score || 0.0;
+        this.time_stamp = gyoanData.time_stamp || '';
+    }
+}
+
+/**
+ * RoadmapData: roadmap 데이터 구조
+ */
+class RoadmapData {
+    /** @type {string} */
+    name;
+    /** @type {boolean} */
+    completed;
+    /** @type {RoadmapEvaluation[]} */
+    gyoans;
+    /** @type {EvaluationScores} */
+    evaluation;
+
+    /**
+     * @param {{name: string, completed: boolean, gyoans: Array, evaluation: Object}} roadmapData
+     */
+    constructor(roadmapData) {
+        this.name = roadmapData.name || '';
+        this.completed = roadmapData.completed || false;
+        this.gyoans = (roadmapData.gyoans || []).map(g => new RoadmapEvaluation(g));
+        this.evaluation = new EvaluationScores(roadmapData.evaluation || {});
+    }
+}
+
+/**
+ * ProgressLogData: ProgressLog 테이블의 'data' 필드 내부 구조를 담는 메인 클래스
+ */
 class ProgressLogData {
     /** @type {number} */
     user_id;
     /** @type {boolean} */
-    is_diagnosis; // true: 평가 결과, false: 로드맵 진행 상황
-    /** @type {string} */
-    time_stamp; // 시간 정보는 문자열로 가정
+    is_diagnosis;
+    /** @type {RoadmapData|null} */
+    roadmap;
+    /** @type {EvaluationScores|null} */
+    evaluation;
 
     /**
-     * @type {{name: string, completed: boolean | undefined, gyoans: GyoanEvaluation[], time_stamp: string}}
-     * - 'evaluation' 또는 'roadmap' 데이터 중 하나를 담음
+     * @param {Object} rawData - progress_log 원본 데이터 항목
      */
-    detail;
-
-    /** @type {EvaluationScores} */
-    scores;
-
-    /**
-     * @param {Object} data - progress_log 원본 데이터 항목 (배열의 각 요소)
-     */
-    constructor(data) {
-        this.user_id = data.user_id;
-        this.is_diagnosis = data.is_diagnosis;
-
-        if (data.is_diagnosis) {
-            this.detail = data.evaluation;
-            this.scores = {
-                overall: data.evaluation.overall,
-                ddaram: data.evaluation.ddaram,
-                ssro: data.evaluation.ssro,
-                aladg: data.evaluation.aladg,
-                ermdg: data.evaluation.ermdg,
-            };
+    constructor(rawData) {
+        this.user_id = rawData.user_id || 0;
+        this.is_diagnosis = rawData.is_diagnosis || false;
+        
+        if (this.is_diagnosis) {
+            // 진단 데이터인 경우 evaluation 필드 처리
+            const evaluationData = rawData.evaluation || {};
+            this.evaluation = new EvaluationScores(evaluationData);
+            this.roadmap = null;
         } else {
-            this.detail = data.roadmap;
-            this.scores = data.roadmap.evaluation;
+            // 로드맵 데이터인 경우 roadmap 필드 처리
+            const roadmapData = rawData.roadmap || {};
+            this.roadmap = new RoadmapData(roadmapData);
+            this.evaluation = null;
         }
-        this.time_stamp = this.detail.time_stamp;
     }
 }
 
+module.exports.EvaluationScores = EvaluationScores;
+module.exports.RoadmapEvaluation = RoadmapEvaluation;
+module.exports.RoadmapData = RoadmapData;
 module.exports.ProgressLogData = ProgressLogData;
 
 module.exports = ProgressLogSchema;
