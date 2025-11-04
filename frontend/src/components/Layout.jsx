@@ -1,7 +1,20 @@
 // src/components/Layout.jsx
 import Gnb from "./Gnb";
+import { useLocation } from "react-router-dom";
 
 export default function Layout({ children }) {
+  const { pathname } = useLocation();
+  const hideGnb = pathname === "/" || pathname === "/login" || pathname.startsWith("/signup");
+
+  if (hideGnb) {
+    return (
+      <div style={styles.pageCol}>
+        <main style={styles.main}>{children}</main>
+        <Footer />
+      </div>
+    );
+  }
+
   return (
     <div style={styles.shell}>
       <Gnb />
