@@ -4,7 +4,7 @@ import { useLocation } from "react-router-dom";
 
 export default function Layout({ children }) {
   const { pathname } = useLocation();
-  const hideGnb = pathname === "/" || pathname === "/login" || pathname.startsWith("/signup");
+  const hideGnb = pathname === "/" || pathname === "/login" || pathname.startsWith("/signup") || pathname === "/diagnosis";
 
   // gnb 숨기기
   if (hideGnb) {
