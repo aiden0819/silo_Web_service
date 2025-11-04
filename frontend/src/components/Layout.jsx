@@ -6,6 +6,7 @@ export default function Layout({ children }) {
   const { pathname } = useLocation();
   const hideGnb = pathname === "/" || pathname === "/login" || pathname.startsWith("/signup");
 
+  // gnb 숨기기
   if (hideGnb) {
     return (
       <div style={styles.pageCol}>

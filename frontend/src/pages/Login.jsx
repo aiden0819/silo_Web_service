@@ -1,5 +1,6 @@
 // src/pages/Login.jsx
 import { Link } from "react-router-dom";
+import { PrimaryButton } from "../components/Buttons";
 
 export default function Login() {
   return (
@@ -17,9 +18,7 @@ export default function Login() {
           <Field label="비밀번호">
             <input style={styles.input} type="password" placeholder="Password" />
           </Field>
-          <button type="submit" style={styles.primaryBtn}>
-            로그인
-          </button>
+          <PrimaryButton type="submit">로그인</PrimaryButton>
         </form>
 
         <div style={styles.switchRow}>

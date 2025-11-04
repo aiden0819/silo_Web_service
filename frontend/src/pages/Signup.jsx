@@ -1,6 +1,7 @@
 // src/pages/Signup.jsx
 import { useState } from "react";
 import "../styles/signup.css";
+import { PrimaryButton, SecondaryButton } from "../components/Buttons";
 
 export default function Signup() {
   const [selected, setSelected] = useState("환자"); // 기본 선택값
@@ -56,7 +57,7 @@ export default function Signup() {
             ))}
           </div>
           <div className="su-navRowCenter">
-            <button className="su-ctaBtn" onClick={() => setStep(1)}>다음</button>
+            <PrimaryButton onClick={() => setStep(1)} style={{ minWidth: 520, maxWidth: "92vw" }}>다음</PrimaryButton>
           </div>
           <div className="su-loginHint">기존 계정이 있으신가요? <a href="/login" style={{ textDecoration: "underline" }}>로그인</a></div>
         </div>
@@ -216,8 +217,8 @@ export default function Signup() {
           </Row>
 
           <div className="su-navRow">
-            <button type="button" className="su-prevBtn" onClick={() => setStep(0)}>이전</button>
-            <button type="submit" className="su-primaryBtn">다음</button>
+            <SecondaryButton type="button" onClick={() => setStep(0)}>이전</SecondaryButton>
+            <PrimaryButton type="submit">회원가입</PrimaryButton>
           </div>
         </form>
         </div>

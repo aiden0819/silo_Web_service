@@ -1,5 +1,6 @@
 import greetGif from "/greet1.gif";
 import { useNavigate } from "react-router-dom";
+import { PrimaryButton } from "../components/Buttons";
 
 export default function Landing() {
   const navigate = useNavigate();
@@ -24,7 +25,7 @@ export default function Landing() {
           <li>쉬운 복습 시스템</li>
           <li>대시보드를 통한 학습 진척도 확인</li>
         </ul>
-        <button style={S.cta} onClick={() => navigate("/signup")}>시작하기</button>
+        <PrimaryButton onClick={() => navigate("/signup")} style={{ marginTop: 20 }}>시작하기</PrimaryButton>
       </div>
     </section>
   );
@@ -47,7 +48,7 @@ const S = {
   kicker: { fontSize: 12, color: "#6b7280", marginBottom: 8 },
   title: { fontSize: 26, fontWeight: 900, lineHeight: 1.25, margin: "6px 0 12px", whiteSpace: "nowrap" },
   subtitle: { fontSize: 14, color: "#6b7280", marginBottom: 14 },
-  bullets: { margin: 0, paddingLeft: 20, listStyle: "disc", listStylePosition: "outside", display: "grid", gap: 6, color: "#4b5563", fontSize: 14 },
+  bullets: { margin: 0, paddingLeft: 20, listStyle: "disc", listStylePosition: "outside", display: "grid", gap: 6, color: "#9ca3af", fontSize: 14 },
   cta: {
     marginTop: 18,
     height: 48,
