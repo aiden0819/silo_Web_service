@@ -1,29 +1,33 @@
 // src/components/Gnb.jsx
 import { NavLink } from "react-router-dom";
+import homeIcon from "../assets/images/gnb_image/home.png";
+import withIcon from "../assets/images/gnb_image/with.png";
+import aloneIcon from "../assets/images/gnb_image/alone.png";
+import dashboardIcon from "../assets/images/gnb_image/dashboard.png";
+import profileIcon from "../assets/images/gnb_image/profile.png";
 
 export default function Gnb() {
   return (
     <aside style={S.wrap}>
       <div>
-        <div style={S.logo}>실어증 치료 플랫폼</div>
+        <div className="brand" style={S.logo}>실어시러</div>
         <nav style={S.nav}>
-          <Item to="/home"      label="홈" />
-          <Item to="/together"  label="같이하기" />
-          <Item to="/solo"      label="혼자하기" />
-          <Item to="/dashboard" label="대시보드" />
-          <Item to="/test"      label="평가(Test)" /> {/* 임시로 gnb에 추가 (진단 페이지 테스트용) */}
+          <Item to="/home"      label="홈"       icon={homeIcon} />
+          <Item to="/together"  label="같이하기" icon={withIcon} />
+          <Item to="/solo"      label="혼자하기" icon={aloneIcon} />
+          <Item to="/dashboard" label="대시보드" icon={dashboardIcon} />
         </nav>
       </div>
 
       <div style={S.userRow}>
-        <span style={S.userIcon}>👤</span>
+        <img src={profileIcon} alt="프로필" style={S.userImg} />
         <span>홍길동 님</span>
       </div>
     </aside>
   );
 }
 
-function Item({ to, label }) {
+function Item({ to, label, icon }) {
   return (
     <NavLink
       to={to}
@@ -35,14 +39,17 @@ function Item({ to, label }) {
         background: isActive ? "#f8fafc" : "transparent",
       })}
     >
-      {label}
+      <span style={S.itemRow}>
+        {icon && <img src={icon} alt="" style={S.icon} />}
+        <span>{label}</span>
+      </span>
     </NavLink>
   );
 }
 
 const S = {
   wrap: {
-    width: 220,
+    width: 190,
     height: "100vh",
     position: "sticky",
     top: 0,
@@ -53,9 +60,11 @@ const S = {
     background: "#f5f5f5",
     borderRight: "1px solid #e5e7eb",
   },
-  logo: { fontSize: 12, fontWeight: 800, letterSpacing: "-0.01em", marginBottom: 12 },
-  nav: { display: "flex", flexDirection: "column", gap: 6, marginTop: 8 },
-  item: { display: "block", padding: "12px 12px", borderRadius: 8, textDecoration: "none", transition: "background .15s" },
-  userRow: { display: "flex", alignItems: "center", gap: 8, fontSize: 13, padding: "8px 10px", borderRadius: 999, background: "#eaeaea" },
-  userIcon: { fontSize: 16 },
+  logo: { fontSize: 32, textAlign: "center", fontWeight: 800, letterSpacing: "-0.01em", marginBottom: 20 },
+  nav: { display: "flex", flexDirection: "column", gap: 8, marginTop: 8 },
+  item: { display: "block", padding: "10px 12px", borderRadius: 12, textDecoration: "none", transition: "background .15s" },
+  itemRow: { display: "inline-flex", alignItems: "center", gap: 10 },
+  icon: { width: 22, height: 22, objectFit: "contain" },
+  userRow: { display: "flex", alignItems: "center", gap: 8, fontWeight: 600, fontSize: 15, padding: "8px 10px", borderRadius: 999, background: "#eaeaea" },
+  userImg: { width: 18, height: 18, objectFit: "contain" },
 };
