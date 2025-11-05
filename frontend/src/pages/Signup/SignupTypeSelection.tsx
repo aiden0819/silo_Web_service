@@ -1,11 +1,19 @@
+import { Dispatch, SetStateAction } from "react";
 import { MainButton } from "../../components/Buttons";
+
+interface SignupTypeSelectionProps {
+  selected: string;
+  setSelected: Dispatch<SetStateAction<string>>;
+  setForm: (updater: (prev: { type: string }) => { type: string }) => void;
+  onNext: () => void;
+}
 
 export default function SignupTypeSelection({
   selected,
   setSelected,
   setForm,
   onNext,
-}) {
+}: SignupTypeSelectionProps) {
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] p-8">
       <h3 className="text-3xl font-bold mb-3">회원가입</h3>

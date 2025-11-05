@@ -1,14 +1,20 @@
-// src/pages/Connect.jsx
-import { useState } from "react";
+// src/pages/Connect.tsx
+import { useState, CSSProperties, ChangeEvent, MouseEvent } from "react";
+
+interface LookupResult {
+  id: string;
+  name: string;
+  relation: string;
+}
 
 export default function Connect() {
-  const [role, setRole] = useState("보호자");
-  const [targetId, setTargetId] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState(null);
-  const [linked, setLinked] = useState(false);
+  const [role, setRole] = useState<string>("보호자");
+  const [targetId, setTargetId] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(false);
+  const [result, setResult] = useState<LookupResult | null>(null);
+  const [linked, setLinked] = useState<boolean>(false);
 
-  const mockLookup = async (id) => {
+  const mockLookup = async (id: string) => {
     setLoading(true);
     await new Promise((r) => setTimeout(r, 600));
     setLoading(false);
@@ -45,7 +51,9 @@ export default function Connect() {
             <select
               style={{ ...styles.input, maxWidth: 180 }}
               value={role}
-              onChange={(e) => setRole(e.target.value)}
+              onChange={(e: ChangeEvent<HTMLSelectElement>) =>
+                setRole(e.target.value)
+              }
             >
               <option value="보호자">보호자</option>
               <option value="재활사">재활사</option>
@@ -54,7 +62,9 @@ export default function Connect() {
               style={{ ...styles.input, minWidth: 280, flex: 1 }}
               placeholder={`${role} 아이디를 입력하세요.`}
               value={targetId}
-              onChange={(e) => setTargetId(e.target.value)}
+              onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                setTargetId(e.target.value)
+              }
             />
             <button
               onClick={() => mockLookup(targetId)}
@@ -98,7 +108,7 @@ export default function Connect() {
   );
 }
 
-const styles = {
+const styles: Record<string, CSSProperties> = {
   wrap: { maxWidth: 960, margin: "0 auto" },
   pageTitle: { fontSize: 28, fontWeight: 800, marginBottom: 12 },
   subtitle: { fontSize: 14, color: "#6b7280", marginBottom: 24 },

@@ -1,8 +1,13 @@
-// src/components/Layout.jsx
+// src/components/Layout.tsx
+import { ReactNode, CSSProperties } from "react";
 import Gnb from "./Gnb";
 import { useLocation } from "react-router-dom";
 
-export default function Layout({ children }) {
+interface LayoutProps {
+  children: ReactNode;
+}
+
+export default function Layout({ children }: LayoutProps) {
   const { pathname } = useLocation();
   const hideGnb =
     pathname === "/" ||
@@ -29,7 +34,7 @@ export default function Layout({ children }) {
   );
 }
 
-const styles = {
+const styles: Record<string, CSSProperties> = {
   shell: {
     minHeight: "100vh",
     display: "grid",

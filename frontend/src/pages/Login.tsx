@@ -1,5 +1,6 @@
-// src/pages/Login.jsx
+// src/pages/Login.tsx
 import { Link } from "react-router-dom";
+import { ReactNode, FormEvent } from "react";
 import { MainButton } from "../components/Buttons";
 
 export default function Login() {
@@ -17,7 +18,7 @@ export default function Login() {
 
         <form
           className="flex flex-col gap-6"
-          onSubmit={(e) => e.preventDefault()}
+          onSubmit={(e: FormEvent) => e.preventDefault()}
         >
           <Field label="아이디">
             <input
@@ -64,7 +65,12 @@ export default function Login() {
   );
 }
 
-function Field({ label, children }) {
+interface FieldProps {
+  label: string;
+  children: ReactNode;
+}
+
+function Field({ label, children }: FieldProps) {
   return (
     <label className="flex flex-col gap-2">
       <span className="text-sm text-gray-800 font-medium">{label}</span>

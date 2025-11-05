@@ -4,7 +4,7 @@ import SignupTypeSelection from "./SignupTypeSelection";
 
 export default function SignupTypeSelectionWrapper() {
   const navigate = useNavigate();
-  const [selected, setSelected] = useState("환자");
+  const [selected, setSelected] = useState<string>("환자");
 
   const handleNext = () => {
     navigate("/signup/form", {
@@ -15,7 +15,7 @@ export default function SignupTypeSelectionWrapper() {
     });
   };
 
-  const setForm = (updater) => {
+  const setForm = (updater: (prev: { type: string }) => { type: string }) => {
     // 임시로 type만 업데이트
     if (typeof updater === "function") {
       const result = updater({ type: selected });

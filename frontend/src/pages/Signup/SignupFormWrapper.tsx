@@ -1,13 +1,17 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, FormEvent } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import SignupForm from "./SignupForm";
+import SignupForm, { SignupFormData } from "./SignupForm";
+
+interface LocationState {
+  type?: string;
+}
 
 export default function SignupFormWrapper() {
   const navigate = useNavigate();
   const location = useLocation();
-  const selectedType = location.state?.type || "환자";
+  const selectedType = (location.state as LocationState)?.type || "환자";
 
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<SignupFormData>({
     name: "",
     gender: "",
     dob: "",
@@ -24,7 +28,7 @@ export default function SignupFormWrapper() {
     setForm((f) => ({ ...f, type: selectedType }));
   }, [selectedType]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     alert("회원가입 완료!\n" + JSON.stringify(form, null, 2));
     navigate("/login");

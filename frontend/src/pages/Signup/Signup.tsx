@@ -1,4 +1,4 @@
-// src/pages/Signup.jsx
+// src/pages/Signup.tsx
 import { Routes, Route, Navigate } from "react-router-dom";
 import SignupTypeSelectionWrapper from "./SignupTypeSelectionWrapper";
 import SignupFormWrapper from "./SignupFormWrapper";

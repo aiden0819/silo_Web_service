@@ -1,5 +1,33 @@
-import { useState } from "react";
+import {
+  useState,
+  ReactNode,
+  FormEvent,
+  ChangeEvent,
+  Dispatch,
+  SetStateAction,
+} from "react";
 import { MainButton, SecondaryButton } from "../../components/Buttons";
+
+export interface SignupFormData {
+  name: string;
+  gender: string;
+  dob: string;
+  country: string;
+  phone: string;
+  emailId: string;
+  emailDomain: string;
+  userId: string;
+  password: string;
+  type: string;
+}
+
+interface SignupFormProps {
+  selected: string;
+  form: SignupFormData;
+  setForm: Dispatch<SetStateAction<SignupFormData>>;
+  onSubmit: (e: FormEvent) => void;
+  onPrevious: () => void;
+}
 
 export default function SignupForm({
   selected,
@@ -7,11 +35,14 @@ export default function SignupForm({
   setForm,
   onSubmit,
   onPrevious,
-}) {
-  const [idCheckLoading, setIdCheckLoading] = useState(false);
-  const [isIdAvailable, setIsIdAvailable] = useState(null); // null | boolean
+}: SignupFormProps) {
+  const [idCheckLoading, setIdCheckLoading] = useState<boolean>(false);
+  const [isIdAvailable, setIsIdAvailable] = useState<boolean | null>(null); // null | boolean
 
-  const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const update =
+    (k: keyof SignupFormData) =>
+    (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
+      setForm((f) => ({ ...f, [k]: e.target.value }));
 
   return (
     <div className="max-w-3xl mx-auto p-8">
@@ -188,7 +219,12 @@ export default function SignupForm({
   );
 }
 
-function Row({ label, children }) {
+interface RowProps {
+  label: ReactNode;
+  children: ReactNode;
+}
+
+function Row({ label, children }: RowProps) {
   return (
     <div className="grid grid-cols-[140px_1fr] gap-4 items-start mb-6">
       <div className="text-sm font-medium text-gray-700 pt-3">{label}</div>
@@ -197,7 +233,11 @@ function Row({ label, children }) {
   );
 }
 
-function Required({ children }) {
+interface RequiredProps {
+  children: ReactNode;
+}
+
+function Required({ children }: RequiredProps) {
   return (
     <span>
       {children}
