@@ -1,6 +1,6 @@
 // src/pages/Login.tsx
 import { Link } from "react-router-dom";
-import { ReactNode, FormEvent } from "react";
+import { type ReactNode, type FormEvent } from "react";
 import { MainButton } from "../components/Buttons";
 
 export default function Login() {

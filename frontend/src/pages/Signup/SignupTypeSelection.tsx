@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction } from "react";
+import { type Dispatch, type SetStateAction } from "react";
 import { MainButton } from "../../components/Buttons";
 
 interface SignupTypeSelectionProps {

@@ -1,10 +1,10 @@
 import {
   useState,
-  ReactNode,
-  FormEvent,
-  ChangeEvent,
-  Dispatch,
-  SetStateAction,
+  type ReactNode,
+  type FormEvent,
+  type ChangeEvent,
+  type Dispatch,
+  type SetStateAction,
 } from "react";
 import { MainButton, SecondaryButton } from "../../components/Buttons";
 

@@ -1,5 +1,10 @@
 // src/pages/Connect.tsx
-import { useState, CSSProperties, ChangeEvent, MouseEvent } from "react";
+import {
+  useState,
+  type CSSProperties,
+  type ChangeEvent,
+  type MouseEvent,
+} from "react";
 
 interface LookupResult {
   id: string;

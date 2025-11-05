@@ -1,6 +1,6 @@
-import { useState, useEffect, FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import SignupForm, { SignupFormData } from "./SignupForm";
+import SignupForm, { type SignupFormData } from "./SignupForm";
 
 interface LocationState {
   type?: string;

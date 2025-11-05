@@ -1,5 +1,5 @@
 // src/pages/Test.tsx
-import { useState, CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 
 interface Question {
   id: number;

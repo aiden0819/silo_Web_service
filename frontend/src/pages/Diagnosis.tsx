@@ -1,4 +1,4 @@
-import { useState, CSSProperties, ChangeEvent } from "react";
+import { useState, type CSSProperties, type ChangeEvent } from "react";
 import greetGif from "/greet1.gif";
 import { MainButton, SecondaryButton } from "../components/Buttons";
 
