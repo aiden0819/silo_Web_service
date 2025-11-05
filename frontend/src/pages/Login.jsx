@@ -7,7 +7,9 @@ export default function Login() {
     <section className="flex justify-center items-center min-h-screen bg-gray-50">
       <div className="w-[400px] max-w-[90vw]">
         <h1 className="text-center text-[48px] font-extrabold mb-4 tracking-tight">
-          <span className="brand">실어시러</span>
+          <span className="text-[#FF9500] font-partial font-normal">
+            실어시러
+          </span>
         </h1>
         <p className="text-center text-[16px] text-gray-600 mb-12">
           더 빠르게 일상으로 돌아갈 수 있도록 도와드립니다.
