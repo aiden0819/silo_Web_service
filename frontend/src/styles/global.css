@@ -1,0 +1,43 @@
+/* --- Reset --- */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; background: #fff; color: #111; font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Helvetica, Arial, sans-serif; }
+#root { max-width: none; padding: 0; text-align: initial; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+
+/* --- Global Styles --- */
+/* main style color tokens */
+:root {
+    /* brand orange to be reused project-wide */
+    --brand-orange: #ff9500;
+  }
+
+/* 기본 폰트: 시스템 폰트 사용 */
+body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Helvetica, Arial, sans-serif;
+  }
+
+/* 브랜드 이름 폰트: PartialSansKR 사용 */
+@font-face {
+  font-family: "PartialSansKR";
+  src: url("../assets/fonts/PartialSansKR-Regular[1].woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 브랜드 텍스트 전용 폰트 유틸리티 */
+.font-brand {
+  font-family: "PartialSansKR", system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Helvetica, Arial, sans-serif;
+}
+
+/* 브랜드 표시(텍스트 + 색상) */
+.brand {
+  font-family: "PartialSansKR", system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Helvetica, Arial, sans-serif;
+  color: var(--brand-orange);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+
