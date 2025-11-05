@@ -1,6 +1,6 @@
 // src/pages/Login.jsx
 import { Link } from "react-router-dom";
-import { PrimaryButton } from "../components/Buttons";
+import { MainButton } from "../components/Buttons";
 
 export default function Login() {
   return (
@@ -45,7 +45,7 @@ export default function Login() {
               }}
             />
           </Field>
-          <PrimaryButton type="submit">로그인</PrimaryButton>
+          <MainButton type="submit">로그인</MainButton>
         </form>
 
         <div className="mt-6 text-base text-gray-600 flex gap-2 justify-center">

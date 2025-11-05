@@ -1,4 +1,4 @@
-export function PrimaryButton({ children, className = "", ...props }) {
+export function MainButton({ children, className = "", ...props }) {
   return (
     <button
       {...props}

@@ -1,6 +1,6 @@
 // src/pages/Signup.jsx
 import { useState } from "react";
-import { PrimaryButton, SecondaryButton } from "../components/Buttons";
+import { MainButton, SecondaryButton } from "../components/Buttons";
 
 export default function Signup() {
   const [selected, setSelected] = useState("환자"); // 기본 선택값
@@ -57,12 +57,12 @@ export default function Signup() {
             ))}
           </div>
           <div className="su-navRowCenter">
-            <PrimaryButton
+            <MainButton
               onClick={() => setStep(1)}
               style={{ minWidth: 520, maxWidth: "92vw" }}
             >
               다음
-            </PrimaryButton>
+            </MainButton>
           </div>
           <div className="su-loginHint">
             기존 계정이 있으신가요?{" "}
@@ -238,7 +238,7 @@ export default function Signup() {
               <SecondaryButton type="button" onClick={() => setStep(0)}>
                 이전
               </SecondaryButton>
-              <PrimaryButton type="submit">회원가입</PrimaryButton>
+              <MainButton type="submit">회원가입</MainButton>
             </div>
           </form>
         </div>

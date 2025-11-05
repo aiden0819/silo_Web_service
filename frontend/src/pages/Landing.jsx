@@ -1,6 +1,6 @@
 import greetGif from "/greet1.gif";
 import { useNavigate } from "react-router-dom";
-import { PrimaryButton } from "../components/Buttons";
+import { MainButton } from "../components/Buttons";
 
 export default function Landing() {
   const navigate = useNavigate();
@@ -33,9 +33,9 @@ export default function Landing() {
           <li>쉬운 복습 시스템</li>
           <li>대시보드를 통한 학습 진척도 확인</li>
         </ul>
-        <PrimaryButton onClick={() => navigate("/signup")} className="mt-5">
+        <MainButton onClick={() => navigate("/signup")} className="mt-5">
           시작하기
-        </PrimaryButton>
+        </MainButton>
       </div>
     </section>
   );
