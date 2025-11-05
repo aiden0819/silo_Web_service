@@ -1,8 +1,12 @@
 // src/pages/Signup.jsx
 import { useState } from "react";
+import "../styles/signup.css";
+import { PrimaryButton, SecondaryButton } from "../components/Buttons";
 
 export default function Signup() {
   const [selected, setSelected] = useState("환자"); // 기본 선택값
+  const [step, setStep] = useState(0); // 0: 유형 선택, 1: 정보 입력
+  const totalSteps = 2;
 
   const [form, setForm] = useState({
     name: "",
@@ -12,8 +16,13 @@ export default function Signup() {
     phone: "",
     emailId: "",
     emailDomain: "",
+    userId: "",
+    password: "",
     type: "환자",
   });
+
+  const [idCheckLoading, setIdCheckLoading] = useState(false);
+  const [isIdAvailable, setIsIdAvailable] = useState(null); // null | boolean
 
   const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
@@ -23,49 +32,55 @@ export default function Signup() {
   };
 
   return (
-    <div style={styles.wrap}>
-      <h3 style={styles.pageTitle}>회원가입</h3>
+    <div className="su-wrap">
+      {step === 0 && (
+        <div className="su-heroCenter">
+          <h3 className="su-heroTitle">회원가입</h3>
+          <p className="su-heroSubtitle">회원 유형을 선택해 주세요</p>
+          <div className="su-grid3">
+            {["환자", "보호자", "재활사"].map((t) => (
+              <button
+                key={t}
+                onClick={() => {
+                  setSelected(t);
+                  setForm((f) => ({ ...f, type: t }));
+                }}
+                className="su-card"
+                style={{
+                  borderColor: selected === t ? "var(--brand-orange)" : "#e5e7eb",
+                  boxShadow:
+                    selected === t ? "0 0 0 2px rgba(255,149,0,.16)" : "none",
+                }}
+              >
+                <span className="su-cardLabel">{t}</span>
+              </button>
+            ))}
+          </div>
+          <div className="su-navRowCenter">
+            <PrimaryButton onClick={() => setStep(1)} style={{ minWidth: 520, maxWidth: "92vw" }}>다음</PrimaryButton>
+          </div>
+          <div className="su-loginHint">기존 계정이 있으신가요? <a href="/login" style={{ textDecoration: "underline" }}>로그인</a></div>
+        </div>
+      )}
 
-      {/* 유형 선택 카드 */}
-      <div style={styles.grid}>
-        {["환자", "보호자"].map((t) => (
-          <button
-            key={t}
-            onClick={() => {
-              setSelected(t);
-              setForm((f) => ({ ...f, type: t }));
-            }}
-            style={{
-              ...styles.card,
-              borderColor: selected === t ? "#2563eb" : "#e5e7eb",
-              boxShadow:
-                selected === t ? "0 0 0 2px rgba(37,99,235,.1)" : "none",
-            }}
-          >
-            <span style={styles.cardIcon}>{t === "환자" ? "🏥" : "🪪"}</span>
-            <span style={styles.cardLabel}>{t} 회원</span>
-          </button>
-        ))}
-      </div>
+      {step === 1 && (
+        <div className="su-formWrap">
+          <h2 className="su-formTitle">{selected} 회원 정보 입력</h2>
+          <hr className="su-divider" />
 
-      {/* 선택 후 폼 */}
-      <div style={styles.formWrap}>
-        <h2 style={styles.formTitle}>{selected} 회원 정보 입력</h2>
-        <hr style={styles.divider} />
-
-        <form onSubmit={submit}>
+          <form onSubmit={submit}>
           {/* 이름 + 성별 (한 줄) */}
           <Row label={<Required>이름</Required>}>
-            <div style={styles.inlineGroup}>
+            <div className="su-inlineGroup">
               <input
-                style={{ ...styles.input, flex: 1 }}
+                className="su-input su-flex1"
                 placeholder="이름을 입력해 주세요."
                 value={form.name}
                 onChange={update("name")}
                 required
               />
               <select
-                style={{ ...styles.input, maxWidth: 140 }}
+                className="su-input su-maxw-140"
                 value={form.gender}
                 onChange={update("gender")}
                 required
@@ -77,10 +92,59 @@ export default function Signup() {
             </div>
           </Row>
 
+          {/* 아이디 + 중복확인 */}
+          <Row label={<Required>아이디</Required>}>
+            <div className="su-inlineGroup">
+              <input
+                className="su-input su-flex1"
+                placeholder="아이디를 입력해 주세요."
+                value={form.userId}
+                onChange={(e) => {
+                  setForm((f) => ({ ...f, userId: e.target.value }));
+                  setIsIdAvailable(null);
+                }}
+                required
+              />
+              <button
+                type="button"
+                className="su-secondaryBtn"
+                onClick={async () => {
+                  if (!form.userId) return;
+                  setIdCheckLoading(true);
+                  await new Promise((r) => setTimeout(r, 500));
+                  setIdCheckLoading(false);
+                  // mock rule: 3자 이상이고 숫자/영문 조합이면 사용 가능
+                  const ok = /^[a-zA-Z0-9_]{3,}$/.test(form.userId);
+                  setIsIdAvailable(ok);
+                }}
+                disabled={idCheckLoading}
+              >
+                {idCheckLoading ? "확인 중..." : "중복확인"}
+              </button>
+            </div>
+            {isIdAvailable != null && (
+              <div style={{ marginTop: 6, fontSize: 12, color: isIdAvailable ? "var(--brand-orange)" : "#ef4444" }}>
+                {isIdAvailable ? "사용 가능한 아이디입니다." : "아이디를 다시 확인해 주세요."}
+              </div>
+            )}
+          </Row>
+
+          {/* 비밀번호 */}
+          <Row label={<Required>비밀번호</Required>}>
+            <input
+              className="su-input"
+              type="password"
+              placeholder="비밀번호를 입력해 주세요."
+              value={form.password}
+              onChange={update("password")}
+              required
+            />
+          </Row>
+
           {/* 생년월일 */}
           <Row label={<Required>생년월일</Required>}>
             <input
-              style={styles.input}
+              className="su-input"
               type="date"
               value={form.dob}
               onChange={update("dob")}
@@ -90,9 +154,9 @@ export default function Signup() {
 
           {/* 연락처: 국가코드 + 번호 + 인증번호 전송 */}
           <Row label={<Required>연락처</Required>}>
-            <div style={styles.inlineGroup}>
+            <div className="su-inlineGroup">
               <select
-                style={{ ...styles.input, maxWidth: 160 }}
+                className="su-input su-maxw-160"
                 value={form.country}
                 onChange={update("country")}
               >
@@ -102,7 +166,7 @@ export default function Signup() {
               </select>
 
               <input
-                style={{ ...styles.input, flex: 1 }}
+                className="su-input su-flex1"
                 placeholder="'-'를 제외한 숫자만 입력"
                 value={form.phone}
                 onChange={(e) => {
@@ -114,7 +178,7 @@ export default function Signup() {
                 required
               />
 
-              <button type="button" style={styles.secondaryBtn}>
+              <button type="button" className="su-secondaryBtn">
                 인증번호 전송
               </button>
             </div>
@@ -122,9 +186,9 @@ export default function Signup() {
 
           {/* 이메일: 아이디 + @ + 도메인 입력/선택 */}
           <Row label={<Required>이메일</Required>}>
-            <div style={styles.inlineGroup}>
+            <div className="su-inlineGroup">
               <input
-                style={{ ...styles.input, flex: 1 }}
+                className="su-input su-flex1"
                 placeholder="이메일 아이디"
                 value={form.emailId}
                 onChange={update("emailId")}
@@ -132,14 +196,14 @@ export default function Signup() {
               />
               <span style={{ margin: "0 6px" }}>@</span>
               <input
-                style={{ ...styles.input, flex: 1 }}
+                className="su-input su-flex1"
                 placeholder="도메인 입력"
                 value={form.emailDomain}
                 onChange={update("emailDomain")}
                 required
               />
               <select
-                style={{ ...styles.input, maxWidth: 160 }}
+                className="su-input su-maxw-160"
                 onChange={(e) =>
                   setForm((f) => ({ ...f, emailDomain: e.target.value }))
                 }
@@ -152,12 +216,16 @@ export default function Signup() {
             </div>
           </Row>
 
-          <div style={{ display: "flex", justifyContent: "flex-end" }}>
-            <button type="submit" style={styles.primaryBtn}>
-              회원가입
-            </button>
+          <div className="su-navRow">
+            <SecondaryButton type="button" onClick={() => setStep(0)}>이전</SecondaryButton>
+            <PrimaryButton type="submit">회원가입</PrimaryButton>
           </div>
         </form>
+        </div>
+      )}
+
+      <div className="su-progressTrack">
+        <div className="su-progressFill" style={{ width: `${((step + 1) / totalSteps) * 100}%` }} />
       </div>
     </div>
   );
@@ -165,9 +233,9 @@ export default function Signup() {
 
 function Row({ label, children }) {
   return (
-    <div style={styles.row}>
-      <div style={styles.colLabel}>{label}</div>
-      <div style={styles.colField}>{children}</div>
+    <div className="su-row">
+      <div className="su-colLabel">{label}</div>
+      <div className="su-colField">{children}</div>
     </div>
   );
 }
@@ -180,78 +248,3 @@ function Required({ children }) {
     </span>
   );
 }
-
-// ---------- Styles ----------
-const styles = {
-  wrap: { maxWidth: 1120, margin: "0 auto" },
-  pageTitle: { fontSize: 28, fontWeight: 800, marginBottom: 12 },
-  subtitle: { fontSize: 14, color: "#6b7280", marginBottom: 24 },
-
-  // 카드
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "1fr 1fr",
-    gap: 24,
-    marginBottom: 40,
-  },
-  card: {
-    margin:30,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 12,
-    height: 140,
-    border: "2px solid #e5e7eb",
-    borderRadius: 12,
-    background: "#fff",
-    cursor: "pointer",
-    transition: "0.2s all",
-  },
-  cardIcon: { fontSize: 28 },
-  cardLabel: { fontSize: 24, fontWeight: 800 },
-
-  // 폼
-   formWrap: { marginTop: 90 },
-  formTitle: { fontSize: 20, fontWeight: 700, marginBottom: 8 },
-  divider: { border: 0, borderTop: "1px solid #111", marginBottom: 24 },
-  row: {
-    display: "grid",
-    gridTemplateColumns: "220px 1fr",
-    gap: 24,
-    alignItems: "center",
-    padding: "16px 0",
-    borderBottom: "1px solid #f0f0f0",
-  },
-  colLabel: { fontSize: 16, fontWeight: 700 },
-  colField: {},
-  input: {
-    height: 44,
-    border: "1px solid #e5e7eb",
-    borderRadius: 8,
-    padding: "0 12px",
-    fontSize: 14,
-    width: "100%",
-  },
-  inlineGroup: { display: "flex", alignItems: "center", gap: 12 },
-  secondaryBtn: {
-    height: 44,
-    borderRadius: 8,
-    border: "1px solid #2563eb",
-    background: "#fff",
-    color: "#2563eb",
-    fontWeight: 700,
-    padding: "0 16px",
-    cursor: "pointer",
-  },
-  primaryBtn: {
-    marginTop: 24,
-    height: 48,
-    borderRadius: 8,
-    border: "1px solid #0a0a0a",
-    background: "#0a0a0a",
-    color: "#fff",
-    fontWeight: 800,
-    cursor: "pointer",
-    padding: "0 24px",
-  },
-};
