@@ -2,7 +2,7 @@ export function PrimaryButton({ children, className = "", ...props }) {
   return (
     <button
       {...props}
-      className={`h-12 px-[22px] rounded-[10px] border border-[var(--brand-orange)] bg-[var(--brand-orange)] text-white font-extrabold cursor-pointer shadow-[0_6px_0_rgba(0,0,0,.18)] ${className}`}
+      className={`h-12 px-[22px] rounded-[20px] bg-[#FF9500] text-white font-extrabold cursor-pointer shadow-[0_8px_0_#e76b3f] hover:shadow-[0_3px_0_#e76b3f] hover:translate-y-[5px] transition-all ${className}`}
     >
       {children}
     </button>

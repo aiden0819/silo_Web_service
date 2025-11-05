@@ -6,7 +6,7 @@ export default function Landing() {
   const navigate = useNavigate();
 
   return (
-    <section className="flex w-full h-full mx-auto min-h-screen">
+    <section className="flex items-center w-full h-full mx-auto min-h-screen">
       <div className="flex justify-center">
         <img
           src={greetGif}
