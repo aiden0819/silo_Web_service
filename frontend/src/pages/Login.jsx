@@ -4,26 +4,56 @@ import { PrimaryButton } from "../components/Buttons";
 
 export default function Login() {
   return (
-    <section style={styles.sectionCenter}>
-      <div style={styles.card}>
-        <h1 style={styles.title}><span className="brand">실어시러</span></h1>
-        <p style={styles.subtitle}>
+    <section className="flex justify-center items-center min-h-screen bg-gray-50">
+      <div className="w-[400px] max-w-[90vw]">
+        <h1 className="text-center text-[48px] font-extrabold mb-4 tracking-tight">
+          <span className="brand">실어시러</span>
+        </h1>
+        <p className="text-center text-[16px] text-gray-600 mb-12">
           더 빠르게 일상으로 돌아갈 수 있도록 도와드립니다.
         </p>
 
-        <form style={styles.form} onSubmit={(e) => e.preventDefault()}>
+        <form
+          className="flex flex-col gap-6"
+          onSubmit={(e) => e.preventDefault()}
+        >
           <Field label="아이디">
-            <input style={styles.input} type="text" placeholder="ID" />
+            <input
+              className="w-full h-12 border-2 border-gray-400 rounded-lg px-4 text-base bg-white focus:outline-none focus:border-orange-500 transition-colors shadow-sm"
+              type="text"
+              placeholder="ID"
+              style={{
+                borderRadius: "8px",
+                border: "2px solid #9CA3AF",
+                padding: "0 16px",
+                height: "48px",
+                fontSize: "16px",
+              }}
+            />
           </Field>
           <Field label="비밀번호">
-            <input style={styles.input} type="password" placeholder="Password" />
+            <input
+              className="w-full h-12 border-2 border-gray-400 rounded-lg px-4 text-base bg-white focus:outline-none focus:border-orange-500 transition-colors shadow-sm"
+              type="password"
+              placeholder="Password"
+              style={{
+                borderRadius: "8px",
+                border: "2px solid #9CA3AF",
+                padding: "0 16px",
+                height: "48px",
+                fontSize: "16px",
+              }}
+            />
           </Field>
           <PrimaryButton type="submit">로그인</PrimaryButton>
         </form>
 
-        <div style={styles.switchRow}>
+        <div className="mt-6 text-base text-gray-600 flex gap-2 justify-center">
           <span>계정이 아직 없으신가요?</span>
-          <Link to="/signup" style={styles.link}>
+          <Link
+            to="/signup"
+            className="text-gray-900 underline hover:text-orange-500 transition-colors"
+          >
             회원가입
           </Link>
         </div>
@@ -34,70 +64,9 @@ export default function Login() {
 
 function Field({ label, children }) {
   return (
-    <label style={styles.labelWrap}>
-      <span style={styles.label}>{label}</span>
+    <label className="flex flex-col gap-2">
+      <span className="text-sm text-gray-800 font-medium">{label}</span>
       {children}
     </label>
   );
 }
-
-const styles = {
-  sectionCenter: {
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "flex-start",
-    minHeight: "calc(100vh - 120px)",
-    paddingTop: 100,
-  },
-  card: {
-    width: 560,
-    maxWidth: "94vw",
-    border: "1px solid #e5e7eb",
-    borderRadius: 12,
-    padding: 24,
-    boxShadow: "0 1px 2px rgba(0,0,0,0.04)",
-    background: "#fff",
-  },
-  title: {
-    textAlign: "center",
-    fontSize: 32,
-    fontWeight: 800,
-    marginBottom: 8,
-    letterSpacing: "-0.02em",
-  },
-  subtitle: {
-    textAlign: "center",
-    fontSize: 13,
-    color: "#6b7280",
-    marginBottom: 24,
-  },
-  form: { display: "flex", flexDirection: "column", gap: 12 },
-  labelWrap: { display: "flex", flexDirection: "column", gap: 6 },
-  label: { fontSize: 12, color: "#374151" },
-  input: {
-    height: 40,
-    border: "1px solid #e5e7eb",
-    borderRadius: 8,
-    padding: "0 12px",
-    fontSize: 14,
-  },
-  primaryBtn: {
-    marginTop: 4,
-    height: 48,
-    borderRadius: 8,
-    border: "1px solid var(--brand-orange)",
-    background: "var(--brand-orange)",
-    color: "#fff",
-    fontWeight: 800,
-    cursor: "pointer",
-  },
-  switchRow: {
-    marginTop: 10,
-    fontSize: 12,
-    color: "#6b7280",
-    display: "flex",
-    gap: 6,
-    justifyContent: "center",
-  },
-  link: { color: "#111", textDecoration: "underline" },
-};
