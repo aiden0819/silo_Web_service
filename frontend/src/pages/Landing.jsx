@@ -6,7 +6,7 @@ export default function Landing() {
   const navigate = useNavigate();
 
   return (
-    <section className="max-w-[1120px] mx-auto px-5 pb-72 min-h-screen grid grid-cols-[420px_1fr] items-center gap-6 pt-5">
+    <section className="flex w-full h-full mx-auto min-h-screen">
       <div className="flex justify-center">
         <img
           src={greetGif}
@@ -15,7 +15,7 @@ export default function Landing() {
         />
       </div>
       <div>
-        <h1 className="text-[26px] font-black leading-tight my-1.5 whitespace-nowrap">
+        <h1 className="text-2xl font-black leading-tight my-1.5 whitespace-nowrap">
           어려운 언어 치료, <span className="brand">실어시러</span>와 함께라면
           쉬워집니다.
         </h1>

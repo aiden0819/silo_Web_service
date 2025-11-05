@@ -1,44 +1,21 @@
-export function PrimaryButton({ children, style, ...props }) {
+export function PrimaryButton({ children, className = "", ...props }) {
   return (
     <button
       {...props}
-      style={{
-        height: 48,
-        padding: "0 22px",
-        borderRadius: 10,
-        border: "1px solid var(--brand-orange)",
-        background: "var(--brand-orange)",
-        color: "#fff",
-        fontWeight: 800,
-        cursor: "pointer",
-        boxShadow: "0 6px 0 rgba(0,0,0,.18)",
-        ...style,
-      }}
+      className={`h-12 px-[22px] rounded-[10px] border border-[var(--brand-orange)] bg-[var(--brand-orange)] text-white font-extrabold cursor-pointer shadow-[0_6px_0_rgba(0,0,0,.18)] ${className}`}
     >
       {children}
     </button>
   );
 }
 
-export function SecondaryButton({ children, style, ...props }) {
+export function SecondaryButton({ children, className = "", style, ...props }) {
   return (
     <button
       {...props}
-      style={{
-        height: 48,
-        padding: "0 22px",
-        borderRadius: 10,
-        border: "2px solid var(--brand-orange)",
-        background: "#fff",
-        color: "var(--brand-orange)",
-        fontWeight: 800,
-        cursor: "pointer",
-        ...style,
-      }}
+      className={`h-12 px-[22px] rounded-[10px] border-2 border-[var(--brand-orange)] bg-white text-[var(--brand-orange)] font-extrabold cursor-pointer ${className}`}
     >
       {children}
     </button>
   );
 }
-
-
