@@ -1,5 +1,5 @@
 // src/components/Layout.tsx
-import { ReactNode, CSSProperties } from "react";
+import { type ReactNode, type CSSProperties } from "react";
 import Gnb from "./Gnb";
 import { useLocation } from "react-router-dom";
 

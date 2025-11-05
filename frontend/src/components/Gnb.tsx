@@ -1,6 +1,6 @@
 // src/components/Gnb.tsx
 import { NavLink } from "react-router-dom";
-import { CSSProperties } from "react";
+import { type CSSProperties } from "react";
 import homeIcon from "../assets/images/gnb_image/home.png";
 import withIcon from "../assets/images/gnb_image/with.png";
 import aloneIcon from "../assets/images/gnb_image/alone.png";
