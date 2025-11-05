@@ -24,6 +24,7 @@ async function getLoginDtoByUserId({ userIdString, password }) {
     if (!isValid) {
         const error = new Error('Invalid credentials');
         error.status = 401;
+        console.error('[login_dto] Invalid credentials for user:', userIdString);
         throw error;
     }
 

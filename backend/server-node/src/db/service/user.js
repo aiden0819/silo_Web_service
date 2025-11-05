@@ -7,7 +7,11 @@ class UserService {
 
     // 사용자 생성
     async createUser(userData) {
-        const user = this.userRepository.create(userData);
+        const user = this.userRepository.create({
+            ...userData,
+            created_at: new Date(),
+            updated_at: new Date()
+        });
         return await this.userRepository.save(user);
     }
 

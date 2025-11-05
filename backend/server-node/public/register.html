@@ -66,6 +66,7 @@
 					document.getElementById('duplMsg').className = 'small ' + (res.available ? 'msg-ok' : 'msg-err');
 				} else {
 					isUsernameAvailable = false;
+					console.error('중복 체크 에러:', res && res.error ? res.error : res);
 					document.getElementById('duplMsg').textContent = '중복 체크 실패';
 					document.getElementById('duplMsg').className = 'small msg-err';
 				}

@@ -8,8 +8,8 @@ window.api = {
 		return data || { ok: false, error: 'invalid response' };
 	},
 	me() { return this.request('/api/me'); },
-	login(username, password) { return this.request('/api/login', 'POST', { username, password }); },
-	signup(username, password) { return this.request('/api/signup', 'POST', { username, password }); },
+	login(userId, password) { return this.request('/api/login', 'POST', { userId, password }); },
+	signup(userId, password) { return this.request('/api/signup', 'POST', { userId, password }); },
 	logout() { return this.request('/api/logout', 'POST'); },
 	duplCheck(username) { return this.request(`/api/dupl_check?username=${encodeURIComponent(username)}`); },
 };

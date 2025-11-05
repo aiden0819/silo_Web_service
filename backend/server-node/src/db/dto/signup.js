@@ -11,19 +11,15 @@ async function createSignupDto(username, password) {
     }
 
     const hashed = await bcrypt.hash(password, 10);
-    const newUser = await userService.createUser({
+    const newUser = userService.createUser({
         user_id: username,
         password: hashed,
         type: 'patient',
-        data: null
+        data: null,
+        
     });
 
-    return {
-        id: newUser.id,
-        user_id: newUser.user_id,
-        type: newUser.type,
-        data: newUser.data ?? null
-    };
+    return newUser
 }
 
 module.exports = {
