@@ -1,0 +1,17 @@
+from typing import Optional, Dict, Any
+from pydantic import BaseModel, Field
+
+from ..schemas.user_map_feedback import EvaluationScores
+from ..schemas.user_map import Diagnosis
+
+
+class ReportDTO(BaseModel):
+    """
+    /report endpoint의 요청 DTO
+    진단평가 점수와 진단 정보를 포함합니다.
+    """
+    user_id: int = Field(..., description="사용자 ID")
+    evaluation_scores: EvaluationScores = Field(..., description="진단평가 점수")
+    diagnosis: Diagnosis = Field(..., description="진단 정보")
+    
+    

@@ -2,43 +2,39 @@ from sqlalchemy.orm import Session
 from ..schemas.user import User
 from typing import Optional, List
 
-# CREATE
+class UserService:
+    def __init__(self, session: Session):
+        self.session = session
 
-def create_user(session: Session, user_obj: User) -> User:
-    session.add(user_obj)
-    session.commit()
-    session.refresh(user_obj)
-    return user_obj
+    def create_user(self, user_obj: User) -> User:
+        self.session.add(user_obj)
+        self.session.commit()
+        self.session.refresh(user_obj)
+        return user_obj
 
-# READ
+    def get_user(self, user_id: int) -> Optional[User]:
+        return self.session.query(User).filter(User.id == user_id).first()
 
-def get_user(session: Session, user_id: int) -> Optional[User]:
-    return session.query(User).filter(User.id == user_id).first()
+    def get_user_by_userid(self, user_id_str: str) -> Optional[User]:
+        return self.session.query(User).filter(User.user_id == user_id_str).first()
 
-def get_user_by_userid(session: Session, user_id_str: str) -> Optional[User]:
-    return session.query(User).filter(User.user_id == user_id_str).first()
+    def get_all_users(self) -> List[User]:
+        return self.session.query(User).all()
 
-def get_all_users(session: Session) -> List[User]:
-    return session.query(User).all()
+    def update_user(self, user_id: int, update_data: dict) -> Optional[User]:
+        user = self.get_user(user_id)
+        if not user:
+            return None
+        for key, value in update_data.items():
+            setattr(user, key, value)
+        self.session.commit()
+        self.session.refresh(user)
+        return user
 
-# UPDATE
-
-def update_user(session: Session, user_id: int, update_data: dict) -> Optional[User]:
-    user = get_user(session, user_id)
-    if not user:
-        return None
-    for key, value in update_data.items():
-        setattr(user, key, value)
-    session.commit()
-    session.refresh(user)
-    return user
-
-# DELETE
-
-def delete_user(session: Session, user_id: int) -> bool:
-    user = get_user(session, user_id)
-    if not user:
-        return False
-    session.delete(user)
-    session.commit()
-    return True
+    def delete_user(self, user_id: int) -> bool:
+        user = self.get_user(user_id)
+        if not user:
+            return False
+        self.session.delete(user)
+        self.session.commit()
+        return True

@@ -4,6 +4,8 @@ from sqlalchemy import Column, Integer, ForeignKey
 from typing import Optional, Dict, List, Any
 from .base import Base, TimestampMixin
 from .user import User
+from pydantic import BaseModel, Field
+from datetime import datetime
 
 # TypeORM의 enum을 Python 리스트로 정의
 USER_RELATION_ENUM = ['caregiver', 'therapist']
@@ -34,89 +36,34 @@ class UserMap(Base, TimestampMixin):
 
 
 # --- Store ---
-class Store:
+class Store(BaseModel):
     """포인트와 보석 정보"""
-    point: int
-    gems: int
-
-    def __init__(self, data: Dict):
-        self.point = data.get("point", 0)
-        self.gems = data.get("gems", 0)
+    point: int = 0
+    gems: int = 0
 
 # --- Diagnosis ---
-
-class Diagnosis:
+class Diagnosis(BaseModel):
     """진단 정보"""
-    stroke: bool
-    disease_name: str
-    occurrence: str
-    objective: int
-    score: int
-    gyoan_level: int
-    intensity: str
-
-    def __init__(self, data: Dict):
-        self.stroke = data.get("stroke", False)
-        self.disease_name = data.get("disease_name", "")
-        self.occurrence = data.get("occurrence", "")
-        self.objective = data.get("objective", 0)
-        self.score = data.get("score", 0)
-        self.gyoan_level = data.get("gyoan_level", 0)
-        self.intensity = data.get("intensity", "")
-
+    stroke: bool = False
+    disease_name: str = ""
+    occurrence: str = ""
+    objective: str = ""
+    score: int = 0
+    gyoan_level: int = 0
+    intensity: str = ""
 
 # --- Week Activity ---
-
-class WeekActivity:
+class WeekActivity(BaseModel):
     """주차별 활동 기록 (예: week_1)"""
-    texts: Dict[str, Dict[str, Any]] # text_img, text_link 구조
-    images: Dict[str, List[str]] # source 리스트
-    link: Dict[str, List[str]] # source 리스트
-
-    def __init__(self, data: Dict):
-        # texts: {text_img: {...}, text_link: {...}}
-        self.texts = data.get("texts", {})
-        # images: {source: [...]}
-        self.images = data.get("images", {})
-        # link: {source: [...]}
-        self.link = data.get("link", {})
-
+    texts: Dict[str, Dict[str, Any]] = Field(default_factory=dict)
+    images: Dict[str, List[str]] = Field(default_factory=dict)
+    link: Dict[str, List[str]] = Field(default_factory=dict)
 
 # --- Main UserMapData ---
-
-class UserMapData:
+class UserMapData(BaseModel):
     """UserMap 테이블의 'data' 필드 내부 구조를 담는 메인 클래스"""
-    # user1, user2 등의 사용자 정보 (동적 키 처리)
-    users: Dict[str, Dict[str, Any]] 
-    store: Store
-    badge: List[str]
-    diagnosis: Optional[Diagnosis]
-    upload_weeks: Dict[str, WeekActivity] # 'upload' 내의 'week_X' 구조
-
-    def __init__(self, raw_data: Dict):
-        self.users = {}
-        self.upload_weeks = {}
-        
-        # Store, Badge 추출
-        self.store = Store(raw_data.get('store', {}))
-        self.badge = raw_data.get('badge', [])
-        
-        # Diagnosis 추출
-        diagnosis_data = raw_data.get('diagnosis')
-        if diagnosis_data:
-            self.diagnosis = Diagnosis(diagnosis_data)
-        else:
-            self.diagnosis = None
-        
-        # user1, user2 등 동적 사용자 정보 추출
-        for key, value in raw_data.items():
-            if key.startswith('user') and isinstance(value, dict):
-                self.users[key] = value
-                
-        # Upload Data 처리 (week_X 구조)
-        upload_data = raw_data.get('upload', {})
-        
-        # Dynamic week_X 키 처리
-        for key, value in upload_data.items():
-            if key.startswith('week_') and isinstance(value, dict):
-                self.upload_weeks[key] = WeekActivity(value)
+    users: Dict[str, Dict[str, Any]] = Field(default_factory=dict)
+    store: Store = Field(default_factory=Store)
+    badge: List[str] = Field(default_factory=list)
+    diagnosis: Optional[Diagnosis] = None
+    upload_weeks: Dict[str, WeekActivity] = Field(default_factory=dict)

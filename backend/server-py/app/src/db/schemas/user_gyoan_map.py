@@ -5,6 +5,7 @@ from typing import Optional, Dict
 from .base import Base, TimestampMixin
 from .user import User
 from .gyoan import Gyoan
+
 class UserGyoanMap(Base, TimestampMixin):
     """
     사용자(User)와 교안(Gyoan) 간의 매핑 및 활동 기록을 저장하는 모델.
