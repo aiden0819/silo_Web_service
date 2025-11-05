@@ -1,4 +1,8 @@
-import { ButtonHTMLAttributes, ReactNode, CSSProperties } from "react";
+import {
+  type ButtonHTMLAttributes,
+  type ReactNode,
+  type CSSProperties,
+} from "react";
 
 interface MainButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
