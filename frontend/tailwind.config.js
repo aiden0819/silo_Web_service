@@ -16,6 +16,7 @@ export default {
           "sans-serif",
         ],
         tmoney: ["TmoneyRoundWind", "sans-serif"],
+        partial: ["PartialSansKR", "sans-serif"],
       },
     },
   },

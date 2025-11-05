@@ -16,8 +16,11 @@ export default function Landing() {
       </div>
       <div>
         <h1 className="text-2xl font-black leading-tight my-1.5 whitespace-nowrap">
-          어려운 언어 치료, <span className="brand">실어시러</span>와 함께라면
-          쉬워집니다.
+          어려운 언어 치료,{" "}
+          <span className="text-[#FF9500] font-partial font-normal">
+            실어시러
+          </span>
+          와 함께라면 쉬워집니다.
         </h1>
 
         <p className="text-sm text-gray-500 mb-3.5">
