@@ -4,7 +4,7 @@ import Landing from "./pages/Landing";
 import Diagnosis from "./pages/Diagnosis";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
-import Signup from "./pages/Signup";
+import Signup from "./pages/Signup/Signup";
 import Connect from "./pages/Connect";
 import Test from "./pages/Test";
 
@@ -16,7 +16,7 @@ export default function App() {
         <Route path="/home" element={<Home />} />
         <Route path="/diagnosis" element={<Diagnosis />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
+        <Route path="/signup/*" element={<Signup />} />
         <Route path="/connect" element={<Connect />} />
         <Route path="/test" element={<Test />} />
         <Route path="*" element={<Navigate to="/" replace />} />
