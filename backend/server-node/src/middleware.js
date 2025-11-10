@@ -1,22 +1,45 @@
-const { getJwtSecret, verifyToken } = require('./jwt');
+// src/db/middleware.js
+const { verifyToken, getJwtSecret } = require('./jwt');
+const { getCookie } = require('./utils/cookie');
 
-function createRequireAuth(jwtSecret) {
-    return async function requireAuth(req, res, next) {
-		const token = req.cookies && req.cookies.token;
-		const secret = getJwtSecret(jwtSecret);
-		if (!token) {
-			return res.status(401).json({ ok: false, error: 'Unauthorized' });
-		}
-		try {
-            const payload = verifyToken(token, secret);
-            if (!payload || !payload.username) {
-				return res.status(401).json({ ok: false, error: 'Unauthorized' });
-			}
-			next();
-		} catch (err) {
-			return res.status(401).json({ ok: false, error: 'Unauthorized' });
-		}
-	};
+function extractToken(req) {
+  const cookieName = process.env.COOKIE_NAME || 'token';
+  const c = getCookie(req, cookieName);
+  if (c) return c;
+
+  const h = req.headers?.authorization || req.headers?.Authorization;
+  if (h && typeof h === 'string') {
+    const m = h.match(/^Bearer\s+(.+)$/i);
+    if (m) return m[1];
+  }
+  return null;
 }
 
-module.exports = { createRequireAuth };
+function createRequireAuth(secretFromApp) {
+  return (req, res, next) => {
+    try {
+      const token = extractToken(req);
+      if (!token) return res.status(401).json({ ok: false, error: 'Unauthorized' });
+      const payload = verifyToken(token, secretFromApp || getJwtSecret());
+      req.auth = payload; // { user_id, type, ... }
+      return next();
+    } catch {
+      return res.status(401).json({ ok: false, error: 'Unauthorized' });
+    }
+  };
+}
+
+// 기본 requireAuth (env 기반)
+function requireAuth(req, res, next) {
+  try {
+    const token = extractToken(req);
+    if (!token) return res.status(401).json({ ok: false, error: 'Unauthorized' });
+    const payload = verifyToken(token, getJwtSecret());
+    req.auth = payload;
+    return next();
+  } catch {
+    return res.status(401).json({ ok: false, error: 'Unauthorized' });
+  }
+}
+
+module.exports = { requireAuth, createRequireAuth };
