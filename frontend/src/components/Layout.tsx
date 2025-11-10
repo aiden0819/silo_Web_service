@@ -46,5 +46,5 @@ const styles: Record<string, CSSProperties> = {
   pageCol: {
     minHeight: "100vh",
   },
-  main: { width: "100%", padding: "28px 20px 48px" },
+  main: { width: "100%" },
 };
