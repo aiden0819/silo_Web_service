@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import LessonHeader from "./LessonHeader";
 import LessonContent from "./LessonContent";
 import LessonFooter from "./LessonFooter";
+import coffeeImage from "../../assets/lecture/그림보고이름/커피.png";
 
 // 더미 데이터
 const dummyLessons = [
@@ -10,9 +11,9 @@ const dummyLessons = [
     id: 1,
     questionText: "그림을 보고 이름을 골라보세요.",
     contentType: "image" as const,
-    contentData: "https://via.placeholder.com/400x400/ef4444/ffffff?text=Cup", // 실제로는 컵 이미지
-    options: ["접시", "컵", "숟가락"],
-    correctAnswer: "컵",
+    contentData: coffeeImage,
+    options: ["접시", "커피", "숟가락"],
+    correctAnswer: "커피",
   },
   {
     id: 2,
@@ -58,22 +59,25 @@ export default function LessonFrame() {
   const progressPercentage = ((currentStep + 1) / totalSteps) * 100;
 
   return (
-    <div className="w-full min-h-screen flex flex-col bg-slate-50">
+    <div className="w-full min-h-screen flex flex-col bg-slate-50 gap-3">
       <LessonHeader currentStep={currentStep} totalSteps={totalSteps} />
 
-      <LessonContent
-        questionText={currentLesson.questionText}
-        contentType={currentLesson.contentType}
-        contentData={currentLesson.contentData}
-        options={currentLesson.options}
-        onAnswerSelect={handleAnswerSelect}
-      />
+      <div className="flex-1">
+        <LessonContent
+          questionText={currentLesson.questionText}
+          contentType={currentLesson.contentType}
+          contentData={currentLesson.contentData}
+          options={currentLesson.options}
+          onAnswerSelect={handleAnswerSelect}
+        />
+      </div>
 
       <LessonFooter
         currentStep={currentStep}
         totalSteps={totalSteps}
         progressPercentage={progressPercentage}
         onPrevious={handlePrevious}
+        onNext={handleNext}
       />
     </div>
   );

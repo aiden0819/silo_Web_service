@@ -12,7 +12,7 @@ export default function LessonHeader({
   const navigate = useNavigate();
 
   return (
-    <header className="w-full p-6 bg-white border-b border-gray-200">
+    <header className="w-full p-4 bg-white border-b border-gray-200">
       <div className="flex justify-between items-center w-full mx-auto gap-5">
         <button
           onClick={() => navigate("/home")}

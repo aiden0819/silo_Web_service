@@ -1,8 +1,11 @@
+import { MainButton, SecondaryButton } from "../../components/Buttons";
+
 interface LessonFooterProps {
   currentStep: number;
   totalSteps: number;
   progressPercentage: number;
   onPrevious: () => void;
+  onNext: () => void;
 }
 
 export default function LessonFooter({
@@ -10,27 +13,30 @@ export default function LessonFooter({
   totalSteps,
   progressPercentage,
   onPrevious,
+  onNext,
 }: LessonFooterProps) {
-  return (
-    <footer className="w-full py-5 px-8 bg-white border-t border-gray-200 flex flex-col items-center justify-center gap-5">
-      <button
-        onClick={onPrevious}
-        disabled={currentStep === 0}
-        className={`w-30 px-8 py-3.5 text-base font-semibold border border-gray-200 rounded-lg cursor-pointer bg-white text-slate-500 transition-all duration-200 hover:bg-gray-50 ${
-          currentStep === 0 ? "opacity-40 cursor-not-allowed" : ""
-        }`}
-      >
-        ← 이전
-      </button>
+  const isFirstStep = currentStep === 0;
+  const isLastStep = currentStep === totalSteps - 1;
 
+  return (
+    <footer className="w-full flex flex-col gap-5">
+      {/* 네비게이션 버튼 */}
+      <div className="flex justify-end w-full gap-4 px-5">
+        <SecondaryButton onClick={onPrevious} disabled={isFirstStep}>
+          ← 이전
+        </SecondaryButton>
+
+        <MainButton onClick={onNext}>
+          {isLastStep ? "완료" : "다음 →"}
+        </MainButton>
+      </div>
       {/* 진행률 바 */}
-      <div className="w-full max-w-[1200px] h-2 bg-gray-200 rounded-full overflow-hidden mx-auto">
+      <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
         <div
-          className="h-full bg-gradient-to-r from-blue-600 to-blue-500 rounded-full transition-[width] duration-300"
+          className="h-full bg-linear-to-r from-[#FF9500] to-[#e76b3f] rounded-full transition-[width] duration-300"
           style={{ width: `${progressPercentage}%` }}
         />
       </div>
     </footer>
   );
 }
-
