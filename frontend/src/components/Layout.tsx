@@ -13,7 +13,8 @@ export default function Layout({ children }: LayoutProps) {
     pathname === "/" ||
     pathname === "/login" ||
     pathname.startsWith("/signup") ||
-    pathname === "/diagnosis";
+    pathname === "/diagnosis" ||
+    pathname === "/lesson";
 
   // gnb 숨기기
   if (hideGnb) {

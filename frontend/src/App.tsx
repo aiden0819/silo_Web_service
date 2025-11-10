@@ -7,6 +7,7 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup/Signup";
 import Connect from "./pages/Connect";
 import Test from "./pages/Test";
+import LessonFrame from "./pages/Lesson/LessonFrame";
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="/signup/*" element={<Signup />} />
         <Route path="/connect" element={<Connect />} />
         <Route path="/test" element={<Test />} />
+        <Route path="/lesson" element={<LessonFrame />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Layout>
