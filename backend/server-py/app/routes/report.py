@@ -1,13 +1,15 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
-from src.db.db import Database
-from src.db.dto.report import ReportDTO
-from src.db.schemas.user_map_feedback import UserMapFeedBack, EvaluationScores, UserMapFeedBackData
-from src.db.schemas.user_map import Diagnosis
-from src.db.service.user_map import UserMapService
-from src.llm_report import generate_ai_feedback # Assuming this function exists
-import logging
 from datetime import datetime
+import logging
+
+from ..src.db.db import Database
+from ..src.db.dto.report import ReportDTO
+from ..src.db.schemas.user_map_feedback import UserMapFeedBack, EvaluationScores, UserMapFeedBackData
+from ..src.db.schemas.user_map import Diagnosis
+from ..src.db.service.user_map import UserMapService
+from ..src.llm_report import generate_ai_feedback # Assuming this function exists
+
 
 logger = logging.getLogger(__name__)
 
@@ -18,25 +20,25 @@ def get_db():
     with db.session() as session:
         yield session
 
-from fastapi import Query
-
 @router.post("/report")
 async def create_report(
     report_request: ReportDTO,
     db_session: Session = Depends(get_db),
-    is_embed: bool = Query(..., description="임베딩 사용 여부 (query param)")
+    is_embed: bool = Query(False, description="임베딩 사용 여부 (query param)")
 ):
     try:
-
         user_map = UserMapService(db_session).get_user_map_by_user_id(report_request.user_id)
         if not user_map:
             raise HTTPException(status_code=404, detail="UserMap not found")
         usermap_id = user_map.id
         
+        diagnosis_dict = report_request.diagnosis.model_dump()
+        scores_dict = report_request.evaluation_scores.model_dump()
+        
         # 2. llm_report를 실행하여 AI 피드백 받아오기
         ai_feedback_content = generate_ai_feedback(
-            diagnosis_data=report_request.diagnosis.dict(),
-            evaluation_scores_data=report_request.evaluation_scores.dict(),
+            diagnosis_data = diagnosis_dict,
+            evaluation_scores_data = scores_dict,
             is_embed=is_embed
         )
 

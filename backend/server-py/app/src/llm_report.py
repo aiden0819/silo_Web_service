@@ -1,9 +1,9 @@
-from src.report.rag_report import embed_pdf, load_retriever, get_rag_chain, invoke
+from ..src.report.rag_report import embed_pdf, load_retriever, get_rag_chain, invoke
 
 def generate_ai_feedback(diagnosis_data: dict, evaluation_scores_data: dict, is_embed:bool) -> str:
     # Define the folder containing PDF files and the path for the vectorstore
-    folder_path = "src/report/data/"
-    vectorstore_path = "src/report/vectorstore"
+    folder_path = "backend/server-py/app/src/report/data/"
+    vectorstore_path = "backend/server-py/app/src/report/vectorstore"
 
     # Embed the PDF documents and load the retriever
     if is_embed:
