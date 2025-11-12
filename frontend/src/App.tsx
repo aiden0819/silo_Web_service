@@ -10,6 +10,7 @@ import Test from "./pages/Test";
 import LessonFrame from "./pages/Lesson/LessonFrame";
 import Dashboard from "./pages/Dashboard";
 import Meeting from "./pages/Meeting";
+import CallingScreen from "./pages/Meeting/CallingScreen";
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/test" element={<Test />} />
         <Route path="/lesson" element={<LessonFrame />} />
         <Route path="/meeting" element={<Meeting />} />
+        <Route path="/meeting/call" element={<CallingScreen />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Layout>

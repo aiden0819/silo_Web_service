@@ -33,8 +33,15 @@ export default function Meeting() {
 
   const handleCall = (contact: Contact) => {
     if (contact.isOnline) {
-      alert(`${contact.name}님과 통화를 시작합니다.`);
-      // 실제로는 화상통화 페이지로 이동하거나 화상통화 기능을 실행
+      navigate("/meeting/call", {
+        state: {
+          contact: {
+            id: contact.id,
+            name: contact.name,
+            role: contact.role,
+          },
+        },
+      });
     }
   };
 
