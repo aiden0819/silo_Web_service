@@ -1,4 +1,4 @@
-import { PageShell, Row, Card } from "../components/HomeCardLayout";
+import { PageShell, Row, Card } from "../components/CardLayout";
 
 export default function Dashboard() {
   return (

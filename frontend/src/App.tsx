@@ -12,6 +12,7 @@ import Dashboard from "./pages/Dashboard";
 import Meeting from "./pages/Meeting";
 import CallingScreen from "./pages/Meeting/CallingScreen";
 import VideoCall from "./pages/VideoCall";
+import Profile from "./pages/Profile";
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
         <Route path="/signup/*" element={<Signup />} />
         <Route path="/connect" element={<Connect />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/profile" element={<Profile />} />
         <Route path="/test" element={<Test />} />
         <Route path="/lesson" element={<LessonFrame />} />
         <Route path="/meeting" element={<Meeting />} />

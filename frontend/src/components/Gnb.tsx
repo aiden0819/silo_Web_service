@@ -22,10 +22,12 @@ export default function Gnb() {
         </nav>
       </div>
 
-      <div style={S.userRow}>
-        <img src={profileIcon} alt="프로필" style={S.userImg} />
-        <span>홍길동 님</span>
-      </div>
+      <NavLink to="/profile" style={{ textDecoration: "none", color: "inherit" }}>
+        <div style={S.userRow}>
+          <img src={profileIcon} alt="프로필" style={S.userImg} />
+          <span>홍길동 님</span>
+        </div>
+      </NavLink>
     </aside>
   );
 }
