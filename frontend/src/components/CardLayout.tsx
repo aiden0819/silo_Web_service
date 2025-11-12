@@ -75,14 +75,17 @@ export function PairEqual({
 }
 
 interface MetaBarProps {
+  left?: ReactNode; // optional left pill content
   right?: ReactNode; // optional right pill content (layout-only if omitted)
 }
 
 // Top meta bar layout (left long pill, right single pill) - layout only
-export function MetaBar({ right }: MetaBarProps) {
+export function MetaBar({ left, right }: MetaBarProps) {
   return (
     <div className="flex items-center gap-4 mb-3">
-      <div className="flex-1 h-10 border border-gray-200 rounded-full bg-white shadow-sm" />
+      <div className="flex-1 h-10 border border-gray-200 rounded-full bg-white shadow-sm px-3 flex items-center gap-3 overflow-hidden">
+        {left}
+      </div>
       <div className="h-10 border border-gray-200 rounded-full bg-white shadow-sm px-3 flex items-center">
         {right}
       </div>

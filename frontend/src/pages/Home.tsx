@@ -2,18 +2,35 @@ import {
   PageShell,
   Row,
   Card,
-  PairEqual,
   MetaBar,
 } from "../components/CardLayout";
 import coinImg from "../assets/images/home_image/coin.png";
 import jewelImg from "../assets/images/home_image/jewel.png";
 import badgeImg from "../assets/images/home_image/badge.png";
+import whiteStar from "../assets/images/home_image/star_circle.png";
+import boxImg from "../assets/images/home_image/box.png";
+import whiteCoin from "../assets/images/home_image/white_coin.png";
+import idleGif from "../assets/gifs/idle.gif";
+import { MainButton } from "../components/Buttons";
 
 export default function Home() {
   return (
     <PageShell>
-      {/* Meta bar: layout with right counters */}
+      {/* Meta bar: layout with left week title and right counters */}
       <MetaBar
+        left={
+          <div className="flex items-center gap-3">
+            <span
+              className="px-3 py-1 rounded-full text-sm font-extrabold"
+              style={{ background: "#FF950040" }}
+            >
+              1주차
+            </span>
+            <h2 className="text-sm md:text-base font-extrabold text-gray-900 whitespace-nowrap">
+              일상에서 볼 수 있는 사물들
+            </h2>
+          </div>
+        }
         right={
           <div className="flex items-center gap-5">
             <div className="flex items-center gap-1">
@@ -31,19 +48,87 @@ export default function Home() {
           </div>
         }
       />
-      {/* Row 1: top banner/progress */}
+      {/* Row 1: top banner/progress - gradient background with icons */}
       <Row>
-        <Card height={160} />
+        <Card height={180} className="p-0 overflow-hidden">
+          <div
+            className="relative h-full w-full rounded-xl"
+            style={{
+              background:
+                "linear-gradient(180deg, #489EFF 0%, #C4E0FF 60%, #5FC739 100%)",
+            }}
+          >
+            {/* Start button below the first star (uses shared MainButton) */}
+            <div className="absolute bottom-2.5 left-8 md:left-14">
+              <MainButton
+                className="h-[40px] px-3 rounded-xl text-sm text-white hover:translate-y-[3px]"
+                style={{ backgroundColor: "#0077FF", boxShadow: "0 6px 0 #2b6ad4" }}
+              >
+                시작하기
+              </MainButton>
+            </div>
+
+            {/* Stars laid out across the banner using the merged star_circle asset */}
+            <div className="absolute inset-x-0 bottom-9 flex items-center justify-between px-12">
+              <img src={whiteStar} alt="star" className="w-[120px] h-[120px] object-contain" />
+              <img src={whiteStar} alt="star" className="w-[120px] h-[120px] object-contain" />
+              <img src={whiteStar} alt="star" className="w-[120px] h-[120px] object-contain" />
+              <img src={whiteStar} alt="star" className="w-[120px] h-[120px] object-contain" />
+              <img src={whiteStar} alt="star" className="w-[120px] h-[120px] object-contain" />
+              <img src={badgeImg} alt="badge" className="w-[107px] h-[107px] object-contain" />
+            </div>
+          </div>
+        </Card>
       </Row>
 
-      {/* Row 2: two-up cards (content + character) */}
-      <PairEqual leftHeight={260} rightHeight={260} />
+      {/* Row 2: two-up cards (left: box, right: idle gif) */}
+      <Row columns="1fr 1fr" gap={16}>
+        <Card height={260} className="flex flex-col gap-2">
+          <h3 className="text-[18px] font-extrabold text-center">
+            화상 훈련을 진행하고 보상을 받을 수 있습니다.
+          </h3>
+          <p className="text-gray-700 text-center">
+            보호자와 함께 원격 언어치료를 시작해볼까요?
+          </p>
+          <div className="flex-1 flex items-center justify-center">
+            <img src={boxImg} alt="box" className="w-48 h-48 object-contain" />
+          </div>
+          <div
+            className="self-center mt-2 flex items-center gap-2 rounded-[10px] border-2 px-4 py-2 font-extrabold text-[#FF9500] text-center"
+            style={{ backgroundColor: "#FF95001A", borderColor: "#FF9500" }}
+          >
+            <span className="text-xl leading-none">📞</span>
+            <span>보호자와 같이 훈련하러가기</span>
+          </div>
+        </Card>
+        <Card height={260} className="flex items-center justify-center">
+          <img src={idleGif} alt="character idle" className="w-56 h-56 object-contain" />
+        </Card>
+      </Row>
 
       {/* Row 3: triple cards */}
       <Row columns="1fr 1fr 1fr" gap={16}>
-        <Card height={220} />
-        <Card height={220} />
-        <Card height={220} />
+        <Card height={220}>
+          <h3 className="text-xl font-extrabold mb-3 text-center">이번 주 목표</h3>
+          <p className="text-gray-700 text-center">이번 주 목표의 25%만큼 학습했습니다.</p>
+        </Card>
+        <Card height={220}>
+          <h3 className="text-xl font-extrabold mb-3 text-center">훈련 참여도</h3>
+          <p className="text-gray-700 text-center">
+            참여도는 훈련 시 입 모양의 움직임으로 산출됩니다.
+          </p>
+        </Card>
+        <Card height={220} className="flex items-center justify-center">
+          <div className="flex flex-col items-center gap-3">
+            <h3 className="text-xl font-extrabold">상점</h3>
+            <img
+              src={whiteCoin}
+              alt="white coin"
+              className="w-24 h-24 object-contain"
+            />
+            <p className="text-gray-700">훈련으로 얻은 코인을 사용해볼까요?</p>
+          </div>
+        </Card>
       </Row>
     </PageShell>
   );
