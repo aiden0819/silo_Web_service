@@ -11,6 +11,7 @@ import LessonFrame from "./pages/Lesson/LessonFrame";
 import Dashboard from "./pages/Dashboard";
 import Meeting from "./pages/Meeting";
 import CallingScreen from "./pages/Meeting/CallingScreen";
+import VideoCall from "./pages/VideoCall";
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
         <Route path="/lesson" element={<LessonFrame />} />
         <Route path="/meeting" element={<Meeting />} />
         <Route path="/meeting/call" element={<CallingScreen />} />
+        <Route path="/video-call" element={<VideoCall />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Layout>

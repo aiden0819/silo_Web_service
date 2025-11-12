@@ -26,6 +26,17 @@ export default function CallingScreen() {
     return () => clearInterval(interval);
   }, []);
 
+  // 3초 후 자동으로 화상통화 화면으로 이동
+  useEffect(() => {
+    if (state?.contact) {
+      const timer = setTimeout(() => {
+        navigate("/video-call", { state });
+      }, 3000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [state, navigate]);
+
   // 연락처 정보가 없으면 Meeting 페이지로 리다이렉트
   useEffect(() => {
     if (!state?.contact) {
