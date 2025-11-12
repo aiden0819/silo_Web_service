@@ -6,9 +6,7 @@ interface PageShellProps {
 
 export function PageShell({ children }: PageShellProps) {
   return (
-    <section className="max-w-[1120px] mx-auto px-4 pt-4 pb-8">
-      {children}
-    </section>
+    <section className="w-full mx-auto px-4 pt-4 pb-8">{children}</section>
   );
 }
 
@@ -46,7 +44,12 @@ interface CardProps {
 
 export function Card({ height = 160, children, className }: CardProps) {
   return (
-    <div className={`border border-gray-200 rounded-xl bg-white shadow-sm p-3 ${className ?? ""}`} style={{ minHeight: height }}>
+    <div
+      className={`border border-gray-200 rounded-xl bg-white shadow-sm p-3 ${
+        className ?? ""
+      }`}
+      style={{ minHeight: height }}
+    >
       {children}
     </div>
   );
