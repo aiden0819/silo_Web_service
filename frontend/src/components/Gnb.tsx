@@ -9,10 +9,9 @@ import Logo from "../assets/Logo.svg";
 
 export default function Gnb() {
   return (
-    <aside className="w-[15%] h-screen sticky top-0 flex flex-col justify-between p-4 bg-white border-r border-gray-200">
+    <aside className="w-[15%] min-w-[220px] h-screen sticky top-0 flex flex-col items-center justify-between p-4 bg-white border-r border-gray-200">
       <div>
-        <img src={Logo} alt="하루말한걸음" className="h-20 inline-block" />
-        <hr className="border-gray-200 my-4" />
+        <img src={Logo} alt="하루말한걸음" className="h-20 inline-block mb-5" />
         <nav className="flex flex-col gap-2 mt-2">
           <Item to="/home" label="홈" icon={homeIcon} />
           <Item to="/meeting" label="같이하기" icon={withIcon} />
@@ -22,11 +21,11 @@ export default function Gnb() {
       </div>
 
       <NavLink to="/profile" className="no-underline text-inherit">
-        <div className="flex items-center gap-2 font-semibold text-[15px] py-2 px-2.5 rounded-full bg-[#eaeaea]">
+        <div className="flex items-center gap-2 font-semibold  py-2 px-2.5 rounded-xl bg-[#eaeaea] text-[20px]">
           <img
             src={profileIcon}
             alt="프로필"
-            className="w-[18px] h-[18px] object-contain"
+            className="w-[25px] h-[25px] object-contain"
           />
           <span>홍길동 님</span>
         </div>
@@ -46,16 +45,16 @@ function Item({ to, label, icon }: ItemProps) {
     <NavLink
       to={to}
       className={({ isActive }) =>
-        `block py-2.5 px-3 rounded-xl no-underline transition-colors duration-150 font-extrabold text-[#111] ${
+        `block pt-2.75 pb-2 px-3 rounded-xl no-underline transition-colors duration-150 font-extrabold text-[#111] text-[20px] ${
           isActive
-            ? "border-l-[3px] border-blue-600 bg-slate-50"
-            : "border-l-[3px] border-transparent bg-transparent"
+            ? "border-3 border-blue-600 bg-slate-50 text-blue-600"
+            : "border-3 border-transparent bg-transparent"
         }`
       }
     >
       <span className="inline-flex items-center gap-2.5">
         {icon && (
-          <img src={icon} alt="" className="w-[22px] h-[22px] object-contain" />
+          <img src={icon} alt="" className="w-[30px] h-[30px] object-contain" />
         )}
         <span>{label}</span>
       </span>
