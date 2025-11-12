@@ -1,5 +1,6 @@
 // src/pages/Meeting/ContactCard.tsx
 import { MainButton, SecondaryButton } from "../../components/Buttons";
+import personIcon from "../../assets/images/icons/person.svg";
 
 interface ContactCardProps {
   contact: {
@@ -19,11 +20,11 @@ export default function ContactCard({ contact, onCall }: ContactCardProps) {
         <div className="relative w-[140px] h-[140px] mb-2">
           <div className="w-full h-full rounded-full overflow-hidden bg-gray-100">
             {/* 실루엣 SVG */}
-            <svg viewBox="0 0 100 100" className="w-full h-full">
-              <circle cx="50" cy="50" r="50" fill="#d1d5db" />
-              <circle cx="50" cy="40" r="18" fill="#000" />
-              <ellipse cx="50" cy="85" rx="35" ry="30" fill="#000" />
-            </svg>
+            <img
+              src={personIcon}
+              alt="프로필"
+              className="w-full h-full object-cover"
+            />
           </div>
           {/* 온라인 상태 표시 */}
           <div
@@ -79,4 +80,3 @@ export default function ContactCard({ contact, onCall }: ContactCardProps) {
     </div>
   );
 }
-
