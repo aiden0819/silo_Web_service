@@ -8,6 +8,7 @@ import Signup from "./pages/Signup/Signup";
 import Connect from "./pages/Connect";
 import Test from "./pages/Test";
 import Dashboard from "./pages/Dashboard";
+import Profile from "./pages/Profile";
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/signup/*" element={<Signup />} />
         <Route path="/connect" element={<Connect />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/profile" element={<Profile />} />
         <Route path="/test" element={<Test />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
