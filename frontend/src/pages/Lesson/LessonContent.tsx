@@ -16,7 +16,7 @@ export default function LessonContent({
   onAnswerSelect,
 }: LessonContentProps) {
   return (
-    <main className="">
+    <main className="h-full flex items-center justify-center p-3">
       <QuestionTemplate
         questionText={questionText}
         contentType={contentType}
@@ -27,4 +27,3 @@ export default function LessonContent({
     </main>
   );
 }
-

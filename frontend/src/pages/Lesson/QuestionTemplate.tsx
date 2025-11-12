@@ -14,9 +14,9 @@ export default function QuestionTemplate({
   onAnswerSelect,
 }: QuestionTemplateProps) {
   return (
-    <div className="h-full border-2 border-gray-300 rounded-2xl shadow bg-white flex flex-col items-center w-full max-w-[900px] mx-auto py-5 px-8">
+    <div className="w-full max-w-[900px] min-h-[540px] max-h-[calc(100vh-300px)] border-2 border-gray-300 rounded-2xl shadow bg-white flex flex-col items-center justify-between py-8 px-8 gap-6">
       {/* 질문 텍스트 */}
-      <div className="flex items-center gap-3 mb-5">
+      <div className="flex items-center gap-3 w-full">
         <div className="text-[24px] bg-blue-600 w-12 h-12 flex items-center justify-center rounded-xl shadow-[0_2px_8px_rgba(37,99,235,0.3)]">
           🔊
         </div>
@@ -26,13 +26,13 @@ export default function QuestionTemplate({
       </div>
 
       {/* 콘텐츠 영역 (이미지 또는 문장) */}
-      <div className="w-full mb-4 flex justify-center">
+      <div className="w-full flex justify-center items-center flex-1">
         {contentType === "image" ? (
           <div className="border-3 border-blue-200 inline-block bg-linear-to-br from-sky-300 to-blue-300 rounded-3xl overflow-hidden">
             <img
               src={contentData}
               alt="문제 이미지"
-              className="max-w-[360px] max-h-[360px] object-contain"
+              className="max-w-[320px] max-h-[320px] object-contain"
             />
           </div>
         ) : (

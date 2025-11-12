@@ -85,7 +85,7 @@ export default function LessonFrame() {
 
       <LessonHeader currentStep={currentStep} totalSteps={totalSteps} />
 
-      <div className="flex-1">
+      <div className="flex-1 flex flex-col overflow-hidden">
         <LessonContent
           questionText={currentLesson.questionText}
           contentType={currentLesson.contentType}
