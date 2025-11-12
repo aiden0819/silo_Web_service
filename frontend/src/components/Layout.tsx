@@ -13,7 +13,10 @@ export default function Layout({ children }: LayoutProps) {
     pathname === "/" ||
     pathname === "/login" ||
     pathname.startsWith("/signup") ||
-    pathname === "/diagnosis";
+    pathname === "/diagnosis" ||
+    pathname === "/lesson" ||
+    pathname === "/meeting/call" ||
+    pathname === "/video-call";
 
   // gnb 숨기기
   if (hideGnb) {
@@ -45,5 +48,5 @@ const styles: Record<string, CSSProperties> = {
   pageCol: {
     minHeight: "100vh",
   },
-  main: { width: "100%", padding: "28px 20px 48px" },
+  main: { width: "100%" },
 };

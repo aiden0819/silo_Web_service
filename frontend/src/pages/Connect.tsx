@@ -5,6 +5,7 @@ import {
   type ChangeEvent,
   type MouseEvent,
 } from "react";
+import PageHeader from "../components/PageHeader";
 
 interface LookupResult {
   id: string;
@@ -42,10 +43,10 @@ export default function Connect() {
   // ✅ return은 반드시 함수 내부에서
   return (
     <div style={styles.wrap}>
-      <h1 style={styles.pageTitle}>사용자 연결</h1>
-      <p style={styles.subtitle}>
-        가입을 마치셨다면 {role}의 아이디를 입력하여 연결을 진행하세요.
-      </p>
+      <PageHeader
+        title="사용자 연결"
+        description={`가입을 마치셨다면 ${role}의 아이디를 입력하여 연결을 진행하세요.`}
+      />
 
       <div style={styles.row}>
         <div style={styles.colLabel}>
@@ -115,8 +116,6 @@ export default function Connect() {
 
 const styles: Record<string, CSSProperties> = {
   wrap: { maxWidth: 960, margin: "0 auto" },
-  pageTitle: { fontSize: 28, fontWeight: 800, marginBottom: 12 },
-  subtitle: { fontSize: 14, color: "#6b7280", marginBottom: 24 },
   row: {
     display: "grid",
     gridTemplateColumns: "200px 1fr",

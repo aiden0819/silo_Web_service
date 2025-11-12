@@ -7,7 +7,11 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup/Signup";
 import Connect from "./pages/Connect";
 import Test from "./pages/Test";
+import LessonFrame from "./pages/Lesson/LessonFrame";
 import Dashboard from "./pages/Dashboard";
+import Meeting from "./pages/Meeting";
+import CallingScreen from "./pages/Meeting/CallingScreen";
+import VideoCall from "./pages/VideoCall";
 import Profile from "./pages/Profile";
 
 export default function App() {
@@ -23,6 +27,10 @@ export default function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/test" element={<Test />} />
+        <Route path="/lesson" element={<LessonFrame />} />
+        <Route path="/meeting" element={<Meeting />} />
+        <Route path="/meeting/call" element={<CallingScreen />} />
+        <Route path="/video-call" element={<VideoCall />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Layout>
