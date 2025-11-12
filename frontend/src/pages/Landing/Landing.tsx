@@ -1,12 +1,13 @@
 import greetGif from "/greet1.gif";
 import { useNavigate } from "react-router-dom";
-import { MainButton } from "../components/Buttons";
+import { MainButton } from "../../components/Buttons";
+import LogoText from "../../assets/Logo_text.svg";
 
 export default function Landing() {
   const navigate = useNavigate();
 
   return (
-    <section className="flex items-center w-full h-full mx-auto min-h-screen">
+    <section className="flex justify-center items-center w-full h-full mx-auto min-h-screen gap-5">
       <div className="flex justify-center">
         <img
           src={greetGif}
@@ -15,12 +16,10 @@ export default function Landing() {
         />
       </div>
       <div>
-        <h1 className="text-2xl font-black leading-tight my-1.5 whitespace-nowrap">
+        <h1 className="text-2xl font-black leading-tight my-1.5 whitespace-nowrap flex items-center gap-1">
           어려운 언어 치료,{" "}
-          <span className="text-[#FF9500] font-partial font-normal">
-            실어시러
-          </span>
-          와 함께라면 쉬워집니다.
+          <img src={LogoText} alt="하루말한걸음" className="h-7 inline-block" />
+          과 함께라면 쉬워집니다.
         </h1>
 
         <p className="text-sm text-gray-500 mb-3.5">

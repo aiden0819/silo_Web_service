@@ -1,20 +1,19 @@
 // src/components/Gnb.tsx
 import { NavLink } from "react-router-dom";
-import { type CSSProperties } from "react";
 import homeIcon from "../assets/images/gnb_image/home.png";
 import withIcon from "../assets/images/gnb_image/with.png";
 import aloneIcon from "../assets/images/gnb_image/alone.png";
 import dashboardIcon from "../assets/images/gnb_image/dashboard.png";
 import profileIcon from "../assets/images/gnb_image/profile.png";
+import Logo from "../assets/Logo.svg";
 
 export default function Gnb() {
   return (
-    <aside style={S.wrap as CSSProperties}>
+    <aside className="w-[15%] h-screen sticky top-0 flex flex-col justify-between p-4 bg-white border-r border-gray-200">
       <div>
-        <div className="brand" style={S.logo}>
-          실어시러
-        </div>
-        <nav style={S.nav as CSSProperties}>
+        <img src={Logo} alt="하루말한걸음" className="h-20 inline-block" />
+        <hr className="border-gray-200 my-4" />
+        <nav className="flex flex-col gap-2 mt-2">
           <Item to="/home" label="홈" icon={homeIcon} />
           <Item to="/meeting" label="같이하기" icon={withIcon} />
           <Item to="/solo" label="혼자하기" icon={aloneIcon} />
@@ -22,9 +21,13 @@ export default function Gnb() {
         </nav>
       </div>
 
-      <NavLink to="/profile" style={{ textDecoration: "none", color: "inherit" }}>
-        <div style={S.userRow}>
-          <img src={profileIcon} alt="프로필" style={S.userImg} />
+      <NavLink to="/profile" className="no-underline text-inherit">
+        <div className="flex items-center gap-2 font-semibold text-[15px] py-2 px-2.5 rounded-full bg-[#eaeaea]">
+          <img
+            src={profileIcon}
+            alt="프로필"
+            className="w-[18px] h-[18px] object-contain"
+          />
           <span>홍길동 님</span>
         </div>
       </NavLink>
@@ -42,61 +45,20 @@ function Item({ to, label, icon }: ItemProps) {
   return (
     <NavLink
       to={to}
-      style={({ isActive }) => ({
-        ...S.item,
-        fontWeight: 800,
-        color: "#111",
-        borderLeft: isActive ? "3px solid #2563eb" : "3px solid transparent",
-        background: isActive ? "#f8fafc" : "transparent",
-      })}
+      className={({ isActive }) =>
+        `block py-2.5 px-3 rounded-xl no-underline transition-colors duration-150 font-extrabold text-[#111] ${
+          isActive
+            ? "border-l-[3px] border-blue-600 bg-slate-50"
+            : "border-l-[3px] border-transparent bg-transparent"
+        }`
+      }
     >
-      <span style={S.itemRow}>
-        {icon && <img src={icon} alt="" style={S.icon} />}
+      <span className="inline-flex items-center gap-2.5">
+        {icon && (
+          <img src={icon} alt="" className="w-[22px] h-[22px] object-contain" />
+        )}
         <span>{label}</span>
       </span>
     </NavLink>
   );
 }
-
-const S = {
-  wrap: {
-    width: 190,
-    height: "100vh",
-    position: "sticky",
-    top: 0,
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "space-between",
-    padding: "16px 12px",
-    background: "#f5f5f5",
-    borderRight: "1px solid #e5e7eb",
-  },
-  logo: {
-    fontSize: 32,
-    textAlign: "center",
-    fontWeight: 800,
-    letterSpacing: "-0.01em",
-    marginBottom: 20,
-  } as CSSProperties,
-  nav: { display: "flex", flexDirection: "column", gap: 8, marginTop: 8 },
-  item: {
-    display: "block",
-    padding: "10px 12px",
-    borderRadius: 12,
-    textDecoration: "none",
-    transition: "background .15s",
-  },
-  itemRow: { display: "inline-flex", alignItems: "center", gap: 10 },
-  icon: { width: 22, height: 22, objectFit: "contain" } as CSSProperties,
-  userRow: {
-    display: "flex",
-    alignItems: "center",
-    gap: 8,
-    fontWeight: 600,
-    fontSize: 15,
-    padding: "8px 10px",
-    borderRadius: 999,
-    background: "#eaeaea",
-  },
-  userImg: { width: 18, height: 18, objectFit: "contain" } as CSSProperties,
-};
