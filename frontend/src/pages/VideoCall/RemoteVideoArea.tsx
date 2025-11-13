@@ -1,4 +1,6 @@
 // src/pages/VideoCall/RemoteVideoArea.tsx
+import personIcon from "../../assets/images/icons/person.svg";
+
 interface RemoteVideoAreaProps {
   contact: {
     name: string;
@@ -13,12 +15,8 @@ export default function RemoteVideoArea({ contact }: RemoteVideoAreaProps) {
         {/* 실제 비디오 스트림이 여기에 들어갈 예정 */}
         <div className="w-full h-full bg-linear-to-br from-blue-400 to-blue-600 flex items-center justify-center">
           <div className="text-center">
-            <div className="w-32 h-32 mx-auto mb-4 bg-white rounded-full flex items-center justify-center">
-              <svg viewBox="0 0 100 100" className="w-full h-full">
-                <circle cx="50" cy="50" r="50" fill="#d1d5db" />
-                <circle cx="50" cy="40" r="18" fill="#000" />
-                <ellipse cx="50" cy="85" rx="35" ry="30" fill="#000" />
-              </svg>
+            <div className="w-32 h-32 mx-auto mb-4 bg-white rounded-full overflow-hidden flex items-center justify-center">
+              <img src={personIcon} alt="프로필" className="w-full h-full object-cover" />
             </div>
             <div className="text-white font-bold text-xl">{contact.name}</div>
           </div>
