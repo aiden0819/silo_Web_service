@@ -1,7 +1,7 @@
 from __future__ import annotations
 from typing import Dict, Any
 
-MAX_SCORE = {"ddaram": 20.0, "ssro": 20.0, "aladg": 20.0, "ermdg": 20.0}
+MAX_SCORE = {"ddaram": 20.0, "ssro": 40.0, "aladg": 20.0, "ermdg": 20.0}
 
 LABELS = {"ddaram": "따라 말하기", "ssro": "스스로 말하기", "aladg": "알아듣기", "ermdg": "이름대기"}
 
