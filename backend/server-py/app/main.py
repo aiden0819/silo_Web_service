@@ -1,19 +1,17 @@
+import bcrypt, logging
 from fastapi import FastAPI
+from sqlalchemy import inspect, text
+from sqlalchemy.orm import Session
+
 from routes.report import router as report_router
+from src.db import schemas
 from src.db.db import Database
 from src.db.schemas.base import Base
-from sqlalchemy import inspect, text
-import logging
-
-# 모든 스키마 모델을 import하여 SQLAlchemy가 인식하도록 함
-# schemas/__init__.py에서 모든 모델이 import됨
-from src.db import schemas
 from src.db.service.user import UserService
 from src.db.service.user_map import UserMapService
 from src.db.schemas.user import User, UserData, USER_TYPE_ENUM
 from src.db.schemas.user_map import UserMap, USER_RELATION_ENUM
-import bcrypt
-from sqlalchemy.orm import Session
+
 
 logger = logging.getLogger(__name__)
 
@@ -105,7 +103,7 @@ async def startup_event():
         if not check_database_connection(db.engine):
             raise Exception("Database connection failed")
         logger.info("Database connection successful")
-        
+        logger.info(f"Database in use : {db.engine.url!s}")
         # 테이블 존재 여부 확인
         if check_tables_exist(db.engine):
             logger.info("All database schemas already exist. Skipping creation.")
