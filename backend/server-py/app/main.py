@@ -3,14 +3,14 @@ from fastapi import FastAPI
 from sqlalchemy import inspect, text
 from sqlalchemy.orm import Session
 
-from .routes.report import router as report_router
-from .src.db import schemas
-from .src.db.db import Database
-from .src.db.schemas.base import Base
-from .src.db.service.user import UserService
-from .src.db.service.user_map import UserMapService
-from .src.db.schemas.user import User, UserData, USER_TYPE_ENUM
-from .src.db.schemas.user_map import UserMap, USER_RELATION_ENUM
+from routes.report import router as report_router
+from src.db import schemas
+from src.db.db import Database
+from src.db.schemas.base import Base
+from src.db.service.user import UserService
+from src.db.service.user_map import UserMapService
+from src.db.schemas.user import User, UserData, USER_TYPE_ENUM
+from src.db.schemas.user_map import UserMap, USER_RELATION_ENUM
 
 
 logger = logging.getLogger(__name__)

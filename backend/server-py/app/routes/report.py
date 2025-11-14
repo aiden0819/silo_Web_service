@@ -3,12 +3,12 @@ from sqlalchemy.orm import Session
 from datetime import datetime
 import logging
 
-from ..src.db.db import Database
-from ..src.db.dto.report import ReportDTO
-from ..src.db.schemas.user_map_feedback import UserMapFeedBack, EvaluationScores, UserMapFeedBackData
-from ..src.db.schemas.user_map import Diagnosis
-from ..src.db.service.user_map import UserMapService
-from ..src.llm_report import generate_ai_feedback # Assuming this function exists
+from src.db.db import Database
+from src.db.dto.report import ReportDTO
+from src.db.schemas.user_map_feedback import UserMapFeedBack, EvaluationScores, UserMapFeedBackData
+from src.db.schemas.user_map import Diagnosis
+from src.db.service.user_map import UserMapService
+from src.llm_report import generate_ai_feedback # Assuming this function exists
 
 
 logger = logging.getLogger(__name__)

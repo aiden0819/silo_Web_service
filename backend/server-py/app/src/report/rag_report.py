@@ -7,8 +7,8 @@ from langchain_openai import ChatOpenAI
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import  RunnableLambda, RunnableParallel
 
-from .report_prompt import Prompt
-from .prompt_format import build_diagnosis_score_text
+from src.report.report_prompt import Prompt
+from src.report.prompt_format import build_diagnosis_score_text
 
 
 def embed_pdf(folder_path: str, vectorstore_path: str):
