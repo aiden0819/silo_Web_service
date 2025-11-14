@@ -50,8 +50,8 @@ export default function Meeting() {
   };
 
   return (
-    <div className="min-h-screen bg-white p-6">
-      <div className="max-w-[1400px] mx-auto">
+    <div className="w-full min-h-screen p-6">
+      <div className="w-full mx-auto">
         <PageHeader
           title="같이하기"
           description="화상통화를 통해 멀리 떨어진 보호자, 재활사와 원격 언어치료를 진행할 수 있습니다."

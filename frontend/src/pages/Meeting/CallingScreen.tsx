@@ -2,6 +2,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import dialIcon from "../../assets/images/icons/dial.png";
+import personIcon from "../../assets/images/icons/person.svg";
 
 interface LocationState {
   contact: {
@@ -65,11 +66,11 @@ export default function CallingScreen() {
           {/* 프로필 이미지 */}
           <div className="relative w-44 h-44">
             <div className="w-full h-full rounded-full overflow-hidden bg-gray-100 shadow-lg">
-              <svg viewBox="0 0 100 100" className="w-full h-full">
-                <circle cx="50" cy="50" r="50" fill="#d1d5db" />
-                <circle cx="50" cy="40" r="18" fill="#000" />
-                <ellipse cx="50" cy="85" rx="35" ry="30" fill="#000" />
-              </svg>
+              <img
+                src={personIcon}
+                alt="프로필"
+                className="w-full h-full object-cover"
+              />
             </div>
             {/* 온라인 상태 표시 */}
             <div className="absolute bottom-3 right-3 w-7 h-7 rounded-full bg-green-500 border-4 border-white" />

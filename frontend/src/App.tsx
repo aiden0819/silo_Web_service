@@ -1,6 +1,6 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./components/Layout";
-import Landing from "./pages/Landing";
+import Landing from "./pages/Landing/Landing";
 import Diagnosis from "./pages/Diagnosis";
 import Home from "./pages/Home";
 import Login from "./pages/Login";

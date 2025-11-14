@@ -1,17 +1,15 @@
+import os, json
 from langchain_community.document_loaders import PyPDFLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import FAISS
 from langchain_openai import ChatOpenAI
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import  RunnableLambda, RunnableParallel
+
 from src.report.report_prompt import Prompt
-from langchain.globals import set_llm_cache
-from langchain.cache import SQLiteCache
+from src.report.prompt_format import build_diagnosis_score_text
 
-import json
-
-import os
 
 def embed_pdf(folder_path: str, vectorstore_path: str):
     """
@@ -31,6 +29,7 @@ def embed_pdf(folder_path: str, vectorstore_path: str):
     vectorstore = FAISS.from_documents(documents=splits, embedding=OpenAIEmbeddings())
     vectorstore.save_local(vectorstore_path)
     return vectorstore_path
+
 
 def load_retriever(vectorstore_path: str):
     """
@@ -60,13 +59,12 @@ def get_rag_chain(retriever):
     )
     return rag_chain
 
-def invoke(diagnosis_score: dict, aphasi_info: dict, rag_chain):
-    
-    set_llm_cache(SQLiteCache(database_path=".langchain.db"))
 
+def invoke(diagnosis_score: dict, aphasi_info: dict, rag_chain):
     # Convert aphasi_info dictionary to a JSON string for the retriever
+    diagnosis_score_text = build_diagnosis_score_text(evaluation_scores=diagnosis_score,diagnosis=aphasi_info)
     aphasi_info_str = json.dumps(aphasi_info, ensure_ascii=False) # Use ensure_ascii=False for Korean characters
-    response = rag_chain.invoke({"diagnosis_score": diagnosis_score, "aphasi_info": aphasi_info_str})
+    response = rag_chain.invoke({"diagnosis_score": diagnosis_score_text, "aphasi_info": aphasi_info_str})
     return response
 
 
