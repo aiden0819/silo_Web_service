@@ -22,14 +22,18 @@ function createUserRouter(verifyAuthPayload) {
 	// GET /me
 	router.get('/me', async (req, res) => {
 		const payload = verifyAuthPayload(req);
-		if (!payload || !payload.userId) {
+		if (!payload || !payload.user_id) {
 			return res.json({ ok: true, authenticated: false });
 		}
-		const user = await userService.findUserByUserId(payload.userId);
+		const user = await userService.findUserByUserId(payload.user_id);
 		if (!user) {
 			return res.json({ ok: true, authenticated: false });
 		}
-		return res.json({ ok: true, authenticated: true, user: user.getPublicInfo() });
+		return res.json({
+		  	ok: true,
+			authenticated: true,
+		   	user: { user_id: user.user_id, type: user.type, data: user.data ?? null }
+		 });
 	});
 
 	// GET /:username (basic user info)
@@ -39,7 +43,7 @@ function createUserRouter(verifyAuthPayload) {
 		if (!user) {
 			return res.status(404).json({ ok: false, error: 'user not found' });
 		}
-		return res.json({ ok: true, user: user.getPublicInfo() });
+		return res.json({ ok:true, user: { user_id: user.user_id, type: user.type, data: user.data ?? null } });
 	});
 
 	return router;

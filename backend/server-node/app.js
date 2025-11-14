@@ -55,30 +55,26 @@ const { createTokenRouter } = require('./routes/token');
 app.use('/api', createTokenRouter(JWT_SECRET));
 
 // Protected file route for index.html
-app.get(['/', '/home'], async (req, res, next) => {
-    const token = req.cookies && req.cookies.token;
-    let payload = null;
-    if (token) {
-        try {
-            payload = verifyToken(token, JWT_SECRET);
-        } catch (e) {
-            payload = null;
-        }
-    }
-    if (!payload || !payload.username) {
-        return res.redirect('/login.html');
-    }
-    const User = require('./src/db/schemas/user');
-    try {
-        const user = await User.findByUsername(payload.username);
-        if (!user) {
-            return res.redirect('/login.html');
-        }
-    } catch (e) {
-        return res.redirect('/login.html');
-    }
-    return res.sendFile(path.join(__dirname, 'public', 'index.html'));
+app.get(['/', '/home'], async (req, res) => {
+  const token = req.cookies && req.cookies.token;
+  let payload = null;
+  if (token) {
+    try { payload = verifyToken(token, JWT_SECRET); } catch (_) {}
+  }
+  if (!payload || !payload.user_id) {
+    return res.redirect('/login.html');
+  }
+  const UserService = require('./src/db/service/user');
+  const userService = new UserService();
+  try {
+  const user = await userService.findUserByUserId(payload.user_id);
+  if (!user) return res.redirect('/login.html');
+  } catch (e) {
+    return res.redirect('/login.html');
+  }
+  return res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
+
 
 // 데이터베이스 초기화 및 서버 시작
 async function startServer() {

@@ -1,5 +1,5 @@
 // src/components/Layout.tsx
-import { type ReactNode, type CSSProperties } from "react";
+import { type ReactNode } from "react";
 import Gnb from "./Gnb";
 import { useLocation } from "react-router-dom";
 
@@ -13,37 +13,26 @@ export default function Layout({ children }: LayoutProps) {
     pathname === "/" ||
     pathname === "/login" ||
     pathname.startsWith("/signup") ||
-    pathname === "/diagnosis";
+    pathname === "/diagnosis" ||
+    pathname === "/lesson" ||
+    pathname === "/meeting/call" ||
+    pathname === "/video-call";
 
   // gnb 숨기기
   if (hideGnb) {
     return (
-      <div style={styles.pageCol}>
-        <main style={styles.main}>{children}</main>
+      <div className="min-h-screen">
+        <main className="w-full">{children}</main>
       </div>
     );
   }
 
   return (
-    <div style={styles.shell}>
+    <div className="w-full min-h-screen flex bg-[#F9F9F9] text-[#111]">
       <Gnb />
-      <div style={styles.pageCol}>
-        <main style={styles.main}>{children}</main>
+      <div className="w-full min-h-screen">
+        <main className="w-full">{children}</main>
       </div>
     </div>
   );
 }
-
-const styles: Record<string, CSSProperties> = {
-  shell: {
-    minHeight: "100vh",
-    display: "grid",
-    gridTemplateColumns: "220px 1fr",
-    background: "#fff",
-    color: "#111",
-  },
-  pageCol: {
-    minHeight: "100vh",
-  },
-  main: { width: "100%", padding: "28px 20px 48px" },
-};

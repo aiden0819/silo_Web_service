@@ -11,15 +11,15 @@ const {
     BadgeSchema
 } = require('./schemas');
 
-const sslOption = process.env.PGSSL === 'true' ? { rejectUnauthorized: false } : undefined;
+const sslOption = process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : undefined;
 
 const AppDataSource = new DataSource({
     type: 'postgres',
-    host: process.env.PGHOST,
-    port: process.env.PGPORT ? Number(process.env.PGPORT) : 5432,
-    database: process.env.PGDATABASE,
-    username: process.env.PGUSER,
-    password: process.env.PGPASSWORD,
+    host: process.env.DB_HOST,
+    port: process.env.DB_PORT ? Number(process.env.DB_PORT) : 5432,
+    database: process.env.DB_DATABASE,
+    username: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
     ssl: sslOption,
     entities: [
         UserSchema,
