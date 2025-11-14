@@ -1,13 +1,14 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from src.db.db import Database
-from src.db.dto.report import ReportDTO
+from src.db.dto.report import ReportRequestDTO
 from src.db.schemas.user_map_feedback import UserMapFeedBack, EvaluationScores, UserMapFeedBackData
 from src.db.schemas.user_map import Diagnosis
 from src.db.service.user_map import UserMapService
 from src.llm_report import generate_ai_feedback # Assuming this function exists
 import logging
 from datetime import datetime
+from src.db.dto.report import ReportResponseDTO
 
 logger = logging.getLogger(__name__)
 
@@ -20,9 +21,9 @@ def get_db():
 
 from fastapi import Query
 
-@router.post("/report")
+@router.post("/report/dianosis")
 async def create_report(
-    report_request: ReportDTO,
+    report_request: ReportRequestDTO,
     db_session: Session = Depends(get_db),
     is_embed: bool = Query(..., description="임베딩 사용 여부 (query param)")
 ):
@@ -33,6 +34,27 @@ async def create_report(
             raise HTTPException(status_code=404, detail="UserMap not found")
         usermap_id = user_map.id
         
+        # 재활 강도 분류 로직
+        total_score = report_request.diagnosis.score
+        goal = report_request.diagnosis.objective
+        
+        intensity = ""
+        if total_score <= 25:
+            if goal <= 1:
+                intensity = "차근차근"
+            else:
+                intensity = "깡총깡총"
+        elif 25 < total_score <= 50:
+            if goal <=2:
+                intensity = "차근차근"
+            else:
+                intensity = "깡총깡총"
+        elif total_score > 50:
+            if goal <= 2:
+                intensity = "차근차근"
+            else:
+                intensity = "깡총깡총"
+        report_request.diagnosis.intensity = intensity
         # 2. llm_report를 실행하여 AI 피드백 받아오기
         ai_feedback_content = generate_ai_feedback(
             diagnosis_data=report_request.diagnosis.dict(),
@@ -47,7 +69,7 @@ async def create_report(
             "time_stamp": str(datetime.now().isoformat()), # ISO format string으로 변환
             "ai_feedback": ai_feedback_content,
             "scores": report_request.evaluation_scores.dict(), # scores로 전달
-            "diagnosis": report_request.diagnosis.dict()
+            "diagnosis": report_request.diagnosis.dict(),
         }
         
         usermap_feedback_data = UserMapFeedBackData(**feedback_data_dict)
@@ -62,7 +84,12 @@ async def create_report(
         db_session.commit()
         db_session.refresh(new_feedback)
 
-        return {"message": "Report created successfully", "feedback_id": new_feedback.id}
+        return ReportResponseDTO(
+            ai_feedback=ai_feedback_content,
+            diagnosis=report_request.diagnosis,
+            evaluation_scores=report_request.evaluation_scores,
+            time_stamp=datetime.now()
+        )
 
     except HTTPException as e:
         raise e

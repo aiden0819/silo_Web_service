@@ -1,5 +1,14 @@
 from fastapi import FastAPI
+from routes.badge import router as badge_router
+from routes.generate_gyoan import router as generate_gyoan_router
+from routes.gyoan import router as gyoan_router
+from routes.home import router as home_router
+from routes.progresslog import router as progresslog_router
 from routes.report import router as report_router
+from routes.user import router as user_router
+from routes.user_gyoan_map import router as user_gyoan_map_router
+from routes.user_map import router as user_map_router
+from routes.user_map_feedback import router as user_map_feedback_router
 from src.db.db import Database
 from src.db.schemas.base import Base
 from sqlalchemy import inspect, text
@@ -126,4 +135,13 @@ async def startup_event():
 def read_root():
     return {"message": "Hello, FastAPI!"}
 
+app.include_router(home_router)
+app.include_router(progresslog_router)
 app.include_router(report_router)
+app.include_router(generate_gyoan_router)
+app.include_router(user_router)
+app.include_router(user_map_router)
+app.include_router(user_map_feedback_router)
+app.include_router(user_gyoan_map_router)
+app.include_router(gyoan_router)
+app.include_router(badge_router)

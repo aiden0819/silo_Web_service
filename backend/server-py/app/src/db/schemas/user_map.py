@@ -5,7 +5,6 @@ from typing import Optional, Dict, List, Any
 from .base import Base, TimestampMixin
 from .user import User
 from pydantic import BaseModel, Field
-from datetime import datetime
 
 # TypeORM의 enum을 Python 리스트로 정의
 USER_RELATION_ENUM = ['caregiver', 'therapist']
@@ -47,7 +46,7 @@ class Diagnosis(BaseModel):
     stroke: bool = False
     disease_name: str = ""
     occurrence: str = ""
-    objective: str = ""
+    objective: int = 0
     score: int = 0
     gyoan_level: int = 0
     intensity: str = ""

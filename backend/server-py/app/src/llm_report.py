@@ -19,11 +19,3 @@ def generate_ai_feedback(diagnosis_data: dict, evaluation_scores_data: dict, is_
     return ai_report
 
 
-def run_embedding():
-    folder_path = "backend/server-py/app/src/report/data/"
-    vectorstore_path = "backend/server-py/app/src/report/vectorstore"
-    embed_pdf(folder_path, vectorstore_path)
-
-
-if __name__ == "__main__":
-    run_embedding()
