@@ -10,8 +10,16 @@ export default function Profile() {
     "이재활(lee1111)",
   ]);
 
+  const [isGuardianModalOpen, setGuardianModalOpen] = useState(false);
+  const [guardianIdInput, setGuardianIdInput] = useState("");
+  const [guardians, setGuardians] = useState<string[]>(["김보호(kim1212)"]);
+
   function removeTherapist(name: string) {
     setTherapists((prev) => prev.filter((t) => t !== name));
+  }
+
+  function removeGuardian(name: string) {
+    setGuardians((prev) => prev.filter((g) => g !== name));
   }
 
   return (
@@ -53,8 +61,13 @@ export default function Profile() {
 
             <div className="grid grid-cols-[110px_1fr_auto] items-center gap-3">
               <span className="text-gray-700">연결된 보호자</span>
-              <span className="text-gray-900">김보호(kim1212)</span>
-              <MainButton className="h-9 px-3 rounded-[10px] shadow-[0_6px_0_#e76b3f] hover:shadow-[0_3px_0_#e76b3f]">
+              <span className="text-gray-900">
+                {guardians.length > 0 ? guardians[0] : "-"}
+              </span>
+              <MainButton
+                className="h-9 px-3 rounded-[10px] shadow-[0_6px_0_#e76b3f] hover:shadow-[0_3px_0_#e76b3f]"
+                onClick={() => setGuardianModalOpen(true)}
+              >
                 수정하기
               </MainButton>
             </div>
@@ -73,6 +86,7 @@ export default function Profile() {
         </div>
       </div>
 
+      {/* 재활사 수정 모달*/}
       {isTherapistModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
           <div
@@ -126,6 +140,68 @@ export default function Profile() {
               <SecondaryButton
                 className="w-[420px] h-11 rounded-[10px]"
                 onClick={() => setTherapistModalOpen(false)}
+              >
+                닫기
+              </SecondaryButton>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 보호자 수정 모달*/}
+      {isGuardianModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div
+            className="absolute inset-0 bg-black/40"
+            onClick={() => setGuardianModalOpen(false)}
+          />
+          <div className="relative z-10 w-[720px] max-w-[92vw] rounded-2xl bg-white p-6 shadow-lg border border-gray-200">
+            <h2 className="text-[22px] font-extrabold text-center mb-6">
+              연결된 보호자 수정
+            </h2>
+
+            {/* Add guardian */}
+            <div className="flex items-center gap-2 mb-5">
+              <input
+                className="flex-1 h-10 rounded-[10px] border border-gray-300 px-3 outline-none"
+                placeholder="보호자 아이디"
+                value={guardianIdInput}
+                onChange={(e) => setGuardianIdInput(e.target.value)}
+              />
+              <MainButton
+                className="h-10 px-4 rounded-[10px]"
+                onClick={() => {
+                  if (!guardianIdInput.trim()) return;
+                  setGuardians((prev) => [...prev, guardianIdInput.trim()]);
+                  setGuardianIdInput("");
+                }}
+              >
+                추가하기
+              </MainButton>
+            </div>
+
+            {/* Existing list */}
+            <div className="space-y-3 mb-6">
+              {guardians.map((g) => (
+                <div
+                  key={g}
+                  className="flex items-center justify-between gap-2"
+                >
+                  <span className="text-gray-900">{g}</span>
+                  <SecondaryButton
+                    className="h-9 px-3 rounded-[10px]"
+                    onClick={() => removeGuardian(g)}
+                  >
+                    삭제하기
+                  </SecondaryButton>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex justify-center">
+              <SecondaryButton
+                className="w-[420px] h-11 rounded-[10px]"
+                onClick={() => setGuardianModalOpen(false)}
               >
                 닫기
               </SecondaryButton>
