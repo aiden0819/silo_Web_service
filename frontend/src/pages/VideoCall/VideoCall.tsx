@@ -4,6 +4,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import LessonSection from "./LessonSection";
 import VideoSection from "./VideoSection";
 import ControlBar from "./ControlBar";
+import CharacterFeedback from "./CharacterFeedback";
 
 interface LocationState {
   contact: {
@@ -33,10 +34,12 @@ export default function VideoCall() {
     correctAnswer: "컵",
   };
 
-  if (!state?.contact) {
-    navigate("/meeting");
-    return null;
-  }
+  // 테스트용 기본 contact 정보 (실제로는 state에서 받아옴)
+  const contact = state?.contact || {
+    id: "test-1",
+    name: "테스트 환자",
+    role: "재활사" as const,
+  };
 
   return (
     <div className="h-screen flex flex-col bg-gray-50">
@@ -44,13 +47,13 @@ export default function VideoCall() {
       <div className="bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">
-            {state.contact.name[0]}
+            {contact.name[0]}
           </div>
           <div>
             <div className="font-bold text-gray-900">
-              {state.contact.name}님과 원격 언어치료를 진행하고 있습니다.
+              {contact.name}님과 원격 언어치료를 진행하고 있습니다.
             </div>
-            <div className="text-sm text-gray-500">{state.contact.role}</div>
+            <div className="text-sm text-gray-500">{contact.role}</div>
           </div>
         </div>
       </div>
@@ -61,7 +64,7 @@ export default function VideoCall() {
         <LessonSection lessonData={lessonData} />
 
         {/* 오른쪽: 비디오 영역 */}
-        <VideoSection contact={state.contact} />
+        <VideoSection contact={contact} characterView={<CharacterFeedback />} />
       </div>
 
       {/* 하단: 컨트롤 바 */}

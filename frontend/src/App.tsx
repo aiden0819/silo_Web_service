@@ -12,6 +12,7 @@ import Dashboard from "./pages/Dashboard";
 import Meeting from "./pages/Meeting";
 import CallingScreen from "./pages/Meeting/CallingScreen";
 import VideoCall from "./pages/VideoCall";
+import GuardianVideoCall from "./pages/VideoCall/GuardianVideoCall";
 import Profile from "./pages/Profile";
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="/meeting" element={<Meeting />} />
         <Route path="/meeting/call" element={<CallingScreen />} />
         <Route path="/video-call" element={<VideoCall />} />
+        <Route path="/video-call/guardian" element={<GuardianVideoCall />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Layout>
