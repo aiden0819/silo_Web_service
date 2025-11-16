@@ -2,32 +2,56 @@
 // 그리기 도구 컴포넌트
 import { Pen, Undo2, Trash2 } from "lucide-react";
 
-export default function DrawingTools() {
+interface DrawingToolsProps {
+  selectedColor: string;
+  onColorChange: (color: string) => void;
+  onUndo: () => void;
+  onClear: () => void;
+}
+
+export default function DrawingTools({
+  selectedColor,
+  onColorChange,
+  onUndo,
+  onClear,
+}: DrawingToolsProps) {
+  const colors = [
+    { name: "black", value: "#000000" },
+    { name: "red", value: "#ef4444" },
+    { name: "blue", value: "#3b82f6" },
+  ];
+
   return (
     <div className="mb-6">
       <div className="grid grid-cols-5 gap-3">
-        {/* 검은 펜 */}
-        <button className="flex flex-col items-center justify-center p-3 hover:bg-gray-100 rounded-lg transition">
-          <Pen className="w-8 h-8 text-black" />
-        </button>
-
-        {/* 빨간 펜 */}
-        <button className="flex flex-col items-center justify-center p-3 hover:bg-gray-100 rounded-lg transition">
-          <Pen className="w-8 h-8 text-red-500" />
-        </button>
-
-        {/* 파란 펜 */}
-        <button className="flex flex-col items-center justify-center p-3 hover:bg-gray-100 rounded-lg transition">
-          <Pen className="w-8 h-8 text-blue-500" />
-        </button>
+        {/* 펜 색상들 */}
+        {colors.map((color) => (
+          <button
+            key={color.name}
+            onClick={() => onColorChange(color.value)}
+            className={`flex flex-col items-center justify-center p-3 rounded-lg transition ${
+              selectedColor === color.value
+                ? "bg-blue-100 border-2 border-blue-500"
+                : "hover:bg-gray-100"
+            }`}
+          >
+            <Pen className="w-8 h-8" style={{ color: color.value }} />
+          </button>
+        ))}
 
         {/* 되돌리기 */}
-        <button className="flex flex-col items-center justify-center p-3 hover:bg-gray-100 rounded-lg transition">
+        <button
+          onClick={onUndo}
+          className="flex flex-col items-center justify-center p-3 hover:bg-gray-100 rounded-lg transition"
+        >
           <Undo2 className="w-8 h-8 text-black" />
         </button>
 
         {/* 삭제 */}
-        <button className="flex flex-col items-center justify-center p-3 hover:bg-gray-100 rounded-lg transition">
+        <button
+          onClick={onClear}
+          className="flex flex-col items-center justify-center p-3 hover:bg-gray-100 rounded-lg transition"
+        >
           <Trash2 className="w-8 h-8 text-black" />
         </button>
       </div>

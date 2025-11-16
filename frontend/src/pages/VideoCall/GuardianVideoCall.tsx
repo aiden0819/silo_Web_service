@@ -2,10 +2,10 @@
 // 보호자용 비디오 콜 페이지
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import LessonSection from "./common/LessonSection";
 import VideoSection from "./common/VideoSection";
 import ControlBar from "./common/ControlBar";
 import GuardianCharacterView from "./guardian/GuardianCharacterView";
+import GuardianLessonSection from "./guardian/GuardianLessonSection";
 
 interface LocationState {
   contact: {
@@ -22,6 +22,19 @@ export default function GuardianVideoCall() {
 
   const [isMuted, setIsMuted] = useState(false);
   const [isVideoOff, setIsVideoOff] = useState(false);
+
+  // 그리기 상태 관리
+  const [penColor, setPenColor] = useState("#000000");
+  const [clearTrigger, setClearTrigger] = useState(0);
+  const [undoTrigger, setUndoTrigger] = useState(0);
+
+  const handleClear = () => {
+    setClearTrigger((prev) => prev + 1);
+  };
+
+  const handleUndo = () => {
+    setUndoTrigger((prev) => prev + 1);
+  };
 
   const handleEndCall = () => {
     navigate("/meeting");
@@ -64,13 +77,27 @@ export default function GuardianVideoCall() {
 
       {/* 메인 컨텐츠 영역 */}
       <div className="flex-1 flex overflow-hidden">
-        {/* 왼쪽: 학습 영역 */}
-        <LessonSection lessonData={lessonData} />
+        {/* 왼쪽: 학습 영역 with 그리기 캔버스 */}
+        <GuardianLessonSection
+          lessonData={lessonData}
+          penColor={penColor}
+          onClear={handleClear}
+          onUndo={handleUndo}
+          clearTrigger={clearTrigger}
+          undoTrigger={undoTrigger}
+        />
 
         {/* 오른쪽: 비디오 영역 */}
         <VideoSection
           contact={contact}
-          characterView={<GuardianCharacterView />}
+          characterView={
+            <GuardianCharacterView
+              selectedColor={penColor}
+              onColorChange={setPenColor}
+              onUndo={handleUndo}
+              onClear={handleClear}
+            />
+          }
         />
       </div>
 
