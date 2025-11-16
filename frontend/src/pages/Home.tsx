@@ -8,8 +8,8 @@ import coinImg from "../assets/images/home_image/coin.png";
 import jewelImg from "../assets/images/home_image/jewel.png";
 import badgeImg from "../assets/images/home_image/badge.png";
 import whiteStar from "../assets/images/home_image/star_circle.png";
+import ColorStar from "../assets/images/home_image/cstar_circle.png";
 import boxImg from "../assets/images/home_image/box.png";
-import whiteCoin from "../assets/images/home_image/white_coin.png";
 import idleGif from "../assets/gifs/idle.gif";
 import { MainButton } from "../components/Buttons";
 
@@ -70,7 +70,7 @@ export default function Home() {
 
             {/* Stars laid out across the banner using the merged star_circle asset */}
             <div className="absolute inset-x-0 bottom-9 flex items-center justify-between px-12">
-              <img src={whiteStar} alt="star" className="w-[120px] h-[120px] object-contain" />
+              <img src={ColorStar} alt="star" className="w-[120px] h-[120px] object-contain" />
               <img src={whiteStar} alt="star" className="w-[120px] h-[120px] object-contain" />
               <img src={whiteStar} alt="star" className="w-[120px] h-[120px] object-contain" />
               <img src={whiteStar} alt="star" className="w-[120px] h-[120px] object-contain" />
@@ -122,7 +122,7 @@ export default function Home() {
           <div className="flex flex-col items-center gap-3">
             <h3 className="text-xl font-extrabold">상점</h3>
             <img
-              src={whiteCoin}
+              src={coinImg}
               alt="white coin"
               className="w-24 h-24 object-contain"
             />
