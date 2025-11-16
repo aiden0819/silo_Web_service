@@ -1,4 +1,4 @@
-// src/pages/VideoCall/DrawingTools.tsx
+// src/pages/VideoCall/guardian/DrawingTools.tsx
 // 그리기 도구 컴포넌트
 import { Pen, Undo2, Trash2 } from "lucide-react";
 

@@ -1,4 +1,4 @@
-// src/pages/VideoCall/LessonControls.tsx
+// src/pages/VideoCall/guardian/LessonControls.tsx
 // 교안 컨트롤 컴포넌트 (재생 컨트롤)
 import {
   ChevronsLeft,

@@ -2,10 +2,10 @@
 // 보호자용 비디오 콜 페이지
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import LessonSection from "./LessonSection";
-import VideoSection from "./VideoSection";
-import ControlBar from "./ControlBar";
-import GuardianCharacterView from "./GuardianCharacterView";
+import LessonSection from "./common/LessonSection";
+import VideoSection from "./common/VideoSection";
+import ControlBar from "./common/ControlBar";
+import GuardianCharacterView from "./guardian/GuardianCharacterView";
 
 interface LocationState {
   contact: {
@@ -68,7 +68,7 @@ export default function GuardianVideoCall() {
         <LessonSection lessonData={lessonData} />
 
         {/* 오른쪽: 비디오 영역 */}
-        <VideoSection 
+        <VideoSection
           contact={contact}
           characterView={<GuardianCharacterView />}
         />
@@ -85,4 +85,3 @@ export default function GuardianVideoCall() {
     </div>
   );
 }
-

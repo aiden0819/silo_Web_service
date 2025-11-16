@@ -1,4 +1,4 @@
-// src/pages/VideoCall/GuardianCharacterView.tsx
+// src/pages/VideoCall/guardian/GuardianCharacterView.tsx
 // 보호자용 도구 뷰 - 그리기, 재생 컨트롤 등 도구 제공
 import DrawingTools from "./DrawingTools";
 import LessonControls from "./LessonControls";
@@ -18,3 +18,4 @@ export default function GuardianCharacterView() {
     </div>
   );
 }
+

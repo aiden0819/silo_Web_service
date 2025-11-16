@@ -1,5 +1,5 @@
-// src/pages/VideoCall/CharacterFeedback.tsx
-import idleGif from "../../assets/gifs/idle.gif";
+// src/pages/VideoCall/patient/CharacterFeedback.tsx
+import idleGif from "../../../assets/gifs/idle.gif";
 
 interface CharacterFeedbackProps {
   message?: string;
@@ -20,3 +20,4 @@ export default function CharacterFeedback({
     </div>
   );
 }
+

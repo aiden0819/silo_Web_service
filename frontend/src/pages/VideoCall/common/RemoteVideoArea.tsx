@@ -1,5 +1,5 @@
-// src/pages/VideoCall/RemoteVideoArea.tsx
-import personIcon from "../../assets/images/icons/person.svg";
+// src/pages/VideoCall/common/RemoteVideoArea.tsx
+import personIcon from "../../../assets/images/icons/person.svg";
 
 interface RemoteVideoAreaProps {
   contact: {
@@ -30,3 +30,4 @@ export default function RemoteVideoArea({ contact }: RemoteVideoAreaProps) {
     </div>
   );
 }
+

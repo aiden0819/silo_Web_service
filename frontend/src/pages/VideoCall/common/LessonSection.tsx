@@ -1,5 +1,5 @@
-// src/pages/VideoCall/LessonSection.tsx
-import QuestionTemplate from "../Lesson/QuestionTemplate";
+// src/pages/VideoCall/common/LessonSection.tsx
+import QuestionTemplate from "../../Lesson/QuestionTemplate";
 
 interface LessonSectionProps {
   lessonData: {
@@ -28,3 +28,4 @@ export default function LessonSection({ lessonData }: LessonSectionProps) {
     </div>
   );
 }
+

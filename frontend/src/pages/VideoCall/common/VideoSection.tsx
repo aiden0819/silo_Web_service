@@ -1,4 +1,4 @@
-// src/pages/VideoCall/VideoSection.tsx
+// src/pages/VideoCall/common/VideoSection.tsx
 import RemoteVideoArea from "./RemoteVideoArea";
 import { ReactNode } from "react";
 
@@ -24,3 +24,4 @@ export default function VideoSection({
     </div>
   );
 }
+

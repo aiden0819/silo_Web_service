@@ -1,10 +1,11 @@
-// src/pages/VideoCall/VideoCall.tsx
+// src/pages/VideoCall/PatientVideoCall.tsx
+// 환자용 비디오 콜 페이지
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import LessonSection from "./LessonSection";
-import VideoSection from "./VideoSection";
-import ControlBar from "./ControlBar";
-import CharacterFeedback from "./CharacterFeedback";
+import LessonSection from "./common/LessonSection";
+import VideoSection from "./common/VideoSection";
+import ControlBar from "./common/ControlBar";
+import CharacterFeedback from "./patient/CharacterFeedback";
 
 interface LocationState {
   contact: {
@@ -14,7 +15,7 @@ interface LocationState {
   };
 }
 
-export default function VideoCall() {
+export default function PatientVideoCall() {
   const navigate = useNavigate();
   const location = useLocation();
   const state = location.state as LocationState;
@@ -78,3 +79,4 @@ export default function VideoCall() {
     </div>
   );
 }
+

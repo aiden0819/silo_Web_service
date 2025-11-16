@@ -1,5 +1,5 @@
-// src/pages/VideoCall/ControlBar.tsx
-import dialIcon from "../../assets/images/icons/dial.png";
+// src/pages/VideoCall/common/ControlBar.tsx
+import dialIcon from "../../../assets/images/icons/dial.png";
 
 interface ControlBarProps {
   isMuted: boolean;
@@ -125,3 +125,4 @@ export default function ControlBar({
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-// src/pages/VideoCall/OtherTools.tsx
+// src/pages/VideoCall/guardian/OtherTools.tsx
 // 기타 도구 컴포넌트
 import { Maximize, X } from "lucide-react";
 
