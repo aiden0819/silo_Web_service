@@ -14,7 +14,6 @@ class ReportRequestDTO(BaseModel):
     evaluation_scores: EvaluationScores = Field(..., description="진단평가 점수")
     diagnosis: Diagnosis = Field(..., description="진단 정보")
 
-
 class ReportTrainRequestDTO(BaseModel):
     """
     /report_train endpoint의 요청 DTO
