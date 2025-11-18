@@ -33,3 +33,4 @@ class ReportResponseDTO(BaseModel):
     diagnosis: Diagnosis = Field(..., description="진단 정보")
     evaluation_scores: EvaluationScores = Field(..., description="진단평가 점수")
     time_stamp: datetime
+
