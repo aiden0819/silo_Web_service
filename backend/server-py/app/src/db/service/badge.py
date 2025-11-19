@@ -14,6 +14,12 @@ def get_badge(session: Session, badge_id: int) -> Optional[Badge]:
 def get_all_badges(session: Session) -> List[Badge]:
     return session.query(Badge).all()
 
+def get_badge_by_user_id(session: Session, user_id: int) -> Optional[Badge]:
+    return session.query(Badge).filter(Badge.user_id == user_id).first()
+
+def get_badges_by_user_id(session: Session, user_id: int) -> List[Badge]:
+    return session.query(Badge).filter(Badge.user_id == user_id).all()
+
 def update_badge(session: Session, badge_id: int, update_data: dict) -> Optional[Badge]:
     badge = get_badge(session, badge_id)
     if not badge:

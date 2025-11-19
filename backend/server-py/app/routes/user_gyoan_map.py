@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -12,6 +12,7 @@ from src.db.service.user_gyoan_map import (
     delete_user_gyoan_map as delete_user_gyoan_map_service,
     get_all_user_gyoan_maps as get_all_user_gyoan_maps_service,
     get_user_gyoan_map as get_user_gyoan_map_service,
+    get_user_gyoan_maps_by_user_id as get_user_gyoan_maps_by_user_id_service,
     update_user_gyoan_map as update_user_gyoan_map_service,
 )
 
@@ -86,8 +87,11 @@ def get_user_gyoan_map(
 
 
 @router.get("/", response_model=List[UserGyoanMapResponse])
-def list_user_gyoan_maps(db_session: Session = Depends(get_db)):
-    user_gyoan_maps = get_all_user_gyoan_maps_service(db_session)
+def list_user_gyoan_maps(
+    user_id: int = Query(..., description="조회할 사용자 ID"),
+    db_session: Session = Depends(get_db),
+):
+    user_gyoan_maps = get_user_gyoan_maps_by_user_id_service(db_session, user_id)
     return [UserGyoanMapResponse.from_model(item) for item in user_gyoan_maps]
 
 
