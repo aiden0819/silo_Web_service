@@ -38,11 +38,12 @@ const UserSchema = new EntitySchema({
  * - 'user' 데이터에 해당
  */
 class UserData {
-    constructor({ user_name, phone, birth, gender }) {
+    constructor({ user_name, phone, birth, gender, email }) {
         this.user_name = user_name;
         this.phone = phone;
         this.birth = birth;
         this.gender = gender;
+        this.email = email;
     }
 }
 

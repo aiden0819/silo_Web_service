@@ -30,17 +30,20 @@ function createAuthRouter(jwtSecret, requireAuth) {
 			return res.status(400).json({ ok: false, error: 'username and password required' });
 		}
 		try {
-			const user = await createSignupDto(userId, password);
+			// 전체 바디를 넘김
+			const user = await createSignupDto(req.body);
 			return res.json({ ok: true, user });
 		} catch (err) {
 
 			if (err && (err.code === 'USER_EXISTS' || /duplicate key/.test(String(err.message)))) {
 				return res.status(409).json({ ok: false, error: 'username already exists' });
-
 			}
-			console.error('[login] error:', err);
+			if (err.code === 'BAD_REQUEST') {
+				return res.status(400).json({ ok: false, error: err.message });
+			}
 
-			return res.status(500).json({ ok: false, error: err.message });
+			console.error('[signup] error:', err);
+			return res.status(500).json({ ok: false, error: 'internal error' });
 		}
 	});
 
