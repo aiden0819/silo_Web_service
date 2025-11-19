@@ -1,7 +1,7 @@
 {
     "base_path": {
-        "img": "./src/assets/images/동의어",
-        "sound": "./src/assets/sounds/동의어.wav"
+        "img": "",
+        "sound": "./src/assets/lecture/sounds/동의어.wav"
     },
     "words": [
         {

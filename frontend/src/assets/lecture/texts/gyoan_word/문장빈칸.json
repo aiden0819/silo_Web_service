@@ -1,7 +1,7 @@
 {
     "base_path": {
-        "img": "./src/assets/images/문장빈칸",
-        "sound": "./src/assets/sounds/문장빈칸.wav"
+        "img": "",
+        "sound": "./src/assets/lecture/sounds/문장빈칸.wav"
     },
     "words": [
         {
