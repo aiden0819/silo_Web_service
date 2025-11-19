@@ -2,8 +2,10 @@
 import { Link } from "react-router-dom";
 import { type ReactNode, type FormEvent } from "react";
 import { MainButton } from "../components/Buttons";
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
+  const navigate = useNavigate();
   return (
     <section className="flex justify-center items-center min-h-screen bg-gray-50">
       <div className="w-[400px] max-w-[90vw]">
@@ -48,7 +50,9 @@ export default function Login() {
               }}
             />
           </Field>
-          <MainButton type="submit">로그인</MainButton>
+          <MainButton type="submit" onClick={() => navigate("/home")}>
+            로그인
+          </MainButton>
         </form>
 
         <div className="mt-6 text-base text-gray-600 flex gap-2 justify-center">
