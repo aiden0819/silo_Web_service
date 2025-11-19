@@ -1,8 +1,8 @@
 // src/pages/SinglePlan/PracticeSession.tsx
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import LessonSection from "../VideoCall/LessonSection";
-import CharacterFeedback from "../VideoCall/CharacterFeedback";
+import LessonSection from "../../pages/VideoCall/common/LessonSection";
+import CharacterFeedback from "../../pages/VideoCall/patient/CharacterFeedback";
 
 export default function PracticeSession() {
   const navigate = useNavigate();
@@ -83,4 +83,3 @@ export default function PracticeSession() {
     </div>
   );
 }
-

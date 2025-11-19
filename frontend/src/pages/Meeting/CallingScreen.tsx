@@ -1,7 +1,7 @@
 // src/pages/Meeting/CallingScreen.tsx
 import { useNavigate, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
-import dialIcon from "../../assets/images/icons/dial.png";
+import { PhoneOff } from "lucide-react";
 import personIcon from "../../assets/images/icons/person.svg";
 
 interface LocationState {
@@ -91,13 +91,12 @@ export default function CallingScreen() {
         <div className="flex justify-center">
           <button
             onClick={handleEndCall}
-            className="w-24 h-16 rounded-full bg-red-500 hover:bg-red-600 active:bg-red-700 shadow-lg hover:shadow-xl transition-all flex items-center justify-center group"
+            className="w-24 h-16 rounded-full bg-red-500 hover:bg-red-600 active:bg-red-700 shadow-lg hover:shadow-xl transition-all flex items-center justify-center group text-white"
             aria-label="통화 종료"
           >
-            <img
-              src={dialIcon}
-              alt="통화 종료"
-              className="w-10  transform group-hover:scale-110 transition-transform"
+            <PhoneOff 
+              size={40}
+              className="transform group-hover:scale-110 transition-transform"
             />
           </button>
         </div>

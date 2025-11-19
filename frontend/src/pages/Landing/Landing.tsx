@@ -32,7 +32,7 @@ export default function Landing() {
           <li>쉬운 복습 시스템</li>
           <li>대시보드를 통한 학습 진척도 확인</li>
         </ul>
-        <MainButton onClick={() => navigate("/signup")} className="mt-5">
+        <MainButton onClick={() => navigate("/login")} className="mt-5">
           시작하기
         </MainButton>
       </div>
