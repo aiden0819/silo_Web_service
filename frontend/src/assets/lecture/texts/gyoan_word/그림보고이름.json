@@ -1,7 +1,7 @@
 {
     "base_path": {
-        "img": "./src/assets/images/그림보고이름",
-        "sound": "./src/assets/sounds/그림보고이름.wav"
+        "img": "./src/assets/lecture/image/그림보고이름",
+        "sound": "./src/assets/lecture/sounds/그림보고이름.wav"
     },
     "words": [
         {

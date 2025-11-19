@@ -17,10 +17,10 @@ export default function SignupFormWrapper() {
     dob: "",
     country: "+82",
     phone: "",
-    emailId: "",
-    emailDomain: "",
+    email: "",
     userId: "",
     password: "",
+    passwordConfirm: "",
     type: selectedType,
   });
 
