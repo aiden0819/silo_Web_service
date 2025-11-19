@@ -1,7 +1,7 @@
 {
     "base_path": {
-        "img": "./src/assets/images/지시수행",
-        "sound": "./src/assets/sounds/지시수행.wav"
+        "img": "",
+        "sound": "./src/assets/lecture/sounds/지시수행.wav"
     },
     "words": [
         {

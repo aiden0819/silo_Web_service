@@ -1,7 +1,7 @@
 {
     "base_path": {
-        "img": "./src/assets/images/예아니오",
-        "sound": "./src/assets/sounds/예아니오.wav"
+        "img": "",
+        "sound": "./src/assets/lecture/sounds/예아니오.wav"
     },
     "words": [
         {

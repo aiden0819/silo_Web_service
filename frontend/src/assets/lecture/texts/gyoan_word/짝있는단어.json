@@ -1,7 +1,7 @@
 {
     "base_path": {
-        "img": "./src/assets/images/짝있는단어",
-        "sound": "./src/assets/sounds/짝있는단어.wav"
+        "img": "",
+        "sound": "./src/assets/lecture/sounds/짝있는단어.wav"
     },
     "words": [
         {
