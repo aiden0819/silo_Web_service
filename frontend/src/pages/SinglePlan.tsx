@@ -9,9 +9,9 @@ export default function SinglePlan() {
         description="새로 고쳐야지 지난 훈련의 훈련에서 교안을 고칠 수 있습니다."
       />
 
-      {/* 훈련 훈련하기 섹션 */}
+      {/* 혼자 훈련하기 섹션 */}
       <div className="mb-6">
-        <h3 className="text-xl font-extrabold mb-4 text-gray-900">훈련 훈련하기</h3>
+        <h3 className="text-xl font-extrabold mb-4 text-gray-900">혼자 훈련하기</h3>
         <Row columns="1fr 1fr 1fr" gap={16}>
           <Card height={180} className="flex flex-col items-center justify-center cursor-pointer hover:shadow-md transition-shadow">
             <div className="w-full h-24 bg-gray-200 rounded-lg mb-3"></div>
