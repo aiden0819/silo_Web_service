@@ -12,17 +12,8 @@ import ColorStar from "../assets/images/home_image/cstar_circle.png";
 import boxImg from "../assets/images/home_image/box.png";
 import idleGif from "../assets/gifs/idle.gif";
 import { MainButton } from "../components/Buttons";
-import {
-  PieChart,
-  Pie,
-  Cell,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  ResponsiveContainer,
-} from "recharts";
+import DonutChart from "../components/Charts/DonutChart";
+import SimpleBarChart from "../components/Charts/SimpleBarChart";
 
 export default function Home() {
   return (
@@ -121,68 +112,28 @@ export default function Home() {
       <Row columns="1fr 1fr 1fr" gap={16}>
         <Card height={220} className="flex flex-col items-center justify-center">
           <h3 className="text-xl font-extrabold mb-3 text-center">이번 주 목표</h3>
-          <div className="relative flex items-center justify-center">
-            <ResponsiveContainer width={150} height={150}>
-              <PieChart>
-                <Pie
-                  data={[
-                    { name: "완료", value: 25 },
-                    { name: "미완료", value: 75 },
-                  ]}
-                  cx="50%"
-                  cy="50%"
-                  startAngle={90}
-                  endAngle={-270}
-                  innerRadius={50}
-                  outerRadius={70}
-                  paddingAngle={0}
-                  dataKey="value"
-                >
-                  <Cell fill="#489EFF" />
-                  <Cell fill="#E5E5E5" />
-                </Pie>
-              </PieChart>
-            </ResponsiveContainer>
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-3xl font-extrabold text-gray-900">25%</span>
-            </div>
-          </div>
+          <DonutChart
+            value={25}
+            centerText="25%"
+            width={150}
+            height={150}
+            innerRadius={50}
+            outerRadius={70}
+          />
           <p className="text-gray-700 text-center mt-2 text-sm">이번 주 목표의 25%만큼 학습했습니다.</p>
         </Card>
         <Card height={220} className="flex flex-col items-center justify-center px-4">
           <h3 className="text-xl font-extrabold mb-3 text-center">훈련 참여도</h3>
-          <ResponsiveContainer width="100%" height={120}>
-            <BarChart
-              data={[
-                { day: "4/1", value: 75 },
-                { day: "4/2", value: 85 },
-                { day: "4/3", value: 65 },
-                { day: "4/4", value: 90 },
-                { day: "4/5", value: 80 },
-              ]}
-              margin={{ top: 5, right: 10, left: -20, bottom: 5 }}
-            >
-              <CartesianGrid strokeDasharray="3 3" vertical={false} />
-              <XAxis 
-                dataKey="day" 
-                tick={{ fontSize: 12 }}
-                axisLine={false}
-                tickLine={false}
-              />
-              <YAxis 
-                tick={{ fontSize: 12 }}
-                axisLine={false}
-                tickLine={false}
-                domain={[0, 100]}
-              />
-              <Bar 
-                dataKey="value" 
-                fill="#489EFF" 
-                radius={[8, 8, 0, 0]}
-                maxBarSize={40}
-              />
-            </BarChart>
-          </ResponsiveContainer>
+          <SimpleBarChart
+            data={[
+              { name: "4/1", value: 75 },
+              { name: "4/2", value: 85 },
+              { name: "4/3", value: 65 },
+              { name: "4/4", value: 90 },
+              { name: "4/5", value: 80 },
+            ]}
+            height={120}
+          />
           <p className="text-gray-700 text-center text-xs mt-1">
             참여도는 훈련 시 입 모양의 움직임으로 산출됩니다.
           </p>
