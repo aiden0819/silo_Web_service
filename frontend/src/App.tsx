@@ -13,6 +13,8 @@ import Meeting from "./pages/Meeting";
 import CallingScreen from "./pages/Meeting/CallingScreen";
 import VideoCall from "./pages/VideoCall";
 import Profile from "./pages/Profile";
+import SinglePlan from "./pages/SinglePlan/SinglePlan";
+import PracticeSession from "./pages/SinglePlan/PracticeSession";
 
 export default function App() {
   return (
@@ -24,6 +26,8 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/signup/*" element={<Signup />} />
         <Route path="/connect" element={<Connect />} />
+        <Route path="/single_plan" element={<SinglePlan />} />
+        <Route path="/single_plan/practice/:gyoanType?" element={<PracticeSession />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/test" element={<Test />} />

@@ -14,10 +14,10 @@ export interface SignupFormData {
   dob: string;
   country: string;
   phone: string;
-  emailId: string;
-  emailDomain: string;
+  email: string;
   userId: string;
   password: string;
+  passwordConfirm: string;
   type: string;
 }
 
@@ -38,6 +38,8 @@ export default function SignupForm({
 }: SignupFormProps) {
   const [idCheckLoading, setIdCheckLoading] = useState<boolean>(false);
   const [isIdAvailable, setIsIdAvailable] = useState<boolean | null>(null); // null | boolean
+  const [emailCheckLoading, setEmailCheckLoading] = useState<boolean>(false);
+  const [isEmailAvailable, setIsEmailAvailable] = useState<boolean | null>(null); // null | boolean
 
   const update =
     (k: keyof SignupFormData) =>
@@ -130,6 +132,33 @@ export default function SignupForm({
           />
         </Row>
 
+        {/* 비밀번호 확인 */}
+        <Row label={<Required>비밀번호 확인</Required>}>
+          <div className="flex flex-col gap-2">
+            <input
+              className="w-full h-12 px-4 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF9500] transition-colors"
+              type="password"
+              placeholder="비밀번호를 다시 입력해 주세요."
+              value={form.passwordConfirm}
+              onChange={update("passwordConfirm")}
+              required
+            />
+            {form.passwordConfirm && (
+              <div
+                className={`text-xs ${
+                  form.password === form.passwordConfirm
+                    ? "text-[#FF9500]"
+                    : "text-red-500"
+                }`}
+              >
+                {form.password === form.passwordConfirm
+                  ? "비밀번호가 일치합니다."
+                  : "비밀번호가 일치하지 않습니다."}
+              </div>
+            )}
+          </div>
+        </Row>
+
         {/* 생년월일 */}
         <Row label={<Required>생년월일</Required>}>
           <input
@@ -141,7 +170,7 @@ export default function SignupForm({
           />
         </Row>
 
-        {/* 연락처: 국가코드 + 번호 + 인증번호 전송 */}
+        {/* 연락처: 국가코드 + 번호 */}
         <Row label={<Required>연락처</Required>}>
           <div className="flex gap-3">
             <select
@@ -166,45 +195,53 @@ export default function SignupForm({
               maxLength={15}
               required
             />
-
-            <button
-              type="button"
-              className="h-12 px-6 border-2 border-[#FF9500] bg-white text-[#FF9500] rounded-lg font-bold hover:bg-[#FF9500] hover:text-white transition-colors"
-            >
-              인증번호 전송
-            </button>
           </div>
         </Row>
 
-        {/* 이메일: 아이디 + @ + 도메인 입력/선택 */}
+        {/* 이메일 + 중복확인 */}
         <Row label={<Required>이메일</Required>}>
-          <div className="flex items-center gap-2">
-            <input
-              className="flex-1 h-12 px-4 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF9500] transition-colors"
-              placeholder="이메일 아이디"
-              value={form.emailId}
-              onChange={update("emailId")}
-              required
-            />
-            <span className="text-gray-500">@</span>
-            <input
-              className="flex-1 h-12 px-4 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF9500] transition-colors"
-              placeholder="도메인 입력"
-              value={form.emailDomain}
-              onChange={update("emailDomain")}
-              required
-            />
-            <select
-              className="w-[160px] h-12 px-4 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF9500] transition-colors"
-              onChange={(e) =>
-                setForm((f) => ({ ...f, emailDomain: e.target.value }))
-              }
-            >
-              <option value="">직접 입력</option>
-              <option value="gmail.com">gmail.com</option>
-              <option value="naver.com">naver.com</option>
-              <option value="daum.net">daum.net</option>
-            </select>
+          <div className="flex flex-col gap-2">
+            <div className="flex gap-3">
+              <input
+                className="flex-1 h-12 px-4 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF9500] transition-colors"
+                type="email"
+                placeholder="이메일"
+                value={form.email}
+                onChange={(e) => {
+                  setForm((f) => ({ ...f, email: e.target.value }));
+                  setIsEmailAvailable(null);
+                }}
+                required
+              />
+              <button
+                type="button"
+                className="h-12 px-6 border-2 border-[#FF9500] bg-white text-[#FF9500] rounded-lg font-bold hover:bg-[#FF9500] hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                onClick={async () => {
+                  if (!form.email) return;
+                  setEmailCheckLoading(true);
+                  await new Promise((r) => setTimeout(r, 500));
+                  setEmailCheckLoading(false);
+                  // mock rule: 유효한 이메일 형식이면 사용 가능
+                  const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                  const ok = emailRegex.test(form.email);
+                  setIsEmailAvailable(ok);
+                }}
+                disabled={emailCheckLoading}
+              >
+                {emailCheckLoading ? "확인 중..." : "중복확인"}
+              </button>
+            </div>
+            {isEmailAvailable != null && (
+              <div
+                className={`text-xs ${
+                  isEmailAvailable ? "text-[#FF9500]" : "text-red-500"
+                }`}
+              >
+                {isEmailAvailable
+                  ? "사용 가능한 이메일입니다."
+                  : "이메일을 다시 확인해 주세요."}
+              </div>
+            )}
           </div>
         </Row>
 

@@ -40,15 +40,17 @@ interface CardProps {
   height?: number;
   children?: ReactNode;
   className?: string;
+  onClick?: () => void;
 }
 
-export function Card({ height = 160, children, className }: CardProps) {
+export function Card({ height = 160, children, className, onClick }: CardProps) {
   return (
     <div
       className={`border border-gray-200 rounded-xl bg-white shadow-sm p-3 ${
         className ?? ""
       }`}
       style={{ minHeight: height }}
+      onClick={onClick}
     >
       {children}
     </div>
