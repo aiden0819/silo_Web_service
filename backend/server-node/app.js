@@ -1,4 +1,6 @@
 require('dotenv').config();
+const http = require('http');
+const { setupWebrtcSocket } = require('./src/webrtc/socket');
 const express = require('express');
 const path = require('path');
 const { verifyToken, getJwtSecret, signToken } = require('./src/jwt');
@@ -8,6 +10,7 @@ const { createUserRouter } = require('./routes/user');
 const { initializeDatabase, checkDatabaseConnection } = require('./src/db/db');
 
 const app = express();
+const server = http.createServer(app);
 const PORT = process.env.PORT || 3000;
 
 const JWT_SECRET = process.env.JWT_SECRET;
@@ -53,6 +56,11 @@ app.use('/api', createUserRouter((req) => {
 // Token routes
 const { createTokenRouter } = require('./routes/token');
 app.use('/api', createTokenRouter(JWT_SECRET));
+// Call routes
+const { createCallRouter } = require('./routes/call');
+app.use('/api', createCallRouter(requireAuth));
+
+
 
 // Protected file route for index.html
 app.get(['/', '/home'], async (req, res) => {
@@ -92,10 +100,14 @@ async function startServer() {
         console.log('[Server] Database connection verified');
         
         // Express 서버 시작
-        app.listen(PORT, () => {
-            console.log(`[Server] Server is running on http://localhost:${PORT}`);
-            console.log(`[Server] Environment: ${process.env.NODE_ENV || 'development'}`);
-        });
+        // Express + Socket.IO 서버 시작
+      setupWebrtcSocket(server);
+
+      server.listen(PORT, () => {
+        console.log(`[Server] Server is running on http://localhost:${PORT}`);
+        console.log(`[Server] Environment: ${process.env.NODE_ENV || 'development'}`);
+      });
+
     } catch (error) {
         console.error('[Server] Failed to start server:', error);
         process.exit(1);
