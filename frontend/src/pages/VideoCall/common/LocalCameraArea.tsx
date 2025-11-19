@@ -15,16 +15,14 @@ export default function LocalCameraArea({
     useWebcam({ isVideoOff });
 
   return (
-    <div className="bg-gray-900 rounded-2xl overflow-hidden relative w-full h-full">
-      {/* 비디오 스트림 */}
+    <div className="bg-gray-900 rounded-2xl overflow-hidden relative w-full h-full aspect-video">
+      {/* 비디오 스트림 - 항상 렌더링 */}
       <video
         ref={videoRef}
         autoPlay
         playsInline
         muted
-        className={`w-full h-full object-cover ${
-          isVideoOff || hasError ? "hidden" : ""
-        }`}
+        className="w-full h-full object-cover"
       />
 
       {/* 로딩 오버레이 */}
@@ -40,9 +38,9 @@ export default function LocalCameraArea({
         </div>
       )}
 
-      {/* 비디오 꺼짐 또는 오류 상태 */}
+      {/* 비디오 꺼짐 또는 오류 상태 오버레이 */}
       {(isVideoOff || hasError) && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-800">
+        <div className="absolute inset-0 flex items-center justify-center bg-gray-800 z-10">
           <div className="text-center px-4">
             <div className="w-20 h-20 mx-auto mb-3 bg-gray-700 rounded-full overflow-hidden flex items-center justify-center">
               <img

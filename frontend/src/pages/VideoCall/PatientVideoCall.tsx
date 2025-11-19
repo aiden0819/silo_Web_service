@@ -68,9 +68,8 @@ export default function PatientVideoCall() {
         {/* 오른쪽: 비디오 영역 */}
         <VideoSection 
           contact={contact} 
-          characterView={<CharacterFeedback isOverlay={true} />}
+          characterView={<CharacterFeedback />}
           localCamera={<LocalCameraArea isVideoOff={isVideoOff} />}
-          overlayCharacter={true}
         />
       </div>
 
