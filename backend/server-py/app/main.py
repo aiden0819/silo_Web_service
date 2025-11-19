@@ -1,5 +1,6 @@
-import bcrypt, logging
+import logging
 from fastapi import FastAPI
+from sqlalchemy import inspect, text
 from routes.badge import router as badge_router
 from routes.generate_gyoan import router as generate_gyoan_router
 from routes.gyoan import router as gyoan_router
@@ -10,13 +11,10 @@ from routes.user import router as user_router
 from routes.user_gyoan_map import router as user_gyoan_map_router
 from routes.user_map import router as user_map_router
 from routes.user_map_feedback import router as user_map_feedback_router
-
+from routes.pose_detect import router as pose_detector
 from src.db.db import Database
 from src.db.schemas.base import Base
-from src.db.service.user import UserService
-from src.db.service.user_map import UserMapService
-from src.db.schemas.user import User, UserData, USER_TYPE_ENUM
-from src.db.schemas.user_map import UserMap, USER_RELATION_ENUM
+from src.db.setup_dummy_data import setup_dummy_data
 
 
 logger = logging.getLogger(__name__)
@@ -52,53 +50,6 @@ def check_tables_exist(engine):
         return False
     return True
 
-def setup_dummy_data(db_session: Session):
-    logger.info("Setting up dummy data...")
-
-    user_service = UserService(db_session)
-    user_map_service = UserMapService(db_session)
-
-    # 1. 더미 사용자 생성 (user_id = 1)
-    dummy_user_str_id = "testuser1"
-    existing_user = user_service.get_user_by_userid(dummy_user_str_id)
-
-    if not existing_user:
-        hashed_password = bcrypt.hashpw("testpassword".encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
-        dummy_user_data = UserData(
-            user_name="테스트환자",
-            phone="010-1234-5678",
-            birth=19800101,
-            gender="male"
-        )
-        new_user = User(
-            user_id=dummy_user_str_id,
-            password=hashed_password,
-            type=USER_TYPE_ENUM[0], # patient
-            data=dummy_user_data.model_dump()
-        )
-        user_service.create_user(new_user)
-        logger.info(f"Created dummy user: {new_user.user_id} with ID: {new_user.id}")
-        created_user_id = new_user.id
-    else:
-        logger.info(f"Dummy user {dummy_user_str_id} already exists with ID: {existing_user.id}.")
-        created_user_id = existing_user.id
-
-    # 2. 더미 UserMap 생성 (user1_id = dummy_user_id, user2_id는 일단 동일하게 설정)
-    # 실제 환경에서는 user2_id는 다른 사용자 ID가 되어야 함
-    existing_user_map = user_map_service.get_user_map_by_user_id(created_user_id)
-
-    if not existing_user_map:
-        new_user_map = UserMap(
-            user1_id=created_user_id,
-            user2_id=created_user_id, # FIXME: 실제로는 다른 유저 ID로 변경 필요
-            relation=USER_RELATION_ENUM[0], # caregiver
-            is_uploaded=False,
-            data={}
-        )
-        user_map_service.create_user_map(new_user_map)
-        logger.info(f"Created dummy user map for user {created_user_id}")
-    else:
-        logger.info(f"Dummy user map for user {created_user_id} already exists.")
 
 @app.on_event("startup")
 async def startup_event():
@@ -140,3 +91,4 @@ app.include_router(user_map_feedback_router)
 app.include_router(user_gyoan_map_router)
 app.include_router(gyoan_router)
 app.include_router(badge_router)
+app.include_router(pose_detector)
