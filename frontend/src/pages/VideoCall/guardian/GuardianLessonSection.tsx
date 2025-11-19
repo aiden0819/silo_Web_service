@@ -57,7 +57,7 @@ export default function GuardianLessonSection({
 
   return (
     <div className="flex-1 p-8 flex flex-col items-center justify-center bg-white border-r border-gray-200">
-      <div ref={containerRef} className="relative">
+      <div ref={containerRef} className="relative w-full h-full flex items-center justify-center">
         <QuestionTemplate
           questionText={lessonData.title}
           contentType="image"

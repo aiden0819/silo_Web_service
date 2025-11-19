@@ -18,7 +18,7 @@ export default function GuardianCharacterView({
   onClear,
 }: GuardianCharacterViewProps) {
   return (
-    <div className="flex-1 bg-white rounded-2xl flex flex-col p-6 border-2 border-gray-200">
+    <div className="flex-1 bg-white rounded-2xl flex flex-col p-4 border-2 border-gray-200">
       {/* 그리기 도구 */}
       <DrawingTools
         selectedColor={selectedColor}

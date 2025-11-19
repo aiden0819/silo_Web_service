@@ -22,37 +22,37 @@ export default function DrawingTools({
   ];
 
   return (
-    <div className="mb-6">
-      <div className="grid grid-cols-5 gap-3">
+    <div className="mb-3">
+      <div className="grid grid-cols-5 gap-2">
         {/* 펜 색상들 */}
         {colors.map((color) => (
           <button
             key={color.name}
             onClick={() => onColorChange(color.value)}
-            className={`flex flex-col items-center justify-center p-3 rounded-lg transition ${
+            className={`flex flex-col items-center justify-center p-2 rounded-lg transition ${
               selectedColor === color.value
                 ? "bg-blue-100 border-2 border-blue-500"
                 : "hover:bg-gray-100"
             }`}
           >
-            <Pen className="w-8 h-8" style={{ color: color.value }} />
+            <Pen className="w-6 h-6" style={{ color: color.value }} />
           </button>
         ))}
 
         {/* 되돌리기 */}
         <button
           onClick={onUndo}
-          className="flex flex-col items-center justify-center p-3 hover:bg-gray-100 rounded-lg transition"
+          className="flex flex-col items-center justify-center p-2 hover:bg-gray-100 rounded-lg transition"
         >
-          <Undo2 className="w-8 h-8 text-black" />
+          <Undo2 className="w-6 h-6 text-black" />
         </button>
 
         {/* 삭제 */}
         <button
           onClick={onClear}
-          className="flex flex-col items-center justify-center p-3 hover:bg-gray-100 rounded-lg transition"
+          className="flex flex-col items-center justify-center p-2 hover:bg-gray-100 rounded-lg transition"
         >
-          <Trash2 className="w-8 h-8 text-black" />
+          <Trash2 className="w-6 h-6 text-black" />
         </button>
       </div>
     </div>
