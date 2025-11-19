@@ -6,6 +6,7 @@ import VideoSection from "./common/VideoSection";
 import ControlBar from "./common/ControlBar";
 import GuardianCharacterView from "./guardian/GuardianCharacterView";
 import GuardianLessonSection from "./guardian/GuardianLessonSection";
+import LocalCameraArea from "./common/LocalCameraArea";
 
 interface LocationState {
   contact: {
@@ -98,6 +99,7 @@ export default function GuardianVideoCall() {
               onClear={handleClear}
             />
           }
+          localCamera={<LocalCameraArea isVideoOff={isVideoOff} />}
         />
       </div>
 

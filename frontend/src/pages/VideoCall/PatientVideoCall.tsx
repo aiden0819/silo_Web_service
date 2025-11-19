@@ -6,6 +6,7 @@ import LessonSection from "./common/LessonSection";
 import VideoSection from "./common/VideoSection";
 import ControlBar from "./common/ControlBar";
 import CharacterFeedback from "./patient/CharacterFeedback";
+import LocalCameraArea from "./common/LocalCameraArea";
 
 interface LocationState {
   contact: {
@@ -65,7 +66,12 @@ export default function PatientVideoCall() {
         <LessonSection lessonData={lessonData} />
 
         {/* 오른쪽: 비디오 영역 */}
-        <VideoSection contact={contact} characterView={<CharacterFeedback />} />
+        <VideoSection 
+          contact={contact} 
+          characterView={<CharacterFeedback isOverlay={true} />}
+          localCamera={<LocalCameraArea isVideoOff={isVideoOff} />}
+          overlayCharacter={true}
+        />
       </div>
 
       {/* 하단: 컨트롤 바 */}
