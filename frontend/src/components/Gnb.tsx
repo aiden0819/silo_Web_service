@@ -15,7 +15,7 @@ export default function Gnb() {
         <nav className="flex flex-col gap-2 mt-2">
           <Item to="/home" label="홈" icon={homeIcon} />
           <Item to="/meeting" label="같이하기" icon={withIcon} />
-          <Item to="/solo" label="혼자하기" icon={aloneIcon} />
+          <Item to="/single_plan" label="혼자하기" icon={aloneIcon} />
           <Item to="/dashboard" label="대시보드" icon={dashboardIcon} />
         </nav>
       </div>

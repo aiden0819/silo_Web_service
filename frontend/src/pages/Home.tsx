@@ -8,10 +8,12 @@ import coinImg from "../assets/images/home_image/coin.png";
 import jewelImg from "../assets/images/home_image/jewel.png";
 import badgeImg from "../assets/images/home_image/badge.png";
 import whiteStar from "../assets/images/home_image/star_circle.png";
+import ColorStar from "../assets/images/home_image/cstar_circle.png";
 import boxImg from "../assets/images/home_image/box.png";
-import whiteCoin from "../assets/images/home_image/white_coin.png";
 import idleGif from "../assets/gifs/idle.gif";
 import { MainButton } from "../components/Buttons";
+import DonutChart from "../components/Charts/DonutChart";
+import SimpleBarChart from "../components/Charts/SimpleBarChart";
 
 export default function Home() {
   return (
@@ -70,7 +72,7 @@ export default function Home() {
 
             {/* Stars laid out across the banner using the merged star_circle asset */}
             <div className="absolute inset-x-0 bottom-9 flex items-center justify-between px-12">
-              <img src={whiteStar} alt="star" className="w-[120px] h-[120px] object-contain" />
+              <img src={ColorStar} alt="star" className="w-[120px] h-[120px] object-contain" />
               <img src={whiteStar} alt="star" className="w-[120px] h-[120px] object-contain" />
               <img src={whiteStar} alt="star" className="w-[120px] h-[120px] object-contain" />
               <img src={whiteStar} alt="star" className="w-[120px] h-[120px] object-contain" />
@@ -108,13 +110,31 @@ export default function Home() {
 
       {/* Row 3: triple cards */}
       <Row columns="1fr 1fr 1fr" gap={16}>
-        <Card height={220}>
+        <Card height={220} className="flex flex-col items-center justify-center">
           <h3 className="text-xl font-extrabold mb-3 text-center">이번 주 목표</h3>
-          <p className="text-gray-700 text-center">이번 주 목표의 25%만큼 학습했습니다.</p>
+          <DonutChart
+            value={25}
+            centerText="25%"
+            width={150}
+            height={150}
+            innerRadius={50}
+            outerRadius={70}
+          />
+          <p className="text-gray-700 text-center mt-2 text-sm">이번 주 목표의 25%만큼 학습했습니다.</p>
         </Card>
-        <Card height={220}>
+        <Card height={220} className="flex flex-col items-center justify-center px-4">
           <h3 className="text-xl font-extrabold mb-3 text-center">훈련 참여도</h3>
-          <p className="text-gray-700 text-center">
+          <SimpleBarChart
+            data={[
+              { name: "4/1", value: 75 },
+              { name: "4/2", value: 85 },
+              { name: "4/3", value: 65 },
+              { name: "4/4", value: 90 },
+              { name: "4/5", value: 80 },
+            ]}
+            height={120}
+          />
+          <p className="text-gray-700 text-center text-xs mt-1">
             참여도는 훈련 시 입 모양의 움직임으로 산출됩니다.
           </p>
         </Card>
@@ -122,7 +142,7 @@ export default function Home() {
           <div className="flex flex-col items-center gap-3">
             <h3 className="text-xl font-extrabold">상점</h3>
             <img
-              src={whiteCoin}
+              src={coinImg}
               alt="white coin"
               className="w-24 h-24 object-contain"
             />
