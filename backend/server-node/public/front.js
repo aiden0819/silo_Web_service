@@ -9,7 +9,7 @@ window.api = {
 	},
 	me() { return this.request('/api/me'); },
 	login(userId, password) { return this.request('/api/login', 'POST', { userId, password }); },
-	signup(userId, password) { return this.request('/api/signup', 'POST', { userId, password }); },
+	signup(formData) { return this.request('/api/signup', 'POST', formData); },
 	logout() { return this.request('/api/logout', 'POST'); },
 	duplCheck(username) { return this.request(`/api/dupl_check?username=${encodeURIComponent(username)}`); },
 };
