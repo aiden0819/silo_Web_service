@@ -6,17 +6,28 @@
 // Node.js 서버 (인증, 사용자 관련 API)
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
-// Python/FastAPI 서버
-// export const PYTHON_API_BASE_URL =
-//   import.meta.env.VITE_PYTHON_API_BASE_URL;
+// Python/FastAPI 서버 (AI, 리포트, 교안, 배지 등)
+export const PYTHON_API_BASE_URL = import.meta.env.VITE_PYTHON_API_BASE_URL;
 
 /**
  * API 엔드포인트 헬퍼 함수
  *
- * 백엔드 라우트 구조:
- * - /api/auth/* (인증 관련)
- * - /api/* (사용자 관련, path parameter 사용)
+ * Express 서버 (Node.js):
+ * - /api/auth/* (인증 관련: login, signup, logout)
+ * - /api/* (사용자 관련: me, dupl_check, :userId)
  * - /api/token (토큰 관련)
+ *
+ * FastAPI 서버 (Python):
+ * - /home (홈 데이터)
+ * - /report (리포트 생성)
+ * - /progresslog (진행 로그)
+ * - /generate_gyoan (교안 생성)
+ * - /badges (배지 - prefix 사용)
+ * - /users (사용자 - prefix 사용)
+ * - /gyoans (교안 - prefix 사용)
+ * - /user-maps (사용자 맵 - prefix 사용)
+ * - /user-map-feedbacks (피드백 - prefix 사용)
+ * - /user-gyoan-maps (사용자 교안 맵 - prefix 사용)
  */
 export const api = {
   // 인증 관련
@@ -44,14 +55,83 @@ export const api = {
     refresh: `${API_BASE_URL}/token`, // POST
   },
 
-  // Python 서버 API
-  //   python: {
-  //     home: `${PYTHON_API_BASE_URL}/home`,
-  //     report: `${PYTHON_API_BASE_URL}/report`,
-  //     badge: `${PYTHON_API_BASE_URL}/badge`,
-  //     gyoan: `${PYTHON_API_BASE_URL}/gyoan`,
-  //     progressLog: `${PYTHON_API_BASE_URL}/progresslog`,
-  //   },
+  // FastAPI 서버 - Python API
+  python: {
+    // 홈 데이터 조회
+    home: `${PYTHON_API_BASE_URL}/home`, // GET
+
+    // 리포트 생성
+    report: `${PYTHON_API_BASE_URL}/report`, // POST
+
+    // 진행 로그
+    progressLog: {
+      create: `${PYTHON_API_BASE_URL}/progresslog`, // POST
+      getById: (id: number) => `${PYTHON_API_BASE_URL}/progresslog/${id}`, // GET
+      getAll: `${PYTHON_API_BASE_URL}/progresslog`, // GET
+      update: (id: number) => `${PYTHON_API_BASE_URL}/progresslog/${id}`, // PUT
+    },
+
+    // 교안 생성 (TTS)
+    generateGyoan: (subject: string, userId: string) =>
+      `${PYTHON_API_BASE_URL}/generate_gyoan?subject=${encodeURIComponent(
+        subject
+      )}&user_id=${encodeURIComponent(userId)}`, // GET
+
+    // 배지
+    badge: {
+      create: `${PYTHON_API_BASE_URL}/badges`, // POST
+      getById: (id: number) => `${PYTHON_API_BASE_URL}/badges/${id}`, // GET
+      getAll: `${PYTHON_API_BASE_URL}/badges`, // GET
+      update: (id: number) => `${PYTHON_API_BASE_URL}/badges/${id}`, // PUT
+      delete: (id: number) => `${PYTHON_API_BASE_URL}/badges/${id}`, // DELETE
+    },
+
+    // 교안
+    gyoan: {
+      create: `${PYTHON_API_BASE_URL}/gyoans`, // POST
+      getById: (id: number) => `${PYTHON_API_BASE_URL}/gyoans/${id}`, // GET
+      getAll: `${PYTHON_API_BASE_URL}/gyoans`, // GET
+      update: (id: number) => `${PYTHON_API_BASE_URL}/gyoans/${id}`, // PUT
+      delete: (id: number) => `${PYTHON_API_BASE_URL}/gyoans/${id}`, // DELETE
+    },
+
+    // 사용자 맵
+    userMap: {
+      create: `${PYTHON_API_BASE_URL}/user-maps`, // POST
+      getById: (id: number) => `${PYTHON_API_BASE_URL}/user-maps/${id}`, // GET
+      getAll: `${PYTHON_API_BASE_URL}/user-maps`, // GET
+      update: (id: number) => `${PYTHON_API_BASE_URL}/user-maps/${id}`, // PUT
+      delete: (id: number) => `${PYTHON_API_BASE_URL}/user-maps/${id}`, // DELETE
+    },
+
+    // 사용자 맵 피드백
+    userMapFeedback: {
+      create: `${PYTHON_API_BASE_URL}/user-map-feedbacks`, // POST
+      getById: (id: number) =>
+        `${PYTHON_API_BASE_URL}/user-map-feedbacks/${id}`, // GET
+      getAll: `${PYTHON_API_BASE_URL}/user-map-feedbacks`, // GET
+      update: (id: number) => `${PYTHON_API_BASE_URL}/user-map-feedbacks/${id}`, // PUT
+      delete: (id: number) => `${PYTHON_API_BASE_URL}/user-map-feedbacks/${id}`, // DELETE
+    },
+
+    // 사용자 교안 맵
+    userGyoanMap: {
+      create: `${PYTHON_API_BASE_URL}/user-gyoan-maps`, // POST
+      getById: (id: number) => `${PYTHON_API_BASE_URL}/user-gyoan-maps/${id}`, // GET
+      getAll: `${PYTHON_API_BASE_URL}/user-gyoan-maps`, // GET
+      update: (id: number) => `${PYTHON_API_BASE_URL}/user-gyoan-maps/${id}`, // PUT
+      delete: (id: number) => `${PYTHON_API_BASE_URL}/user-gyoan-maps/${id}`, // DELETE
+    },
+
+    // 사용자 (Python 서버)
+    userPython: {
+      create: `${PYTHON_API_BASE_URL}/users`, // POST
+      getById: (id: number) => `${PYTHON_API_BASE_URL}/users/${id}`, // GET
+      getAll: `${PYTHON_API_BASE_URL}/users`, // GET
+      update: (id: number) => `${PYTHON_API_BASE_URL}/users/${id}`, // PUT
+      delete: (id: number) => `${PYTHON_API_BASE_URL}/users/${id}`, // DELETE
+    },
+  },
 };
 
 export default api;
