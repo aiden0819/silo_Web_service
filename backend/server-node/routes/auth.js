@@ -1,3 +1,4 @@
+// routes/auth.js
 require('dotenv').config();
 const express = require('express');
 const { getJwtSecret, signToken } = require('../src/jwt');
@@ -25,25 +26,52 @@ function clearCookie(res, name, options = {}) {
 function createAuthRouter(jwtSecret, requireAuth) {
 	// POST /signup
 	router.post('/signup', async (req, res) => {
-		const { userId, password } = req.body;
+		const {
+			userId,
+			password,
+			type,                  // 'patient' | 'caregiver' | 'therapist'
+			user_name,
+			phone,
+			birth,
+			gender,
+			email,
+
+			// ✅ 보호자인 경우에만 사용: 환자 정보
+			patient_name,
+			patient_birth,
+			patient_phone,
+		} = req.body;
+
 		if (!userId || !password) {
 			return res.status(400).json({ ok: false, error: 'username and password required' });
 		}
+
 		try {
-			// 전체 바디를 넘김
-			const user = await createSignupDto(req.body);
+			const user = await createSignupDto({
+				userId,
+				password,
+				type,
+				user_name,
+				phone,
+				birth,
+				gender,
+				email,
+				patient_name,
+				patient_birth,
+				patient_phone,
+			});
+
 			return res.json({ ok: true, user });
 		} catch (err) {
-
 			if (err && (err.code === 'USER_EXISTS' || /duplicate key/.test(String(err.message)))) {
 				return res.status(409).json({ ok: false, error: 'username already exists' });
 			}
-			if (err.code === 'BAD_REQUEST') {
-				return res.status(400).json({ ok: false, error: err.message });
+			if (err && err.code === 'PATIENT_NOT_FOUND') {
+				return res.status(400).json({ ok: false, error: 'target patient not found' });
 			}
 
 			console.error('[signup] error:', err);
-			return res.status(500).json({ ok: false, error: 'internal error' });
+			return res.status(500).json({ ok: false, error: err.message });
 		}
 	});
 
@@ -64,7 +92,7 @@ function createAuthRouter(jwtSecret, requireAuth) {
 			setCookie(res, 'token', token, { httpOnly: true, sameSite: 'Lax', path: '/' });
 			return res.json({ ok: true, ...result, token });
 		} catch (err) {
-            console.error('[login] error:', err);
+      console.error('[login] error:', err);
 			return res.status(err.status || 500).json({ ok: false, error: err.message });
 		}
 	});

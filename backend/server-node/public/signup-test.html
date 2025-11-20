@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>회원가입 테스트</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 20px auto; }
+    label { display: block; margin-top: 8px; }
+    input, select { width: 100%; padding: 6px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 12px; padding: 8px 12px; }
+    .hidden { display: none; }
+    pre { background: #f5f5f5; padding: 10px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>회원가입 테스트</h1>
+
+  <form id="signupForm">
+    <label>
+      사용자 ID (로그인에 사용할 아이디)
+      <input type="text" name="userId" required />
+    </label>
+
+    <label>
+      비밀번호
+      <input type="password" name="password" required />
+    </label>
+
+    <label>
+      이름 (user_name)
+      <input type="text" name="user_name" />
+    </label>
+
+    <label>
+      타입(type)
+      <select name="type" id="typeSelect">
+        <option value="patient">환자 (patient)</option>
+        <option value="caregiver">보호자 (caregiver)</option>
+        <option value="therapist">치료사 (therapist)</option>
+      </select>
+    </label>
+
+    <!-- 보호자 입력 영역 -->
+    <div id="caregiverArea" class="hidden">
+      <h3>연결할 환자 정보 입력</h3>
+
+      <label>
+        환자 이름 (patient_name)
+        <input type="text" name="patient_name" />
+      </label>
+
+      <label>
+        환자 생년월일 (patient_birth)
+        <input type="text" name="patient_birth" placeholder="예: 1999-01-01" />
+      </label>
+
+      <label>
+        환자 전화번호 (patient_phone)
+        <input type="text" name="patient_phone" placeholder="예: 010-0000-0000" />
+      </label>
+
+      <small style="color: #555;">
+        ※ 환자 회원가입 시 입력한 이름/생년월일/전화번호와 정확히 일치해야 매칭됩니다.
+      </small>
+    </div>
+
+    <label>
+      본인 전화번호
+      <input type="text" name="phone" />
+    </label>
+
+    <label>
+      본인 생년월일
+      <input type="text" name="birth" placeholder="예: 1980-01-01" />
+    </label>
+
+    <label>
+      성별
+      <input type="text" name="gender" placeholder="M / F" />
+    </label>
+
+    <label>
+      이메일
+      <input type="email" name="email" />
+    </label>
+
+    <button type="submit">회원가입</button>
+  </form>
+
+  <h2>응답 결과</h2>
+  <pre id="result"></pre>
+
+  <p>
+    <a href="/login.html">로그인 페이지로 이동</a>
+  </p>
+
+  <script>
+    const typeSelect = document.getElementById('typeSelect');
+    const caregiverArea = document.getElementById('caregiverArea');
+
+    // 보호자 선택 시에만 환자 정보 입력칸 표시
+    typeSelect.addEventListener('change', () => {
+      if (typeSelect.value === 'caregiver') {
+        caregiverArea.classList.remove('hidden');
+      } else {
+        caregiverArea.classList.add('hidden');
+      }
+    });
+
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+
+      const data = {
+        userId: form.userId.value.trim(),
+        password: form.password.value.trim(),
+        user_name: form.user_name.value.trim(),
+        type: form.type.value,
+        phone: form.phone.value.trim(),
+        birth: form.birth.value.trim(),
+        gender: form.gender.value.trim(),
+        email: form.email.value.trim(),
+      };
+
+      // 보호자일 때만 환자 정보 포함
+      if (form.type.value === 'caregiver') {
+        data.patient_name = form.patient_name.value.trim();
+        data.patient_birth = form.patient_birth.value.trim();
+        data.patient_phone = form.patient_phone.value.trim();
+      }
+
+      try {
+        const res = await fetch('/api/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+
+        const json = await res.json();
+        document.getElementById('result').textContent =
+          'status: ' + res.status + '\n\n' + JSON.stringify(json, null, 2);
+
+      } catch (err) {
+        document.getElementById('result').textContent = '에러: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
