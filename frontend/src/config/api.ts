@@ -13,8 +13,8 @@ export const PYTHON_API_BASE_URL = import.meta.env.VITE_PYTHON_API_BASE_URL;
  * API 엔드포인트 헬퍼 함수
  *
  * Express 서버 (Node.js):
- * - /api/auth/* (인증 관련: login, signup, logout)
- * - /api/* (사용자 관련: me, dupl_check, :userId)
+ * - /api/login, /api/signup, /api/logout (인증 관련)
+ * - /api/me, /api/dupl_check, /api/:userId (사용자 관련)
  * - /api/token (토큰 관련)
  *
  * FastAPI 서버 (Python):
@@ -30,11 +30,11 @@ export const PYTHON_API_BASE_URL = import.meta.env.VITE_PYTHON_API_BASE_URL;
  * - /user-gyoan-maps (사용자 교안 맵 - prefix 사용)
  */
 export const api = {
-  // 인증 관련
+  // 인증 관련 (Express 서버 - /api/*)
   auth: {
-    login: `${API_BASE_URL}/auth/login`, // POST
-    signup: `${API_BASE_URL}/auth/signup`, // POST
-    logout: `${API_BASE_URL}/auth/logout`, // POST (인증 필요)
+    login: `${API_BASE_URL}/login`, // POST /api/login
+    signup: `${API_BASE_URL}/signup`, // POST /api/signup
+    logout: `${API_BASE_URL}/logout`, // POST /api/logout (인증 필요)
   },
 
   // 사용자 관련 (GET /api/*)
