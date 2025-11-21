@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>홈 - 매핑 & 방 목록</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 20px auto; }
+    h1, h2, h3 { margin-top: 16px; }
+    label { display: block; margin-top: 8px; }
+    input { width: 100%; padding: 6px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 12px; padding: 8px 12px; }
+    .section { border: 1px solid #ddd; padding: 12px; margin-top: 16px; border-radius: 4px; }
+    .room-item { border: 1px solid #ccc; padding: 8px; margin-top: 8px; border-radius: 4px; }
+    .room-item button { margin-top: 4px; }
+    pre { background: #f5f5f5; padding: 10px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Home</h1>
+  <p><a href="/login.html">로그인 페이지로 돌아가기</a></p>
+
+  <div class="section">
+    <h2>내 정보</h2>
+    <pre id="meInfo">불러오는 중...</pre>
+  </div>
+
+  <div id="linkSection" class="section" style="display:none;"></div>
+
+  <div class="section">
+    <h2>화상통화 방 목록</h2>
+    <button id="reloadRoomsBtn">방 목록 새로고침</button>
+    <div id="roomsContainer"></div>
+  </div>
+
+  <script>
+    let currentUser = null;
+
+    async function fetchMe() {
+      const res = await fetch('/api/me');
+      const json = await res.json();
+      document.getElementById('meInfo').textContent =
+        'status: ' + res.status + '\n' + JSON.stringify(json, null, 2);
+
+      if (!json.ok || !json.authenticated) {
+        alert('로그인이 필요합니다. 로그인 페이지로 이동합니다.');
+        window.location.href = '/login.html';
+        return;
+      }
+
+      currentUser = json.user;
+      setupLinkForm(json.user);
+      await loadRooms();
+    }
+
+    function setupLinkForm(user) {
+      const section = document.getElementById('linkSection');
+      section.innerHTML = '';
+      section.style.display = 'block';
+
+      if (user.type === 'patient') {
+        // 환자 → 보호자 연결
+        section.innerHTML = `
+          <h2>보호자 등록 (환자 로그인 상태)</h2>
+          <form id="linkCaregiverForm">
+            <label>
+              보호자 이름 (caregiver_name)
+              <input type="text" name="caregiver_name" required />
+            </label>
+            <label>
+              보호자 생년월일 (YYYY-MM-DD)
+              <input type="text" name="caregiver_birth" required />
+            </label>
+            <label>
+              보호자 전화번호
+              <input type="text" name="caregiver_phone" required />
+            </label>
+            <button type="submit">보호자 연결</button>
+          </form>
+          <pre id="linkCaregiverResult"></pre>
+        `;
+
+        const form = document.getElementById('linkCaregiverForm');
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const f = e.target;
+          const payload = {
+            caregiver_name: f.caregiver_name.value.trim(),
+            caregiver_birth: f.caregiver_birth.value.trim(),
+            caregiver_phone: f.caregiver_phone.value.trim(),
+          };
+
+          try {
+            const res = await fetch('/api/usermap/link-caregiver', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            const json = await res.json();
+            document.getElementById('linkCaregiverResult').textContent =
+              'status: ' + res.status + '\n' + JSON.stringify(json, null, 2);
+
+            if (res.ok && json.ok) {
+              alert('보호자 연결 성공! 방 목록을 다시 불러옵니다.');
+              await loadRooms();
+            }
+          } catch (err) {
+            document.getElementById('linkCaregiverResult').textContent =
+              '에러: ' + err.message;
+          }
+        });
+
+      } else if (user.type === 'caregiver' || user.type === 'therapist') {
+        // 보호자/치료사 → 환자 연결
+        section.innerHTML = `
+          <h2>환자 등록 (${user.type} 로그인 상태)</h2>
+          <form id="linkPatientForm">
+            <label>
+              환자 이름 (patient_name)
+              <input type="text" name="patient_name" required />
+            </label>
+            <label>
+              환자 생년월일 (YYYY-MM-DD)
+              <input type="text" name="patient_birth" required />
+            </label>
+            <label>
+              환자 전화번호
+              <input type="text" name="patient_phone" required />
+            </label>
+            <button type="submit">환자 연결</button>
+          </form>
+          <pre id="linkPatientResult"></pre>
+        `;
+
+        const form = document.getElementById('linkPatientForm');
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const f = e.target;
+          const payload = {
+            patient_name: f.patient_name.value.trim(),
+            patient_birth: f.patient_birth.value.trim(),
+            patient_phone: f.patient_phone.value.trim(),
+          };
+
+          try {
+            const res = await fetch('/api/usermap/link-patient', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            const json = await res.json();
+            document.getElementById('linkPatientResult').textContent =
+              'status: ' + res.status + '\n' + JSON.stringify(json, null, 2);
+
+            if (res.ok && json.ok) {
+              alert('환자 연결 성공! 방 목록을 다시 불러옵니다.');
+              await loadRooms();
+            }
+          } catch (err) {
+            document.getElementById('linkPatientResult').textContent =
+              '에러: ' + err.message;
+          }
+        });
+
+      } else {
+        section.innerHTML = `<h2>이 타입(${user.type})은 아직 별도 매핑 폼이 없습니다.</h2>`;
+      }
+    }
+
+    async function loadRooms() {
+      const container = document.getElementById('roomsContainer');
+      container.innerHTML = '불러오는 중...';
+
+      try {
+        const res = await fetch('/api/call/rooms');
+        const json = await res.json();
+
+        if (!res.ok || !json.ok) {
+          container.innerHTML =
+            'status: ' + res.status + '<br>' +
+            'error: ' + (json.error || '방 목록 조회 실패');
+          return;
+        }
+
+        if (!json.rooms || json.rooms.length === 0) {
+          container.innerHTML = '<p>연결된 상대가 없습니다. 위에서 먼저 매핑(등록)을 해주세요.</p>';
+          return;
+        }
+
+        container.innerHTML = '';
+        json.rooms.forEach((room) => {
+          const div = document.createElement('div');
+          div.className = 'room-item';
+
+          const peerInfo = room.peer
+            ? `${room.peer.user_id} (${room.peer.type})`
+            : '상대 정보 없음';
+
+          div.innerHTML = `
+            <div><b>roomId:</b> ${room.roomId}</div>
+            <div><b>relation:</b> ${room.relation}</div>
+            <div><b>peer:</b> ${peerInfo}</div>
+          `;
+
+          const btn = document.createElement('button');
+          btn.textContent = '이 방으로 화상통화 입장';
+          btn.addEventListener('click', () => {
+            // call.html?roomId=xxx 로 이동
+            window.location.href = '/call.html?roomId=' + encodeURIComponent(room.roomId);
+          });
+
+          div.appendChild(btn);
+          container.appendChild(div);
+        });
+
+      } catch (err) {
+        container.innerHTML = '에러: ' + err.message;
+      }
+    }
+
+    document.getElementById('reloadRoomsBtn').addEventListener('click', loadRooms);
+
+    // 초기 로딩
+    fetchMe().catch((err) => {
+      alert('초기 로딩 에러: ' + err.message);
+    });
+  </script>
+</body>
+</html>
