@@ -37,7 +37,7 @@ export default function SinglePlan() {
           >
             <div className="w-full h-24 bg-gray-200 rounded-lg mb-3"></div>
             <p className="text-center font-bold text-gray-900">
-              단어 따라 읽기
+              문장 빈칸 채우기
             </p>
           </Card>
           <Card 
@@ -47,7 +47,7 @@ export default function SinglePlan() {
           >
             <div className="w-full h-24 bg-gray-200 rounded-lg mb-3"></div>
             <p className="text-center font-bold text-gray-900">
-              글씨 따라쓰기
+              예/아니오 고르기
             </p>
           </Card>
         </Row>
@@ -59,7 +59,7 @@ export default function SinglePlan() {
           >
             <div className="w-full h-24 bg-gray-200 rounded-lg mb-3"></div>
             <p className="text-center font-bold text-gray-900">
-              이미지 보고 단어 말하기
+              이미지 보고 문장 말하기
             </p>
           </Card>
           <Card 
@@ -69,7 +69,7 @@ export default function SinglePlan() {
           >
             <div className="w-full h-24 bg-gray-200 rounded-lg mb-3"></div>
             <p className="text-center font-bold text-gray-900">
-              동작 이행하기
+              단어 발음 표현하기 
             </p>
           </Card>
         </Row>
@@ -88,13 +88,13 @@ export default function SinglePlan() {
           <Card height={180} className="flex flex-col items-center justify-center cursor-pointer hover:shadow-md transition-shadow">
             <div className="w-full h-24 bg-gray-200 rounded-lg mb-3"></div>
             <p className="text-center font-bold text-gray-900">
-              단어 따라 읽기
+              문장 빈칸 채우기
             </p>
           </Card>
           <Card height={180} className="flex flex-col items-center justify-center cursor-pointer hover:shadow-md transition-shadow">
             <div className="w-full h-24 bg-gray-200 rounded-lg mb-3"></div>
             <p className="text-center font-bold text-gray-900">
-              글씨 따라쓰기
+              예/아니오 고르기
             </p>
           </Card>
         </Row>
@@ -102,13 +102,13 @@ export default function SinglePlan() {
           <Card height={180} className="flex flex-col items-center justify-center cursor-pointer hover:shadow-md transition-shadow">
             <div className="w-full h-24 bg-gray-200 rounded-lg mb-3"></div>
             <p className="text-center font-bold text-gray-900">
-              이미지 보고 단어 말하기
+              이미지 보고 문장 말하기
             </p>
           </Card>
           <Card height={180} className="flex flex-col items-center justify-center cursor-pointer hover:shadow-md transition-shadow">
             <div className="w-full h-24 bg-gray-200 rounded-lg mb-3"></div>
             <p className="text-center font-bold text-gray-900">
-              동작 이행하기 
+              단어 발음 표현하기
             </p>
           </Card>
         </Row>
