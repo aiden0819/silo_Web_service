@@ -4,7 +4,7 @@ import LessonHeader from "./LessonHeader";
 import LessonContent from "./LessonContent";
 import LessonFooter from "./LessonFooter";
 import Toast from "../../components/Toast";
-import coffeeImage from "../../assets/lecture/그림보고이름/커피.png";
+import coffeeImage from "../../assets/lecture/image/그림보고이름/커피.png";
 
 interface ToastState {
   message: string;
