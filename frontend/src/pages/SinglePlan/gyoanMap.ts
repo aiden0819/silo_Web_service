@@ -9,7 +9,9 @@ import 발음Json from "../../assets/lecture/texts/gyoan_word/발음.json";
 
 // 교안별 단어/문장 음성 파일 매핑
 import 그림보고이름WordAudio from "../../assets/lecture/sounds/그림보고이름.wav";
-// TODO: 필요 시 다른 교안에 대한 개별 음성 파일도 추가
+import 문장빈칸WordAudio from "../../assets/lecture/sounds/문장빈칸.wav";
+import 예아니오WordAudio from "../../assets/lecture/sounds/예아니오.wav";
+import 발음WordAudio from "../../assets/lecture/sounds/발음.wav";
 
 // 각 교안 타입에 대한 카드/라우팅/리소스 정보
 export interface SinglePlanGyoanConfig {
@@ -36,13 +38,13 @@ export const SINGLE_PLAN_GYOAN_CONFIGS: Record<GyoanType, SinglePlanGyoanConfig>
     type: "문장빈칸",
     title: "문장 빈칸 채우기",
     wordsJson: 문장빈칸Json as unknown as GyoanWords,
-    wordAudioSrc: 그림보고이름WordAudio,
+    wordAudioSrc: 문장빈칸WordAudio,
   },
   예아니오: {
     type: "예아니오",
     title: "예/아니오 고르기",
     wordsJson: 예아니오Json as unknown as GyoanWords,
-    wordAudioSrc: 그림보고이름WordAudio,
+    wordAudioSrc: 예아니오WordAudio,
   },
   그림보고문장: {
     type: "그림보고문장",
@@ -55,7 +57,7 @@ export const SINGLE_PLAN_GYOAN_CONFIGS: Record<GyoanType, SinglePlanGyoanConfig>
     type: "발음",
     title: "단어 발음 표현하기",
     wordsJson: 발음Json as unknown as GyoanWords,
-    wordAudioSrc: 그림보고이름WordAudio,
+    wordAudioSrc: 발음WordAudio,
   },
 };
 

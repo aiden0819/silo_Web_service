@@ -1,243 +1,34 @@
 // src/pages/SinglePlan/PracticeSession.tsx
-import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import PracticeHeader from "./PracticeHeader";
-import PracticeBody from "./PracticeBody";
-import gyoanWordsJson from "../../assets/lecture/texts/gyoan_word/그림보고이름.json";
-import gyoanDescJson from "../../assets/lecture/texts/gyoan_data/desc.json";
-import descAudioSrc from "../../assets/lecture/sounds/교안설명.wav";
-import wordAudioSrc from "../../assets/lecture/sounds/그림보고이름.wav";
-import idleGif from "../../assets/gifs/idle.gif";
-import greet2Gif from "../../assets/gifs/greet2.gif";
-import talkingGif from "../../assets/gifs/talking.gif";
-import type {
-  DescJson,
-  GyoanWords,
-  WordItem,
-} from "../../components/GyoanMap/types";
-
-const GYOAN_TYPE = "그림보고이름";
-const TOTAL_STEPS = 8;
-
-const gyoanWords = gyoanWordsJson as GyoanWords;
-const gyoanDesc = gyoanDescJson as DescJson;
-
-// gyoan_word.json에 image 확장자 잘못된 거 수정 (현재는 그림보고이름만 해당)
-const imageModules = import.meta.glob(
-  "../../assets/lecture/image/그림보고이름/*.png",
-  {
-    eager: true,
-    import: "default",
-  }
-) as Record<string, string>;
+// useSinglePlanSession 훅에서 받아서 사용
+import { useParams } from "react-router-dom";
+import type { GyoanType } from "../../components/GyoanMap/types";
+import ImageNameSession from "./CardGyoan/ImageNameSession";
+import SentenceGapSession from "./CardGyoan/SentenceGapSession";
+import YesNoSession from "./CardGyoan/YesNoSession";
+import ImageSentenceSession from "./CardGyoan/ImageSentenceSession";
+import PronunciationSession from "./CardGyoan/PronunciationSession";
 
 export default function PracticeSession() {
-  const navigate = useNavigate();
-  // URL 파라미터는 현재 한 종류(그림보고이름)만 사용하므로 활용하지 않는다.
-  // const { gyoanType } = useParams<{ gyoanType: string }>();
+  const { gyoanType } = useParams<{ gyoanType?: GyoanType }>();
+  const activeType: GyoanType =
+    (gyoanType as GyoanType) || "그림보고이름";
 
-  // 0 기반 인덱스로 현재 문제 위치 관리
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [characterImage, setCharacterImage] = useState<string>(idleGif);
+  if (activeType === "문장빈칸") {
+    return <SentenceGapSession />;
+  }
 
-  // 처음 마운트 시 한 번만 랜덤으로 8개 뽑기
-  const [quizWords] = useState<WordItem[]>(() => {
-    const shuffled = [...gyoanWords.words].sort(() => Math.random() - 0.5);
-    return shuffled.slice(0, TOTAL_STEPS);
-  });
+  if (activeType === "예아니오") {
+    return <YesNoSession />;
+  }
 
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const wordAudioRef = useRef<HTMLAudioElement | null>(null);
+  if (activeType === "그림보고문장") {
+    return <ImageSentenceSession />;
+  }
 
-  useEffect(() => {
-    audioRef.current = new Audio(descAudioSrc);
-    wordAudioRef.current = new Audio(wordAudioSrc);
-    return () => {
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current = null;
-      }
-      if (wordAudioRef.current) {
-        wordAudioRef.current.pause();
-        wordAudioRef.current = null;
-      }
-    };
-  }, []);
+  if (activeType === "발음") {
+    return <PronunciationSession />;
+  }
 
-  const playDescAudio = () => {
-    const entry = gyoanDesc[GYOAN_TYPE];
-    if (!entry || !audioRef.current) return;
-
-    const { start, end } = entry.sound;
-    const startSec = Number.parseInt(start || "0", 10) / 100;
-    const endSec = Number.parseInt(end || "0", 10) / 100;
-    const duration = Math.max(endSec - startSec, 0);
-
-    const audio = audioRef.current;
-    audio.currentTime = startSec;
-    void audio.play();
-
-    if (duration > 0) {
-      setTimeout(() => {
-        audio.pause();
-      }, duration * 1000);
-    }
-  };
-
-  // 현재 단어에 해당하는 발음(그림보고이름.wav 내부 구간) 재생
-  const playWordAudio = (word?: WordItem) => {
-    const target = word ?? currentWord;
-    if (!target || !wordAudioRef.current) return;
-
-    const { start, end } = target.sound;
-    const startSec = Number.parseInt(start || "0", 10) / 100;
-    const endSec = Number.parseInt(end || "0", 10) / 100;
-    const duration = Math.max(endSec - startSec, 0);
-
-    const audio = wordAudioRef.current;
-    audio.currentTime = startSec;
-    void audio.play();
-
-    if (duration > 0) {
-      setTimeout(() => {
-        audio.pause();
-      }, duration * 1000);
-    }
-  };
-
-  // 첫 진입 시 안내 음성 한 번 재생
-  useEffect(() => {
-    playDescAudio();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const currentWord = quizWords[currentIndex];
-  const totalSteps = quizWords.length;
-
-  const handleAnswerSelect = (answer: string) => {
-    if (!currentWord) return;
-
-    const options = currentWord.data.option;
-    const correctAnswer = options[currentWord.data.a_idx];
-
-    const correct = answer === correctAnswer;
-
-    if (correct) {
-      // 정답: 현재 단어 음성 재생, 캐릭터 축하 애니메이션
-      setCharacterImage(greet2Gif);
-      playWordAudio(currentWord);
-
-      // 단어 음성 길이(또는 최소 1.5초) 이후에 다음 교안으로 이동하고, 다음 교안의 안내 음성을 재생
-      const startVal = Number.parseInt(currentWord.sound.start || "0", 10);
-      const endVal = Number.parseInt(currentWord.sound.end || "0", 10);
-      const wordDurationMs = Math.max(endVal - startVal, 0) * 10; // (/100초 * 1000ms)
-      const delayMs = Math.max(wordDurationMs, 1500);
-
-      setTimeout(() => {
-        setCharacterImage(idleGif);
-
-        let advanced = false;
-        setCurrentIndex((prev) => {
-          const next = prev + 1;
-          if (next >= totalSteps) {
-            navigate("/single_plan");
-            return prev;
-          }
-          advanced = true;
-          return next;
-        });
-
-        if (advanced) {
-          // 다음 교안 안내 음성
-          playDescAudio();
-        }
-      }, delayMs);
-    } else {
-      // 오답: 캐릭터 말하기(또는 피드백) 애니메이션만 잠시 재생
-      setCharacterImage(talkingGif);
-      setTimeout(() => {
-        setCharacterImage(idleGif);
-      }, 2800);
-    }
-  };
-
-  const handleBack = () => {
-    navigate("/single_plan");
-  };
-
-  // 수동으로 문제 이전/다음으로 이동
-  const handlePrev = () => {
-    // 이전 문제로 이동
-    setCurrentIndex((prev) => {
-      const next = prev - 1;
-      if (next < 0) return 0;
-      return next;
-    });
-  };
-
-  const handleNext = () => {
-    // 다음 문제로 이동
-    setCurrentIndex((prev) => {
-      const next = prev + 1;
-      if (next >= totalSteps) {
-        navigate("/single_plan");
-        return prev;
-      }
-      return next;
-    });
-  };
-
-  const progressPercentage = ((currentIndex + 1) / totalSteps) * 100;
-
-  const descEntry = gyoanDesc[GYOAN_TYPE];
-  const lessonTitle =
-    descEntry?.desc ?? "그림을 보고 이름을 골라보세요.";
-
-  // JSON의 image 필드를 실제 PNG 자원 경로로 매핑
-  const resolveImageSrc = (word?: WordItem): string => {
-    if (!word) return "";
-
-    // JSON에는 '*.json'으로 되어 있으므로 확장자를 '.png'로 교체
-    const fileName = word.image.replace(/\.json$/i, ".png");
-
-    const entry = Object.entries(imageModules).find(([path]) =>
-      path.endsWith(`/${fileName}`)
-    );
-
-    return entry ? entry[1] : "";
-  };
-
-  const lessonData = currentWord
-    ? {
-        title: lessonTitle,
-        image: resolveImageSrc(currentWord),
-        options: currentWord.data.option,
-        correctAnswer: currentWord.data.option[currentWord.data.a_idx],
-      }
-    : {
-        title: lessonTitle,
-        image: "",
-        options: [],
-        correctAnswer: "",
-      };
-
-  return (
-    <div className="h-screen flex flex-col bg-gray-50">
-      <PracticeHeader
-        title={lessonTitle}
-        currentIndex={currentIndex}
-        totalSteps={totalSteps}
-        onBack={handleBack}
-        onPrev={handlePrev}
-        onNext={handleNext}
-      />
-
-      <PracticeBody
-        lessonData={lessonData}
-        onAnswerSelect={handleAnswerSelect}
-        characterImage={characterImage}
-        progressPercentage={progressPercentage}
-      />
-    </div>
-  );
+  // 기본: 이미지 보고 이름 말하기
+  return <ImageNameSession />;
 }

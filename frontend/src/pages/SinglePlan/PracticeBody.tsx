@@ -15,6 +15,8 @@ interface PracticeBodyProps {
   onAnswerSelect: (answer: string) => void;
   characterImage: string;
   progressPercentage: number;
+  contentType: "image" | "sentence";
+  contentData: string;
 }
 
 const PracticeBody: FC<PracticeBodyProps> = ({
@@ -22,6 +24,8 @@ const PracticeBody: FC<PracticeBodyProps> = ({
   onAnswerSelect,
   characterImage,
   progressPercentage,
+  contentType,
+  contentData,
 }) => {
   return (
     <>
@@ -30,6 +34,8 @@ const PracticeBody: FC<PracticeBodyProps> = ({
         {/* 왼쪽: 학습 영역 */}
         <LessonSection
           lessonData={lessonData}
+          contentType={contentType}
+          contentData={contentData}
           onAnswerSelect={onAnswerSelect}
         />
 
@@ -51,5 +57,4 @@ const PracticeBody: FC<PracticeBodyProps> = ({
 };
 
 export default PracticeBody;
-
 
