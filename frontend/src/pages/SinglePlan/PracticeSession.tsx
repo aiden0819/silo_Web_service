@@ -1,8 +1,8 @@
 // src/pages/SinglePlan/PracticeSession.tsx
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import LessonSection from "../../pages/VideoCall/common/LessonSection";
-import CharacterFeedback from "../../pages/VideoCall/patient/CharacterFeedback";
+import PracticeHeader from "./PracticeHeader";
+import PracticeBody from "./PracticeBody";
 import gyoanWordsJson from "../../assets/lecture/texts/gyoan_word/그림보고이름.json";
 import gyoanDescJson from "../../assets/lecture/texts/gyoan_data/desc.json";
 import descAudioSrc from "../../assets/lecture/sounds/교안설명.wav";
@@ -10,43 +10,11 @@ import wordAudioSrc from "../../assets/lecture/sounds/그림보고이름.wav";
 import idleGif from "../../assets/gifs/idle.gif";
 import greet2Gif from "../../assets/gifs/greet2.gif";
 import talkingGif from "../../assets/gifs/talking.gif";
-
-// JSON 구조 타입 정의
-interface WordSound {
-  start: string;
-  end: string;
-}
-
-interface WordData {
-  word: string;
-  option: string[];
-  a_idx: number;
-}
-
-interface WordItem {
-  word: string;
-  image: string;
-  sound: WordSound;
-  data: WordData;
-}
-
-interface GyoanWords {
-  base_path: {
-    img: string;
-    sound: string;
-  };
-  words: WordItem[];
-}
-
-interface DescEntry {
-  desc: string;
-  sound: {
-    start: string;
-    end: string;
-  };
-}
-
-type DescJson = Record<string, DescEntry>;
+import type {
+  DescJson,
+  GyoanWords,
+  WordItem,
+} from "../../components/GyoanMap/types";
 
 const GYOAN_TYPE = "그림보고이름";
 const TOTAL_STEPS = 8;
@@ -255,60 +223,21 @@ export default function PracticeSession() {
 
   return (
     <div className="h-screen flex flex-col bg-gray-50">
-      {/* 상단 헤더 */}
-      <div className="bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <button
-            onClick={handleBack}
-            className="text-gray-600 hover:text-gray-900 font-bold text-lg"
-          >
-            ← 돌아가기
-          </button>
-          <div className="h-6 w-px bg-gray-300" />
-          <div className="font-bold text-gray-900">
-            혼자 훈련하기 - {lessonTitle}
-          </div>
-        </div>
-        <div className="flex items-center gap-4">
-          <div className="text-sm text-gray-500">
-            {currentIndex + 1} / {totalSteps}
-          </div>
-          <button
-            onClick={handlePrev}
-            className="px-4 py-2 bg-gray-200 text-gray-900 rounded-lg hover:bg-gray-300 font-bold"
-          >
-            이전
-          </button>
-          <button
-            onClick={handleNext}
-            className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 font-bold"
-          >
-            {currentIndex + 1 === totalSteps ? "완료" : "다음"}
-          </button>
-        </div>
-      </div>
+      <PracticeHeader
+        title={lessonTitle}
+        currentIndex={currentIndex}
+        totalSteps={totalSteps}
+        onBack={handleBack}
+        onPrev={handlePrev}
+        onNext={handleNext}
+      />
 
-      {/* 메인 컨텐츠 영역 */}
-      <div className="flex-1 flex overflow-hidden">
-        {/* 왼쪽: 학습 영역 */}
-        <LessonSection
-          lessonData={lessonData}
-          onAnswerSelect={handleAnswerSelect}
-        />
-
-        {/* 오른쪽: 캐릭터 피드백 영역 */}
-        <div className="w-[400px] flex flex-col gap-4 p-4 bg-gray-50">
-          <CharacterFeedback characterImage={characterImage} />
-        </div>
-      </div>
-
-      {/* 하단: 프로그레스 바 */}
-      <div className="w-full h-2 bg-gray-200">
-        <div
-          className="h-full bg-[#FF9500] transition-all duration-300"
-          style={{ width: `${progressPercentage}%` }}
-        />
-      </div>
+      <PracticeBody
+        lessonData={lessonData}
+        onAnswerSelect={handleAnswerSelect}
+        characterImage={characterImage}
+        progressPercentage={progressPercentage}
+      />
     </div>
   );
 }
