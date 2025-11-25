@@ -8,11 +8,24 @@ interface LessonSectionProps {
     options: string[];
     correctAnswer: string;
   };
+  /**
+   * 선택지 클릭 시 상위 컴포넌트에서 정답 체크 등을 할 수 있도록 하는 콜백.
+   * 제공되지 않으면 기본으로 콘솔에만 출력합니다.
+   */
+  onAnswerSelect?: (answer: string) => void;
 }
 
-export default function LessonSection({ lessonData }: LessonSectionProps) {
+export default function LessonSection({
+  lessonData,
+  onAnswerSelect,
+}: LessonSectionProps) {
   const handleAnswerSelect = (answer: string) => {
-    // TODO: 정답 체크 로직
+    if (onAnswerSelect) {
+      onAnswerSelect(answer);
+      return;
+    }
+
+    // 기본 동작: 콘솔 로그
     console.log("선택한 답:", answer);
   };
 
