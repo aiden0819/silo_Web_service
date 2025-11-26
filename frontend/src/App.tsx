@@ -1,11 +1,10 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./components/Layout";
 import Landing from "./pages/Landing/Landing";
-import Diagnosis from "./pages/Diagnosis";
+import Diagnosis from "./pages/Signup/Diagnosis";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup/Signup";
-import Connect from "./pages/Connect";
 import Test from "./pages/Test";
 import LessonFrame from "./pages/Lesson/LessonFrame";
 import Dashboard from "./pages/Dashboard";
@@ -26,9 +25,11 @@ export default function App() {
         <Route path="/diagnosis" element={<Diagnosis />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup/*" element={<Signup />} />
-        <Route path="/connect" element={<Connect />} />
         <Route path="/single_plan" element={<SinglePlan />} />
-        <Route path="/single_plan/practice/:gyoanType?" element={<PracticeSession />} />
+        <Route
+          path="/single_plan/practice/:gyoanType?"
+          element={<PracticeSession />}
+        />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/test" element={<Test />} />

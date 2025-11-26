@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type ChangeEvent } from "react";
 import greetGif from "/greet1.gif";
-import { MainButton, SecondaryButton } from "../components/Buttons";
+import { MainButton, SecondaryButton } from "../../components/Buttons";
 
 interface Answers {
   hasBrainInjury: boolean | null;

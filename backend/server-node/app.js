@@ -97,7 +97,7 @@ app.get(['/', '/home'], async (req, res) => {
   }
 
   if (!payload || !payload.user_id) {
-    return res.redirect('/login.html');
+    return res.redirect("/login.html");
   }
 
   const UserService = require('./src/db/service/user');
@@ -107,7 +107,7 @@ app.get(['/', '/home'], async (req, res) => {
     const user = await userService.findUserByUserId(payload.user_id);
     if (!user) return res.redirect('/login.html');
   } catch (e) {
-    return res.redirect('/login.html');
+    return res.redirect("/login.html");
   }
 
   return res.sendFile(path.join(__dirname, 'public', 'index.html'));
