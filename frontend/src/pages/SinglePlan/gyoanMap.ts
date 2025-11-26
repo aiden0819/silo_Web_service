@@ -50,7 +50,8 @@ export const SINGLE_PLAN_GYOAN_CONFIGS: Record<GyoanType, SinglePlanGyoanConfig>
     type: "그림보고문장",
     title: "이미지 보고 문장 말하기",
     wordsJson: 그림보고문장Json as unknown as GyoanWords,
-    wordAudioSrc: 그림보고이름WordAudio,
+    // TODO: 전용 음성 파일(그림보고문장.wav)이 준비되면 해당 파일로 교체
+    wordAudioSrc: "",
     imageFolder: "그림보고문장",
   },
   발음: {

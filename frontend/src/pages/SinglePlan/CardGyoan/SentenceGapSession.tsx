@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import PracticeHeader from "../PracticeHeader";
 import PracticeBody from "../PracticeBody";
-import { useSinglePlanSession } from "../useSinglePlanSession";
+import { useSinglePlanSession } from "../hooks/useSinglePlanSession";
 import gyoanDescJson from "../../../assets/lecture/texts/gyoan_data/desc.json";
 import type { DescJson } from "../../../components/GyoanMap/types";
 
