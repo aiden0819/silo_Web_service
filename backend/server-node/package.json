@@ -4,7 +4,7 @@
   "description": "silosiro-node",
   "main": "app.js",
   "scripts": {
-    "start": "node app.js",
+    "start": "NODE_ENV=production DB_HOST=postgres DB_PORT=5432 DB_DATABASE=postgres DB_USER=postgres DB_PASSWORD=3115 DB_SSL=false JWT_SECRET=js PORT=20390 DB_AUTO_SYNC=true node app.js",
     "dev": "nodemon --quiet app.js",
     "test": "jest",
     "test:watch": "jest --watch",
