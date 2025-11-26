@@ -1,124 +1,215 @@
 <!doctype html>
 <html lang="ko">
 <head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>Register</title>
-	<style>
-		body { font-family: Arial, sans-serif; margin: 40px; }
-		.container { max-width: 560px; margin: 0 auto; }
-		.card { background: #f7f9fb; padding: 16px; border-radius: 8px; margin-top: 16px; }
-		input { width: 100%; padding: 10px; margin: 8px 0; }
-		button { padding: 10px 16px; margin-right: 8px; cursor: pointer; }
-		.row { display: flex; gap: 8px; align-items: center; }
-		.small { font-size: 12px; color: #666; }
-		.msg-ok { color: #2e7d32; }
-		.msg-err { color: #c62828; }
-	</style>
+  <meta charset="utf-8" />
+  <title>회원가입 - Silosiro</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 40px; }
+    .container { max-width: 560px; margin: 0 auto; }
+    .card { background: #f7f9fb; padding: 16px; border-radius: 8px; margin-top: 16px; border: 1px solid #dde3eb; }
+    input, select { width: 100%; padding: 10px; margin: 6px 0; box-sizing: border-box; }
+    button { padding: 10px 16px; margin: 4px 4px 4px 0; cursor: pointer; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .small { font-size: 12px; color: #666; }
+    .msg-ok { color: #2e7d32; }
+    .msg-err { color: #c62828; }
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
-	<div class="container">
-		<h1>회원가입</h1>
-		<div class="card">
-			<label>아이디</label>
-			<div class="row">
-				<input id="username" placeholder="아이디" />
-				<button id="duplBtn" type="button">중복ID체크</button>
-			</div>
-			<div id="duplMsg" class="small"></div>
-			<label>비밀번호</label>
-			<input id="password1" type="password" placeholder="비밀번호" />
-			<label>비밀번호 확인</label>
-			<input id="password2" type="password" placeholder="비밀번호 확인" />
-			<div id="pwMsg" class="small"></div>
-			<div class="row" style="margin-top:8px;">
-				<button id="submitBtn" disabled>회원가입</button>
-				<a href="/login.html">로그인 페이지로</a>
-			</div>
-		</div>
-	</div>
-	<script src="/front.js"></script>
-	<script>
-		(function(){
-			let lastCheckedUsername = '';
-			let isUsernameAvailable = false;
-			let doPwMatch = false;
+  <div class="container">
+    <h1>회원가입</h1>
+    <p class="small">
+      환자 / 보호자 / 치료사 유형을 선택하고, 보호자/치료사라면 연결할 환자 아이디를 함께 입력해주세요.
+    </p>
 
-			function updateSubmitButton() {
-				const submit = document.getElementById('submitBtn');
-				submit.disabled = !(isUsernameAvailable && doPwMatch);
-			}
+    <div class="card">
+      <!-- 아이디 -->
+      <label>아이디</label>
+      <div class="row">
+        <input id="username" placeholder="아이디" />
+        <button id="duplBtn" type="button">중복ID체크</button>
+      </div>
+      <div id="duplMsg" class="small"></div>
 
-			async function checkDuplicate() {
-				const username = document.getElementById('username').value.trim();
-				if (!username) {
-					isUsernameAvailable = false;
-					document.getElementById('duplMsg').textContent = '아이디를 입력하세요.';
-					document.getElementById('duplMsg').className = 'small msg-err';
-					updateSubmitButton();
-					return;
-				}
-				const res = await window.api.duplCheck(username);
-				lastCheckedUsername = username;
-				if (res && res.ok && res.hasOwnProperty('available')) {
-					isUsernameAvailable = !!res.available;
-					document.getElementById('duplMsg').textContent = res.available ? '사용 가능한 아이디입니다.' : '이미 존재하는 아이디입니다.';
-					document.getElementById('duplMsg').className = 'small ' + (res.available ? 'msg-ok' : 'msg-err');
-				} else {
-					isUsernameAvailable = false;
-					console.error('중복 체크 에러:', res && res.error ? res.error : res);
-					document.getElementById('duplMsg').textContent = '중복 체크 실패';
-					document.getElementById('duplMsg').className = 'small msg-err';
-				}
-				updateSubmitButton();
-			}
+      <!-- 비밀번호 -->
+      <label>비밀번호</label>
+      <input id="password1" type="password" placeholder="비밀번호" />
+      <label>비밀번호 확인</label>
+      <input id="password2" type="password" placeholder="비밀번호 확인" />
+      <div id="pwMsg" class="small"></div>
 
-			function checkPwMatch() {
-				const p1 = document.getElementById('password1').value;
-				const p2 = document.getElementById('password2').value;
-				doPwMatch = !!p1 && p1 === p2;
-				document.getElementById('pwMsg').textContent = doPwMatch ? '비밀번호가 일치합니다.' : '비밀번호가 일치하지 않습니다.';
-				document.getElementById('pwMsg').className = 'small ' + (doPwMatch ? 'msg-ok' : 'msg-err');
-				updateSubmitButton();
-			}
+      <!-- 회원 유형 -->
+      <label style="margin-top:10px;">회원 유형</label>
+      <select id="userType">
+        <option value="patient">환자</option>
+        <option value="caregiver">보호자</option>
+        <option value="therapist">치료사</option>
+      </select>
 
-			window.addEventListener('DOMContentLoaded', () => {
-				document.getElementById('duplBtn').addEventListener('click', checkDuplicate);
-				document.getElementById('username').addEventListener('input', () => {
-					// Invalidate previous dupl check when username changes
-					isUsernameAvailable = false;
-					document.getElementById('duplMsg').textContent = '';
-					updateSubmitButton();
-				});
-				document.getElementById('password1').addEventListener('blur', checkPwMatch);
-				document.getElementById('password2').addEventListener('blur', checkPwMatch);
-				document.getElementById('submitBtn').addEventListener('click', async () => {
-					const username = document.getElementById('username').value.trim();
-					const pw = document.getElementById('password1').value;
-					if (!username || !pw) {
-						alert('아이디와 비밀번호를 입력하세요.');
-						return;
-					}
-					if (!isUsernameAvailable || username !== lastCheckedUsername) {
-						alert('중복ID체크를 먼저 진행하세요.');
-						return;
-					}
-					if (!doPwMatch) {
-						alert('비밀번호가 일치하지 않습니다.');
-						return;
-					}
-					const res = await window.api.signup(username, pw);
-					if (res && res.ok) {
-						alert('회원가입 성공! 로그인 페이지로 이동합니다.');
-						location.href = '/login.html';
-					} else {
-						alert(res && res.error ? res.error : '회원가입 실패');
-					}
-				});
-			});
-		})();
-	</script>
+      <!-- 보호자/치료사일 때 연결할 환자 ID -->
+      <div id="patientLinkRow" class="hidden">
+        <label>연결할 환자 아이디</label>
+        <input id="targetPatientUserId" placeholder="예: patient001" />
+        <div class="small">
+          보호자/치료사인 경우, 담당할 환자의 아이디를 정확히 입력해주세요.
+          미리 환자 계정을 만들어 둔 뒤 그 아이디를 적는 것이 좋습니다.
+        </div>
+      </div>
+
+      <!-- 버튼들 -->
+      <div class="row" style="margin-top:12px;">
+        <button id="submitBtn" disabled>회원가입</button>
+        <a href="/login.html">로그인 페이지로</a>
+      </div>
+
+      <div id="submitMsg" class="small" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <script src="/front.js"></script>
+  <script>
+    (function() {
+      const $ = (id) => document.getElementById(id);
+
+      let lastCheckedUsername = '';
+      let isUsernameAvailable = false;
+      let doPwMatch = false;
+
+      const usernameEl = $('username');
+      const duplMsgEl = $('duplMsg');
+      const pwMsgEl = $('pwMsg');
+      const submitBtn = $('submitBtn');
+      const userTypeEl = $('userType');
+      const patientLinkRowEl = $('patientLinkRow');
+      const targetPatientUserIdEl = $('targetPatientUserId');
+      const submitMsgEl = $('submitMsg');
+
+      function showSubmitMsg(text, isError = false) {
+        submitMsgEl.textContent = text;
+        submitMsgEl.className = 'small ' + (isError ? 'msg-err' : 'msg-ok');
+      }
+
+      function updateSubmitButton() {
+        submitBtn.disabled = !(isUsernameAvailable && doPwMatch);
+      }
+
+      // 아이디 중복 체크
+      async function checkDuplicate() {
+        const username = usernameEl.value.trim();
+        if (!username) {
+          isUsernameAvailable = false;
+          duplMsgEl.textContent = '아이디를 입력하세요.';
+          duplMsgEl.className = 'small msg-err';
+          updateSubmitButton();
+          return;
+        }
+        const res = await window.api.duplCheck(username);
+        lastCheckedUsername = username;
+        if (res && res.ok && res.hasOwnProperty('available')) {
+          isUsernameAvailable = !!res.available;
+          duplMsgEl.textContent = res.available ? '사용 가능한 아이디입니다.' : '이미 존재하는 아이디입니다.';
+          duplMsgEl.className = 'small ' + (res.available ? 'msg-ok' : 'msg-err');
+        } else {
+          isUsernameAvailable = false;
+          console.error('중복 체크 에러:', res && res.error ? res.error : res);
+          duplMsgEl.textContent = '중복 체크 실패';
+          duplMsgEl.className = 'small msg-err';
+        }
+        updateSubmitButton();
+      }
+
+      // 비밀번호 일치 체크
+      function checkPwMatch() {
+        const p1 = $('password1').value;
+        const p2 = $('password2').value;
+        doPwMatch = !!p1 && p1 === p2;
+        pwMsgEl.textContent = doPwMatch ? '비밀번호가 일치합니다.' : '비밀번호가 일치하지 않습니다.';
+        pwMsgEl.className = 'small ' + (doPwMatch ? 'msg-ok' : 'msg-err');
+        updateSubmitButton();
+      }
+
+      // 회원 유형에 따라 "연결할 환자 아이디" 노출
+      function updatePatientLinkVisibility() {
+        const t = userTypeEl.value;
+        if (t === 'caregiver' || t === 'therapist') {
+          patientLinkRowEl.classList.remove('hidden');
+        } else {
+          patientLinkRowEl.classList.add('hidden');
+          targetPatientUserIdEl.value = '';
+        }
+      }
+
+      // 실제 회원가입 요청
+      async function handleSubmit() {
+        const username = usernameEl.value.trim();
+        const pw = $('password1').value;
+        const type = userTypeEl.value;
+        const targetPatientUserId = targetPatientUserIdEl.value.trim() || null;
+
+        if (!username || !pw) {
+          alert('아이디와 비밀번호를 입력하세요.');
+          return;
+        }
+        if (!isUsernameAvailable || username !== lastCheckedUsername) {
+          alert('중복ID체크를 먼저 진행하세요.');
+          return;
+        }
+        if (!doPwMatch) {
+          alert('비밀번호가 일치하지 않습니다.');
+          return;
+        }
+
+        if ((type === 'caregiver' || type === 'therapist') && !targetPatientUserId) {
+          alert('보호자/치료사일 경우 연결할 환자 아이디를 반드시 입력해야 합니다.');
+          return;
+        }
+
+        // /api/signup 으로 직접 요청 (front.js의 signup은 (userId, password)만 보내므로 여기서는 직접 fetch)
+        try {
+          const res = await fetch('/api/signup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+              userId: username,
+              password: pw,
+              type,
+              targetPatientUserId
+            })
+          });
+          const data = await res.json();
+          if (data && data.ok) {
+            showSubmitMsg('회원가입 성공! 이제 로그인 페이지로 이동합니다.');
+            setTimeout(() => {
+              window.location.href = '/login.html';
+            }, 1000);
+          } else {
+            showSubmitMsg(data && data.error ? data.error : '회원가입 실패', true);
+          }
+        } catch (e) {
+          console.error(e);
+          showSubmitMsg('회원가입 요청 중 오류가 발생했습니다.', true);
+        }
+      }
+
+      // 이벤트 바인딩
+      window.addEventListener('DOMContentLoaded', () => {
+        $('duplBtn').addEventListener('click', checkDuplicate);
+        usernameEl.addEventListener('input', () => {
+          // username 바뀌면 중복 체크 무효화
+          isUsernameAvailable = false;
+          duplMsgEl.textContent = '';
+          updateSubmitButton();
+        });
+        $('password1').addEventListener('blur', checkPwMatch);
+        $('password2').addEventListener('blur', checkPwMatch);
+        submitBtn.addEventListener('click', handleSubmit);
+        userTypeEl.addEventListener('change', updatePatientLinkVisibility);
+
+        updatePatientLinkVisibility();
+      });
+    })();
+  </script>
 </body>
 </html>
-
-

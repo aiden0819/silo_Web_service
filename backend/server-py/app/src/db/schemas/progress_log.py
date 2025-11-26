@@ -3,6 +3,7 @@ import sqlalchemy as sa
 from sqlalchemy import Column, Integer, ForeignKey
 from datetime import datetime
 from typing import Optional, Dict, List, Any
+from pydantic import BaseModel
 from .base import Base, TimestampMixin
 from .user import User
 # TypeORM의 enum을 Python 리스트로 정의
@@ -33,22 +34,16 @@ class ProgressLog(Base, TimestampMixin):
     
     
 
-class EvaluationScores:
+class EvaluationScores(BaseModel):
     """JSON 필드 'data' 내부에 포함되는 평가 점수 구조"""
-    overall: float
-    ddaram: float
-    ssro: float
-    aladg: float
-    ermdg: float
+    overall: float = 0.0
+    ddaram: float = 0.0
+    ssro: float = 0.0
+    aladg: float = 0.0
+    ermdg: float = 0.0
     active_score: Optional[int] = None
 
-    def __init__(self, scores_data: Dict):
-        self.overall = scores_data.get("overall", 0.0)
-        self.ddaram = scores_data.get("ddaram", 0.0)
-        self.ssro = scores_data.get("ssro", 0.0)
-        self.aladg = scores_data.get("aladg", 0.0)
-        self.ermdg = scores_data.get("ermdg", 0.0)
-        self.active_score = scores_data.get("active_score")
+    model_config = {"arbitrary_types_allowed": True}
 
 class RoadmapEvaluation:
     """JSON 필드 'data' 내부에 포함되는 교안 평가 항목"""
@@ -81,7 +76,8 @@ class RoadmapData:
         self.name = roadmap_data.get("name", "")
         self.completed = roadmap_data.get("completed", False)
         self.gyoans = [RoadmapEvaluation(g) for g in roadmap_data.get("gyoans", [])]
-        self.evaluation = EvaluationScores(roadmap_data.get("evaluation", {}))
+        evaluation_data = roadmap_data.get("evaluation", {})
+        self.evaluation = EvaluationScores(**evaluation_data) if evaluation_data else EvaluationScores()
 
 
 class ProgressLogData:
@@ -98,7 +94,7 @@ class ProgressLogData:
         if self.is_diagnosis:
             # 진단 데이터인 경우 evaluation 필드 처리
             evaluation_data = raw_data.get("evaluation", {})
-            self.evaluation = EvaluationScores(evaluation_data)
+            self.evaluation = EvaluationScores(**evaluation_data) if evaluation_data else EvaluationScores()
             self.roadmap = None
         else:
             # 로드맵 데이터인 경우 roadmap 필드 처리

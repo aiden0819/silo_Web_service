@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Any, Dict, List, Literal, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -75,19 +75,22 @@ def create_user_map(request: UserMapCreateRequest, db_session: Session = Depends
     return UserMapResponse.from_model(created_user_map)
 
 
-@router.get("/{user_map_id}", response_model=UserMapResponse)
-def get_user_map(user_map_id: int, db_session: Session = Depends(get_db)):
+@router.get("/{user_id}", response_model=UserMapResponse)
+def get_user_map(user_id: int, db_session: Session = Depends(get_db)):
     user_map_service = UserMapService(db_session)
-    user_map = user_map_service.get_user_map(user_map_id)
+    user_map = user_map_service.get_user_map_by_user_id(user_id)
     if not user_map:
         raise HTTPException(status_code=404, detail="User map not found")
     return UserMapResponse.from_model(user_map)
 
 
 @router.get("/", response_model=List[UserMapResponse])
-def list_user_maps(db_session: Session = Depends(get_db)):
+def list_user_maps(
+    user_id: int = Query(..., description="조회할 사용자 ID"),
+    db_session: Session = Depends(get_db),
+):
     user_map_service = UserMapService(db_session)
-    user_maps = user_map_service.get_all_user_maps()
+    user_maps = user_map_service.get_user_maps_by_user_id(user_id)
     return [UserMapResponse.from_model(user_map) for user_map in user_maps]
 
 

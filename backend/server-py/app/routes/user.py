@@ -67,6 +67,17 @@ def create_user(request: UserCreateRequest, db_session: Session = Depends(get_db
     return UserResponse.from_model(created_user)
 
 
+@router.get("/idx/{user_idx}", response_model=UserResponse)
+def get_user_id_by_idx(user_idx: str, db_session: Session = Depends(get_db)):
+    """user_idx(str)를 받아 user_id를 반환"""
+   
+    user_service = UserService(db_session)
+    user = user_service.get_user_by_userid(user_idx)
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    return UserResponse.from_model(user)
+
+
 @router.get("/{user_id}", response_model=UserResponse)
 def get_user(user_id: int, db_session: Session = Depends(get_db)):
     user_service = UserService(db_session)

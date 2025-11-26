@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -12,6 +12,7 @@ from src.db.service.user_map_feedback import (
     delete_user_map_feedback as delete_user_map_feedback_service,
     get_all_user_map_feedbacks as get_all_user_map_feedbacks_service,
     get_user_map_feedback as get_user_map_feedback_service,
+    get_user_map_feedbacks_by_user_id as get_user_map_feedbacks_by_user_id_service,
     update_user_map_feedback as update_user_map_feedback_service,
 )
 
@@ -82,8 +83,11 @@ def get_user_map_feedback(feedback_id: int, db_session: Session = Depends(get_db
 
 
 @router.get("/", response_model=List[UserMapFeedbackResponse])
-def list_user_map_feedbacks(db_session: Session = Depends(get_db)):
-    feedbacks = get_all_user_map_feedbacks_service(db_session)
+def list_user_map_feedbacks(
+    user_id: int = Query(..., description="조회할 사용자 ID"),
+    db_session: Session = Depends(get_db),
+):
+    feedbacks = get_user_map_feedbacks_by_user_id_service(db_session, user_id)
     return [UserMapFeedbackResponse.from_model(feedback) for feedback in feedbacks]
 
 

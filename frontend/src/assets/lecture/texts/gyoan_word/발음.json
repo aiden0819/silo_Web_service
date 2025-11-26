@@ -1,7 +1,7 @@
 {
     "base_path": {
-        "img": "./src/assets/images/발음",
-        "sound": "./src/assets/sounds/발음.wav"
+        "img": "",
+        "sound": "./src/assets/lecture/sounds/발음.wav"
     },
     "words": [
         
