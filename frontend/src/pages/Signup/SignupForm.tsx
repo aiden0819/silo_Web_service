@@ -7,6 +7,7 @@ import {
   type SetStateAction,
 } from "react";
 import { MainButton, SecondaryButton } from "../../components/Buttons";
+import authService from "../../services/authService";
 
 export interface SignupFormData {
   name: string;
@@ -27,6 +28,7 @@ interface SignupFormProps {
   setForm: Dispatch<SetStateAction<SignupFormData>>;
   onSubmit: (e: FormEvent) => void;
   onPrevious: () => void;
+  isSubmitting?: boolean;
 }
 
 export default function SignupForm({
@@ -35,11 +37,15 @@ export default function SignupForm({
   setForm,
   onSubmit,
   onPrevious,
+  isSubmitting = false,
 }: SignupFormProps) {
   const [idCheckLoading, setIdCheckLoading] = useState<boolean>(false);
   const [isIdAvailable, setIsIdAvailable] = useState<boolean | null>(null); // null | boolean
-  const [emailCheckLoading, setEmailCheckLoading] = useState<boolean>(false);
-  const [isEmailAvailable, setIsEmailAvailable] = useState<boolean | null>(null); // null | boolean
+  // 이메일 중복확인 관련 state는 주석처리 (백엔드 API 없음)
+  // const [emailCheckLoading, setEmailCheckLoading] = useState<boolean>(false);
+  // const [isEmailAvailable, setIsEmailAvailable] = useState<boolean | null>(
+  //   null
+  // ); // null | boolean
 
   const update =
     (k: keyof SignupFormData) =>
@@ -94,14 +100,21 @@ export default function SignupForm({
                 className="h-12 px-6 border-2 border-[#FF9500] bg-white text-[#FF9500] rounded-lg font-bold hover:bg-[#FF9500] hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 onClick={async () => {
                   if (!form.userId) return;
+
                   setIdCheckLoading(true);
-                  await new Promise((r) => setTimeout(r, 500));
+
+                  const result = await authService.checkDuplicate(form.userId);
+
+                  if (result.ok) {
+                    // available이 true면 사용 가능 (사용자가 없음)
+                    setIsIdAvailable(result.available);
+                  } else {
+                    setIsIdAvailable(false);
+                  }
+
                   setIdCheckLoading(false);
-                  // mock rule: 3자 이상이고 숫자/영문 조합이면 사용 가능
-                  const ok = /^[a-zA-Z0-9_]{3,}$/.test(form.userId);
-                  setIsIdAvailable(ok);
                 }}
-                disabled={idCheckLoading}
+                disabled={idCheckLoading || isSubmitting}
               >
                 {idCheckLoading ? "확인 중..." : "중복확인"}
               </button>
@@ -198,8 +211,17 @@ export default function SignupForm({
           </div>
         </Row>
 
-        {/* 이메일 + 중복확인 */}
+        {/* 이메일 */}
         <Row label={<Required>이메일</Required>}>
+          <input
+            className="w-full h-12 px-4 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF9500] transition-colors"
+            type="email"
+            placeholder="이메일"
+            value={form.email}
+            onChange={update("email")}
+            required
+          />
+          {/* 이메일 중복확인 기능은 백엔드 API가 없어서 주석처리
           <div className="flex flex-col gap-2">
             <div className="flex gap-3">
               <input
@@ -222,7 +244,8 @@ export default function SignupForm({
                   await new Promise((r) => setTimeout(r, 500));
                   setEmailCheckLoading(false);
                   // mock rule: 유효한 이메일 형식이면 사용 가능
-                  const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                  const emailRegex =
+                    /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
                   const ok = emailRegex.test(form.email);
                   setIsEmailAvailable(ok);
                 }}
@@ -243,13 +266,20 @@ export default function SignupForm({
               </div>
             )}
           </div>
+          */}
         </Row>
 
         <div className="flex gap-4 mt-8">
-          <SecondaryButton type="button" onClick={onPrevious}>
+          <SecondaryButton
+            type="button"
+            onClick={onPrevious}
+            disabled={isSubmitting}
+          >
             이전
           </SecondaryButton>
-          <MainButton type="submit">회원가입</MainButton>
+          <MainButton type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "가입 중..." : "회원가입"}
+          </MainButton>
         </div>
       </form>
     </div>

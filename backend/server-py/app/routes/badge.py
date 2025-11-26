@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -12,6 +12,7 @@ from src.db.service.badge import (
     delete_badge as delete_badge_service,
     get_all_badges as get_all_badges_service,
     get_badge as get_badge_service,
+    get_badges_by_user_id as get_badges_by_user_id_service,
     update_badge as update_badge_service,
 )
 
@@ -71,8 +72,11 @@ def get_badge(badge_id: int, db_session: Session = Depends(get_db)):
 
 
 @router.get("/", response_model=List[BadgeResponse])
-def list_badges(db_session: Session = Depends(get_db)):
-    badges = get_all_badges_service(db_session)
+def list_badges(
+    user_id: int = Query(..., description="조회할 사용자 ID"),
+    db_session: Session = Depends(get_db),
+):
+    badges = get_badges_by_user_id_service(db_session, user_id)
     return [BadgeResponse.from_model(badge) for badge in badges]
 
 

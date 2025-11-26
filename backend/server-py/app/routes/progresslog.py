@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from pydantic import BaseModel, Field
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -19,6 +19,7 @@ from src.db.service.progress_log import (
     delete_progress_log as delete_progress_log_service,
     get_all_progress_logs as get_all_progress_logs_service,
     get_progress_log as get_progress_log_service,
+    get_progress_logs_by_user_id as get_progress_logs_by_user_id_service,
     update_progress_log as update_progress_log_service,
 )
 
@@ -86,9 +87,10 @@ def get_progress_log(
     response_model=List[CreateProgressLogResponseDTO],
 )
 def get_progress_logs(
+    user_id: int = Query(..., description="조회할 사용자 ID"),
     db_session: Session = Depends(get_db),
 ):
-    progress_logs = get_all_progress_logs_service(db_session)
+    progress_logs = get_progress_logs_by_user_id_service(db_session, user_id)
     return [CreateProgressLogResponseDTO.from_model(log) for log in progress_logs]
 
 

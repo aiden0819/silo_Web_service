@@ -14,6 +14,9 @@ def get_user_gyoan_map(session: Session, user_gyoan_map_id: int) -> Optional[Use
 def get_all_user_gyoan_maps(session: Session) -> List[UserGyoanMap]:
     return session.query(UserGyoanMap).all()
 
+def get_user_gyoan_maps_by_user_id(session: Session, user_id: int) -> List[UserGyoanMap]:
+    return session.query(UserGyoanMap).filter(UserGyoanMap.user_id == user_id).all()
+
 def update_user_gyoan_map(session: Session, user_gyoan_map_id: int, update_data: dict) -> Optional[UserGyoanMap]:
     user_gyoan_map = get_user_gyoan_map(session, user_gyoan_map_id)
     if not user_gyoan_map:

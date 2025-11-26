@@ -49,8 +49,13 @@ def get_home_data(
     else:
         raise HTTPException(status_code=404, detail="Evaluation scores not available")
 
+    # Ensure recent_score is an EvaluationScores instance (Pydantic model)
     if not isinstance(recent_score, EvaluationScores):
-        recent_score = EvaluationScores(recent_score)
+        if isinstance(recent_score, dict):
+            recent_score = EvaluationScores(**recent_score)
+        else:
+            # Convert other types to dict and then to EvaluationScores
+            recent_score = EvaluationScores(**recent_score.model_dump() if hasattr(recent_score, 'model_dump') else recent_score.__dict__)
 
     latest_feedback = (
         db_session.query(UserMapFeedBack)
