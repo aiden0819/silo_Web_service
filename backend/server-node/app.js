@@ -9,12 +9,14 @@ const { createAuthRouter } = require('./routes/auth');
 const { createUserRouter } = require('./routes/user');
 const { initializeDatabase, checkDatabaseConnection } = require('./src/db/db');
 const { createUserMapRouter } = require('./routes/usermap');
-
+const cors = require('cors');
 
 const app = express();
 const server = http.createServer(app);
 const PORT = process.env.PORT || 3000;
 const JWT_SECRET = process.env.JWT_SECRET;
+
+app.use(cors());
 
 // -------------------------------------------
 // Cookie Parser
