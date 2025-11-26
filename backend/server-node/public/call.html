@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>화상통화</title>
+  <style>
+    body { font-family: sans-serif; max-width: 900px; margin: 20px auto; }
+    h1 { margin-bottom: 8px; }
+    #videos { display: flex; gap: 16px; margin-top: 16px; }
+    video { width: 400px; height: 300px; background: #000; }
+    pre { background: #f5f5f5; padding: 10px; white-space: pre-wrap; max-height: 200px; overflow-y: auto; }
+    button { margin-top: 8px; padding: 6px 10px; }
+  </style>
+</head>
+<body>
+  <h1>화상통화 테스트</h1>
+  <p>
+    <a href="/home">홈으로 돌아가기</a>
+  </p>
+  <p id="roomInfo"></p>
+
+  <div id="videos">
+    <div>
+      <h3>내 영상 (Local)</h3>
+      <video id="localVideo" autoplay playsinline muted></video>
+    </div>
+    <div>
+      <h3>상대 영상 (Remote)</h3>
+      <video id="remoteVideo" autoplay playsinline></video>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;">
+    <button id="muteBtn">마이크 끄기/켜기</button>
+    <button id="cameraBtn">카메라 끄기/켜기</button>
+  </div>
+
+  <h3>로그</h3>
+  <pre id="log"></pre>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const logEl = document.getElementById('log');
+    function log(msg) {
+      console.log(msg);
+      logEl.textContent += msg + '\\n';
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    // roomId 가져오기
+    const params = new URLSearchParams(window.location.search);
+    const roomId = params.get('roomId');
+    const roomInfoEl = document.getElementById('roomInfo');
+
+    if (!roomId) {
+      roomInfoEl.textContent = 'roomId가 없습니다. home에서 방을 선택해 들어오세요.';
+    } else {
+      roomInfoEl.textContent = '현재 방 ID: ' + roomId;
+    }
+
+    const localVideo = document.getElementById('localVideo');
+    const remoteVideo = document.getElementById('remoteVideo');
+
+    let localStream = null;
+    let pc = null;
+    let socket = null;
+    let isMakingOffer = false;
+
+    async function start() {
+      if (!roomId) return;
+
+      // 1) 미디어 가져오기
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: true,
+        });
+        localVideo.srcObject = localStream;
+        log('[media] getUserMedia success');
+      } catch (err) {
+        log('[media] getUserMedia error: ' + err.message);
+        alert('카메라/마이크 접근 실패: ' + err.message);
+        return;
+      }
+
+      // 2) RTCPeerConnection 생성
+      pc = new RTCPeerConnection({
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+        ],
+      });
+
+      // local tracks 추가
+      localStream.getTracks().forEach((track) => {
+        pc.addTrack(track, localStream);
+      });
+
+      pc.ontrack = (event) => {
+        log('[pc] ontrack');
+        const [stream] = event.streams;
+        remoteVideo.srcObject = stream;
+      };
+
+      pc.onicecandidate = (event) => {
+        if (event.candidate) {
+          log('[pc] onicecandidate -> send candidate');
+          socket.emit('signal', {
+            roomId,
+            data: {
+              type: 'candidate',
+              candidate: event.candidate,
+            },
+          });
+        }
+      };
+
+      pc.onconnectionstatechange = () => {
+        log('[pc] connectionState: ' + pc.connectionState);
+      };
+
+      // 3) 소켓 연결
+      socket = io(); // 같은 origin
+      socket.on('connect', () => {
+        log('[socket] connected: ' + socket.id);
+        socket.emit('join-room', { roomId });
+      });
+
+      socket.on('disconnect', () => {
+        log('[socket] disconnected');
+      });
+
+      socket.on('user-joined', async ({ socketId, user_id, type }) => {
+        log('[socket] user-joined: ' + socketId + ' / ' + (user_id || ''));
+
+        // 먼저 있던 사람이 offer 생성
+        try {
+          isMakingOffer = true;
+          const offer = await pc.createOffer();
+          await pc.setLocalDescription(offer);
+          log('[pc] created offer, sending to room');
+
+          socket.emit('signal', {
+            roomId,
+            data: {
+              type: 'offer',
+              sdp: offer,
+            },
+          });
+        } catch (err) {
+          log('[pc] createOffer error: ' + err.message);
+        } finally {
+          isMakingOffer = false;
+        }
+      });
+
+      socket.on('signal', async ({ from, user_id, data }) => {
+        log('[socket] signal from ' + from + ' type=' + data.type);
+
+        if (!pc) return;
+
+        try {
+          if (data.type === 'offer') {
+            await pc.setRemoteDescription(new RTCSessionDescription(data.sdp));
+            const answer = await pc.createAnswer();
+            await pc.setLocalDescription(answer);
+            log('[pc] received offer -> created answer');
+
+            socket.emit('signal', {
+              roomId,
+              data: {
+                type: 'answer',
+                sdp: answer,
+              },
+            });
+          } else if (data.type === 'answer') {
+            await pc.setRemoteDescription(new RTCSessionDescription(data.sdp));
+            log('[pc] received answer -> setRemoteDescription');
+          } else if (data.type === 'candidate') {
+            await pc.addIceCandidate(new RTCIceCandidate(data.candidate));
+            log('[pc] received candidate -> addIceCandidate');
+          }
+        } catch (err) {
+          log('[pc] signal handling error: ' + err.message);
+        }
+      });
+
+      socket.on('user-left', ({ socketId, user_id }) => {
+        log('[socket] user-left: ' + socketId + ' / ' + (user_id || ''));
+      });
+    }
+
+    // 마이크/카메라 on/off
+    document.getElementById('muteBtn').addEventListener('click', () => {
+      if (!localStream) return;
+      localStream.getAudioTracks().forEach((t) => {
+        t.enabled = !t.enabled;
+      });
+    });
+
+    document.getElementById('cameraBtn').addEventListener('click', () => {
+      if (!localStream) return;
+      localStream.getVideoTracks().forEach((t) => {
+        t.enabled = !t.enabled;
+      });
+    });
+
+    start().catch((err) => {
+      log('start error: ' + err.message);
+    });
+  </script>
+</body>
+</html>

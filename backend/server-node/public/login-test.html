@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <title>로그인 테스트</title>
+  <title>로그인</title>
   <style>
     body { font-family: sans-serif; max-width: 600px; margin: 20px auto; }
     label { display: block; margin-top: 8px; }
@@ -12,7 +12,7 @@
   </style>
 </head>
 <body>
-  <h1>로그인 테스트</h1>
+  <h1>로그인</h1>
 
   <form id="loginForm">
     <label>
@@ -28,23 +28,18 @@
     <button type="submit">로그인</button>
   </form>
 
-  <h2>/api/login 응답</h2>
+  <h2>응답</h2>
   <pre id="loginResult"></pre>
 
-  <button id="checkMeBtn">/api/me 확인</button>
-  <pre id="meResult"></pre>
-
-  <button id="checkRoomsBtn">/api/rooms 확인</button>
-  <pre id="roomsResult"></pre>
-
   <p>
-    <a href="/home.html">home.html로 이동 (rooms 리스트 확인)</a>
+    <a href="/signup.html">회원가입 페이지로 이동</a>
   </p>
 
   <script>
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const form = e.target;
+
       const data = {
         userId: form.userId.value.trim(),
         password: form.password.value,
@@ -59,30 +54,15 @@
         const json = await res.json();
         document.getElementById('loginResult').textContent =
           'status: ' + res.status + '\n' + JSON.stringify(json, null, 2);
+
+        if (res.ok && json.ok) {
+          // 쿠키에 token이 심어졌다고 가정하고 /home으로 이동
+          setTimeout(() => {
+            window.location.href = '/home';
+          }, 500);
+        }
       } catch (err) {
         document.getElementById('loginResult').textContent = '에러: ' + err.message;
-      }
-    });
-
-    document.getElementById('checkMeBtn').addEventListener('click', async () => {
-      try {
-        const res = await fetch('/api/me');
-        const json = await res.json();
-        document.getElementById('meResult').textContent =
-          'status: ' + res.status + '\n' + JSON.stringify(json, null, 2);
-      } catch (err) {
-        document.getElementById('meResult').textContent = '에러: ' + err.message;
-      }
-    });
-
-    document.getElementById('checkRoomsBtn').addEventListener('click', async () => {
-      try {
-        const res = await fetch('/api/rooms');
-        const json = await res.json();
-        document.getElementById('roomsResult').textContent =
-          'status: ' + res.status + '\n' + JSON.stringify(json, null, 2);
-      } catch (err) {
-        document.getElementById('roomsResult').textContent = '에러: ' + err.message;
       }
     });
   </script>
