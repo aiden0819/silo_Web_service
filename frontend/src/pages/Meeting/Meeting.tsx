@@ -46,7 +46,7 @@ export default function Meeting() {
   };
 
   const handleAddContact = () => {
-    navigate("/connect");
+    navigate("/profile");
   };
 
   return (

@@ -23,6 +23,12 @@ class UserMapService:
 
     def get_all_user_maps(self) -> List[UserMap]:
         return self.session.query(UserMap).all()
+    
+    def get_user_maps_by_user_id(self, user_id: int) -> List[UserMap]:
+        """user1_id 또는 user2_id 중 하나라도 user_id와 일치하는 모든 UserMap을 반환"""
+        return self.session.query(UserMap).filter(
+            (UserMap.user1_id == user_id) | (UserMap.user2_id == user_id)
+        ).all()
 
     def update_user_map(self, user_map_id: int, update_data: dict) -> Optional[UserMap]:
         user_map = self.get_user_map(user_map_id)
